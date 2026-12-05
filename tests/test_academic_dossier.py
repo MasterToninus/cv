@@ -13,6 +13,7 @@
 # | Date      Author       Revision
 # | 20261104  Miti/Codex   Document pipeline and standardize source headers.
 # | 20261105  Miti/Codex   Cover the shared optional academic-information layout.
+# | 20261206  Miti/Codex   Check optional dossier referees and layout isolation.
 # | Tools             : OpenAI ChatGPT/Codex
 # +---------------------------------------------------------------------------
 """Offline checks for the academic dossier and selection of CV output formats."""
@@ -115,6 +116,7 @@ class AcademicDossierRenderingTests(unittest.TestCase):
             r"\blockNp{Talks \& Communications}",
             r"\block{Workshops \& Conferences}",
             r"\block{Post-Graduate Training}",
+            r"\section*{Referees}",
         )
         # Summary tables also contain labels such as "Research Stays"; inspect
         # heading commands rather than the first occurrence of those words.
@@ -168,28 +170,182 @@ class AcademicDossierRenderingTests(unittest.TestCase):
         self.assertNotIn(r"\dossierchapter", rendered)
         self.assertNotIn(r"\hypersetup{colorlinks=true", rendered)
 
-    def test_original_contents_and_page_breaks_are_not_expanded_into_new_chapters(self):
+    def test_referees_extend_contents_with_one_standalone_final_section(self):
         rendered = self.render()
         body = rendered.split(r"\begin{document}", 1)[1]
         entries = re.findall(r"\\addcontentsline\{toc\}\{section\}\{([^}]+)\}", body)
         self.assertEqual(
             entries,
-            ["Resume", "Teaching and Administrative Activities", "Research Activities"],
+            [
+                "Resume",
+                "Teaching and Administrative Activities",
+                "Research Activities",
+                "Referees",
+            ],
         )
         activities = body.split(r"\blockNp{Talks \& Communications}", 1)[1]
         self.assertIn(r"\block{Workshops \& Conferences}", activities)
         self.assertIn(r"\block{Post-Graduate Training}", activities)
-        self.assertNotRegex(activities, r"\\(?:newpage|clearpage|blockNp)\b")
+        referee_start = "\\clearpage\n\\section*{Referees}"
+        self.assertIn(referee_start, activities)
+        preceding, referees = activities.split(referee_start, 1)
+        self.assertNotRegex(preceding, r"\\(?:newpage|clearpage|blockNp)\b")
+        self.assertNotRegex(referees, r"\\(?:newpage|clearpage|blockNp)\b")
+        self.assertEqual(activities.count(r"\clearpage"), 1)
 
-    def test_original_skill_selection_and_omitted_sections_are_preserved(self):
+    def test_original_skill_selection_and_omitted_exam_supervision_are_preserved(self):
         reference = reference_source()
         reference_body = without_comments(reference.split(r"\begin{document}", 1)[1])
         body = self.render().split(r"\begin{document}", 1)[1]
         skill_labels = lambda source: re.findall(r"\\skillbar\s*\{([^}]+)\}", source)
         self.assertEqual(len(skill_labels(reference_body)), 8)
         self.assertEqual(skill_labels(body), skill_labels(reference_body))
-        self.assertNotIn(r"\block{Referees}", body)
         self.assertNotIn("Exams supervision", body)
+
+    def test_dossier_referees_reuse_canonical_contacts_with_relationship_info(self):
+        config = load_config(ROOT / "data/cv.yaml")
+        canonical = {entry["what"]: entry for entry in config["ref"]}
+        self.assertEqual(
+            sum(entry["what"] == "Alessandra Frabetti" for entry in config["ref"]), 1
+        )
+        for selected in config["dossier_referees"]:
+            with self.subTest(name=selected["what"]):
+                self.assertIs(selected, canonical[selected["what"]])
+                self.assertNotIn("role", selected)
+                self.assertTrue(selected.get("info"))
+                self.assertNotIn(r"\vspace", selected["info"])
+
+    def test_referees_are_ordered_complete_and_do_not_mutate_shared_data(self):
+        data = deepcopy(self.data)
+        data["dossier_referees"] = [
+            {
+                "what": f"Referee {number} sentinel",
+                "where": f"Institution {number} sentinel",
+                "url": f"https://example.test/person-{number}",
+                "email": f"referee_{number}@example.test",
+                "info": rf"Research relationship \emph{{{number}}} sentinel.",
+                "rank": f"Academic title {number} sentinel",
+            }
+            for number in range(1, 7)
+        ]
+        original = deepcopy(data)
+        rendered = self.render(data)
+        self.assertEqual(rendered.count(r"\section*{Referees}"), 1)
+        references = rendered.split(r"\section*{Referees}", 1)[1]
+        self.assertLess(
+            rendered.index(r"\block{Post-Graduate Training}"),
+            rendered.index(r"\section*{Referees}"),
+        )
+        names = [entry["what"] for entry in data["dossier_referees"]]
+        positions = [references.index(name) for name in names]
+        self.assertEqual(positions, sorted(positions))
+        for entry in data["dossier_referees"]:
+            with self.subTest(name=entry["what"]):
+                self.assertEqual(references.count(entry["what"]), 1)
+                self.assertIn(
+                    rf"\href{{{entry['url']}}}{{{entry['what']}}}", references
+                )
+                self.assertIn(rf"\textit{{{entry['rank']}}}", references)
+                self.assertIn(entry["info"], references)
+                self.assertIn(rf"\textit{{{entry['where']}}}", references)
+                self.assertIn(
+                    rf"\href{{mailto:{entry['email']}}}{{\nolinkurl{{{entry['email']}}}}}",
+                    references,
+                )
+        self.assertEqual(references.count(r"\begin{minipage}{\linewidth}"), 6)
+        # A blank paragraph before an explicit line break causes LaTeX to fail.
+        self.assertNotRegex(references, r"\n[ \t]*\n[ \t]*\\\\")
+        self.assertNotIn("Role:", references)
+        self.assertNotRegex(references, r"\\(?:newpage|clearpage|blockNp)\b")
+        self.assertEqual(data, original)
+
+    def test_referee_emails_align_below_titles_and_records_are_separated(self):
+        data = deepcopy(self.data)
+        data["dossier_referees"] = [
+            {
+                "what": f"Layout referee {number}",
+                "rank": f"Academic title {number}",
+                "where": f"Affiliation {number}",
+                "info": f"Research relationship {number}",
+                "email": f"person{number}@example.test",
+            }
+            for number in range(1, 4)
+        ]
+        references = self.render(data).split(r"\section*{Referees}", 1)[1]
+        contacts = re.findall(
+            r"\\begin\{minipage\}\{\\linewidth\}(.*?)\\end\{minipage\}",
+            references,
+            re.DOTALL,
+        )
+        self.assertEqual(len(contacts), 3)
+        for entry, contact in zip(data["dossier_referees"], contacts):
+            with self.subTest(name=entry["what"]):
+                # Check the emitted table cells, so the email really shares the
+                # title's right-aligned column on the immediately following row.
+                table = re.search(
+                    r"\\begin\{tabularx\}\{\\linewidth\}\{@\{\}Xr@\{\}\}(.*?)\\end\{tabularx\}",
+                    contact,
+                    re.DOTALL,
+                )
+                self.assertIsNotNone(table)
+                rows = [
+                    row.strip() for row in table.group(1).split(r"\\") if row.strip()
+                ]
+                name_cell, title_cell = rows[0].split("&", 1)
+                affiliation_cell, email_cell = rows[1].split("&", 1)
+                self.assertIn(entry["what"], name_cell)
+                self.assertIn(entry["rank"], title_cell)
+                self.assertIn(entry["where"], affiliation_cell)
+                self.assertIn(entry["email"], email_cell)
+                self.assertNotIn(entry["email"], affiliation_cell)
+                self.assertIn(entry["info"], rows[2].split("&", 1)[0])
+                self.assertNotIn(r"\vspace", contact)
+        separators = re.findall(
+            r"\\end\{minipage\}(.*?)\\noindent\\begin\{minipage\}",
+            references,
+            re.DOTALL,
+        )
+        self.assertEqual(len(separators), 2)
+        for separator in separators:
+            self.assertIn(r"\vspace{0.4cm}", separator)
+        self.assertEqual(references.count(r"\vspace{0.4cm}"), 2)
+
+    def test_referees_are_optional_and_allow_name_only_records(self):
+        for value in (None, []):
+            with self.subTest(value=value):
+                data = deepcopy(self.data)
+                if value is None:
+                    data.pop("dossier_referees", None)
+                else:
+                    data["dossier_referees"] = value
+                rendered = self.render(data)
+                self.assertNotIn(r"\section*{Referees}", rendered)
+                self.assertNotIn(r"\addcontentsline{toc}{section}{Referees}", rendered)
+                training_tail = rendered.split(r"\block{Post-Graduate Training}", 1)[1]
+                self.assertNotRegex(
+                    training_tail,
+                    r"\\(?:newpage|clearpage|section|phantomsection|addcontentsline)\b",
+                )
+        data["dossier_referees"] = [{"what": "Name-only referee sentinel"}]
+        references = self.render(data).split(r"\section*{Referees}", 1)[1]
+        self.assertIn(r"\textbf{Name-only referee sentinel}", references)
+        self.assertNotIn(r"\href", references)
+        self.assertNotIn(r"\textit", references)
+        self.assertNotIn("Role:", references)
+        self.assertNotIn("Undefined", references)
+
+    def test_dossier_referees_do_not_change_other_cv_layouts(self):
+        data = deepcopy(self.data)
+        data.pop("dossier_referees", None)
+        for layout in ("current", "industry"):
+            with self.subTest(layout=layout):
+                before = render_cv(data, ROOT / "tmpl", AS_OF, format=layout)
+                with_referees = deepcopy(data)
+                with_referees["dossier_referees"] = [
+                    {"what": "Dossier-only referee sentinel"}
+                ]
+                after = render_cv(with_referees, ROOT / "tmpl", AS_OF, format=layout)
+                self.assertEqual(before, after)
 
     def test_every_publication_is_cited_once_in_its_existing_group_order(self):
         rendered = self.render()

@@ -68,4 +68,57 @@ Generated academic entries display dates at month/year precision, including
 that historical fact. Research-stay ranges and single-digit months use the
 same numeric display convention.
 
+## Dossier referees — 6 December 2026
+
+The saved dossier selection is, in this order: Mauro Spera, Marco Zambon,
+Christian Blohmann, Domenico Fiorenza, Alessandra Frabetti, Luca Vitagliano,
+and Tilmann Wurzbacher. All contacts, including Frabetti, are canonical
+records in `ref`; `dossier_referees` selects them through YAML aliases.
+Frabetti is also available to the generic Academic CV through this shared list.
+
+The author requested relationship descriptions directly in `info`, replacing
+the old spacing commands. The separate `role` key was removed. Contact spacing
+belongs in the templates. The saved source describes Wurzbacher as an external
+PhD-thesis reviewer and examination committee member; that description is
+retained without alteration. Referees is a standalone final dossier
+section on a new page and has its own table-of-contents entry.
+
+Relationship labels for Spera (PhD Advisor and Postdoctoral Mentor), Zambon
+(PhD Advisor), and Blohmann, Fiorenza and Frabetti (Postdoctoral Mentor) are
+documented in the [archived, author-supplied ERC CV](../old-tailored/2027-Cv-Tony-ERC.tex).
+The author explicitly selected **Research Visit Host** for Vitagliano in this
+maintenance conversation.
+
+The author also clarified Frabetti's description in a PDF annotation:
+**Postdoctoral mentor during the secondment phase of my CIVIS-3i postdoctoral
+fellowship.** This wording is stored in the shared `info` field.
+
+Public contacts were checked against institutional sources on 6 December 2026:
+
+- [Spera's department directory](https://dipartimenti.unicatt.it/dmf-staff-professori-e-ricercatori)
+  confirms the UCSC affiliation, full-professor title and existing email.
+- [Zambon's institutional profile](https://www.kuleuven.be/wieiswie/en/person/00096206)
+  replaces the retired `perswww` contact URL; the KU Leuven affiliation and email remain.
+- [Blohmann's institutional personal page](https://people.mpim-bonn.mpg.de/blohmann/)
+  confirms permanent research employment and `blohmann@mpim-bonn.mpg.de`, replacing
+  the malformed address in the source.
+- [Sapienza's department directory](https://www.mat.uniroma1.it/it/elenco-docenti?femail=&fnome=Fiorenza&frole=&pcurrentpage=)
+  supplies `domenico.fiorenza@uniroma1.it`. The older alias was not established
+  to be invalid; the author approved using the currently published address.
+- [Frabetti's institutional page](https://math.univ-lyon1.fr/~frabetti/) and
+  [ICJ directory](https://math.univ-lyon1.fr/icj/annuaire-des-personnels/)
+  confirm her affiliation, **Maîtresse de conférences** title and
+  `frabetti@math.univ-lyon1.fr`.
+- [Vitagliano's institutional profile](https://docenti.unisa.it/020878/en/home)
+  confirms **Full Professor**, replacing the old associate-professor label;
+  the existing Salerno affiliation and email remain.
+
+Zambon's displayed **Full Professor** label follows the author's explicit
+instruction. The [Dutch institutional profile](https://www.kuleuven.be/wieiswie/nl/person/00096206)
+and the CV consulted in this check state **Professor (hoogleraar)**;
+[KU Leuven HR terminology](https://admin.kuleuven.be/personeel/english/salary/salary_ap.html)
+distinguishes this from **Full professor (gewoon hoogleraar)**. The displayed
+label is therefore recorded as author-specified, not independently verified
+as a current full-professor appointment.
+
 [Data documentation](../data/README.md) · [Documentation index](README.md)

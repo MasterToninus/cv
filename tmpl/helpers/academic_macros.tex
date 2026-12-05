@@ -1,6 +1,6 @@
 %+------------------------------------------------------------------------+
 %| NOTE: Jinja2 entry macros for the Academic Dossier CV.
-%| DATE: 2026-11-05
+%| DATE: 2026-12-06
 %| Author: Antonio Michele Miti
 %| Credits: Repository CV sources; original credits retained in source.
 %+------------------------------------------------------------------------+
@@ -21,6 +21,34 @@
 \block{~{{ title }}~}
 
 ~{ for entry in entries }~~{{ voice(entry) }}~
+~{ endfor }~
+~{ endif }~
+~{ endmacro }~
+
+~{ macro referee(entry) -}~
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{~{ if entry.url | default('') }~\href{~{{ url(entry.url) }}~}{~{{ entry.what }}~}~{ else }~~{{ entry.what }}~~{ endif }~} & ~{ if entry.rank | default('') }~\textit{~{{ entry.rank }}~}~{ endif }~ \\
+~{ if entry.where | default('') or entry.email | default('') -}~
+~{ if entry.where | default('') }~\textit{~{{ entry.where }}~}~{ endif }~ & ~{ if entry.email | default('') }~{\small\href{~{{ url('mailto:' ~ entry.email) }}~}{\nolinkurl{~{{ entry.email }}~}}}~{ endif }~ \\
+~{ endif -}~
+~{ if entry.info | default('') -}~
+{\small ~{{ entry.info }}~} & \\
+~{ endif -}~
+\end{tabularx}
+\end{minipage}\par
+~{- endmacro }~
+
+~{ macro referees(entries) }~
+~{ if entries }~
+\clearpage
+\section*{Referees}
+\phantomsection
+\addcontentsline{toc}{section}{Referees}
+
+~{ for entry in entries }~~{{ referee(entry) }}~
+~{ if not loop.last }~\vspace{0.4cm}
+~{ endif -}~
 ~{ endfor }~
 ~{ endif }~
 ~{ endmacro }~

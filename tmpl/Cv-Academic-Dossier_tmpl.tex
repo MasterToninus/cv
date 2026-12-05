@@ -1,6 +1,6 @@
 %+------------------------------------------------------------------------+
 %| NOTE: Jinja2 template for the Academic Dossier CV.
-%| DATE: 2026-11-05
+%| DATE: 2026-12-06
 %| Author: Antonio Michele Miti
 %| Credits: Repository CV sources; original credits retained in source.
 %+------------------------------------------------------------------------+
@@ -284,4 +284,6 @@
 	\block{Post-Graduate Training}
 
 ~{{ academic.activities(cv.schools) }}~
+
+~{{ academic.referees(cv.dossier_referees | default([])) }}~
 \end{document}

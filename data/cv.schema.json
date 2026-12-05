@@ -154,6 +154,10 @@
     "ref": {
       "$ref": "#/definitions/entries"
     },
+    "dossier_referees": {
+      "description": "Optional ordered referee records for the Academic Dossier only; YAML aliases may reuse existing ref entries.",
+      "$ref": "#/definitions/entries"
+    },
     "teach": {
       "$ref": "#/definitions/entries"
     },

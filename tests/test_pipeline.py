@@ -410,6 +410,11 @@ class ImportAndRenderingTests(unittest.TestCase):
         # The reviewed 5 November diff restores the approved project/organizer
         # details, standardizes date displays, counts only attended conferences
         # and schools, and uses the requested Final Preparation heading.
+        # The reviewed 6 December updates use Zambon's approved contact URL,
+        # include Frabetti in the shared referee list, and display relationship
+        # descriptions from info instead of source-level spacing commands.
+        # The saved external-reviewer description for Wurzbacher is retained.
+        # Frabetti's secondment description follows the author's PDF annotation.
         # Inspect the rendered diff before accepting further content changes.
         content = "\n".join(
             line for line in rendered.splitlines() if not line.lstrip().startswith("%")
@@ -418,7 +423,7 @@ class ImportAndRenderingTests(unittest.TestCase):
         # first inspect the CV diff and obtain approval for factual changes.
         self.assertEqual(
             hashlib.sha256(content.encode("utf-8")).hexdigest(),
-            "28b7769ece00f5306842f9e3dff4a79c43a46f99cdfc651283f7d2fd5b76175b",
+            "58607cd4050f9c85ffbc720a6112ad9f7838f299f982f8d78e8aedcc59fbdbb2",
         )
 
 

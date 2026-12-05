@@ -110,7 +110,7 @@ If compilation or PDF verification fails, the previous PDF is restored. When no 
 
 For the dossier, `pypdf` checks the completed PDF for pages containing only headers and footers. If any are found, the build writes `Cv-Academic-Dossier.skip.tex` and repeats compilation to suppress those pages within LaTeX. This keeps the layout of retained pages and updates links, table of contents, page numbers, and totals. Body text, drawings, images, and body annotations retain a page, including a short final page. Every normal build discards the previous skip list and detects pages again.
 
-The dossier preserves the reference's cover, contact labels, link borders, title sizes, columns, tables, and spacing commands. It keeps the original three-entry table of contents and selection of eight computer skills; referees and exam supervision remain omitted. The address box reads `address` from `data/cv.yaml`. Updated text lengths can still change pagination.
+The dossier preserves the reference's cover, contact labels, link borders, title sizes, columns, tables, and spacing commands. It keeps the reference's selection of eight computer skills. The table of contents has four entries when the optional standalone Referees section is configured through `dossier_referees`; that section starts on a new page after postgraduate training. Exam supervision remains omitted. The address box reads `address` from `data/cv.yaml`. Updated text lengths can still change pagination.
 
 Existing layout or bibliography-driver warnings may appear even when compilation succeeds. Consult the log when reviewing a change; a successful exit alone does not replace visual inspection.
 

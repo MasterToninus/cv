@@ -355,43 +355,65 @@ affil:
 
 # Referees
 ref:
-  - what: Mauro Spera
-    rank: Full professor
+  - &ref_spera
+    what: Mauro Spera
+    rank: Full Professor
+    info: "PhD advisor and mentor during my postdoctoral appointment at UCSC."
     where: Department of Mathematics and Physics - UCSC, Brescia, Italy;
     url: http://docenti.unicatt.it/ita/mauro_spera/
     email: mauro.spera@unicatt.it
-    info: "\\vspace{-0.5cm}"
-  - what: Marco Zambon
-    rank: Associate professor
+  - &ref_zambon
+    what: Marco Zambon
+    rank: Full Professor
+    info: "PhD advisor."
     where: Department of Mathematics - KU Leuven, Leuven, Belgium;
-    url: https://perswww.kuleuven.be/~u0096206/
+    url: https://www.kuleuven.be/wieiswie/en/person/00096206
     email: marco.zambon@kuleuven.be
-    info: "\\vspace{-0.5cm}"
-  - what: Christian Blohmann
-    rank: Researcher (permanent)
+  - &ref_blohmann
+    what: Christian Blohmann
+    rank: Permanent Researcher
+    info: "Mentor during my postdoctoral appointment at MPIM."
     where: Max Planck Institute for Mathematics, Bonn, Germany;
     url: http://people.mpim-bonn.mpg.de/blohmann/
-    email: blohmann@@mpim-bonn..mpg..de
-    info: "\\vspace{-0.5cm}"
-  - what: Luca Vitagliano
-    rank: Associate professor
+    email: blohmann@mpim-bonn.mpg.de
+  - &ref_vitagliano
+    what: Luca Vitagliano
+    rank: Full Professor
+    info: "Host during my research visits to the University of Salerno."
     where: Department of Mathematics - Universit\'a degli studi di Salerno, Fisciano, Italy;
     url: http://www.dipmat2.unisa.it/people/vitagliano/www/
     email: lvitagliano@unisa.it
-    info: "\\vspace{-0.5cm}"
-  - what: Tilmann Wurzbacher
+  - &ref_wurzbacher
+    what: Tilmann Wurzbacher
     rank: Full professor
+    info: "PhD thesis: external reviewer and examination committee member."
     where: Institut \'Elie Cartan - Universit\'e de Lorraine, Metz, France;
     url: https://iecl.univ-lorraine.fr/membre-iecl/wurzbacher-tilmann/
     email: tilmann.wurzbacher@univ-lorraine.fr
-    info: "\\vspace{-0.5cm}"
-  - what: Domenico Fiorenza
-    rank: Full professor
+  - &ref_fiorenza
+    what: Domenico Fiorenza
+    rank: Full Professor
+    info: "Mentor during my CIVIS-3i postdoctoral fellowship."
     where: Università di Roma La Sapienza, Rome, Italy;
     url: https://www1.mat.uniroma1.it/~fiorenza/
-    email: fiorenza@uniroma1.it
-    info: "\\vspace{-0.5cm}"
+    email: domenico.fiorenza@uniroma1.it
+  - &ref_frabetti
+    what: Alessandra Frabetti
+    rank: Maîtresse de conférences
+    info: "Postdoctoral mentor during the secondment phase of my CIVIS-3i postdoctoral fellowship."
+    where: "Institut Camille Jordan, Université Claude Bernard Lyon 1, Villeurbanne, France;"
+    url: https://math.univ-lyon1.fr/~frabetti/
+    email: frabetti@math.univ-lyon1.fr
 
+# Dossier selection lists shared referee records in presentation order.
+dossier_referees:
+  - *ref_spera
+  - *ref_zambon
+  - *ref_blohmann
+  - *ref_fiorenza
+  - *ref_frabetti
+  - *ref_vitagliano
+  - *ref_wurzbacher
 # Teaching experiences
 teach:
   - what: "Reduction of (multi)-symplectic observables"
