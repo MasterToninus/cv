@@ -1,18 +1,25 @@
 %+------------------------------------------------------------------------+
 %| NOTE: LaTeX source: cv-Giusy.
-%| DATE: 2026-11-13
+%| DATE: 2026-12-06
 %| Author: Antonio Michele Miti
 %| Credits: Original source and provenance notes retained below.
 %+------------------------------------------------------------------------+
 %=======================================================================%
 %      CV - non accademico
 %=======================================================================%
-%  --- VERSIONE PRELIMINARE ---
-%
-%   Grafica e impaginazione del sorgente originale; contenuti aggiornati.
-%   Conferme recepite dal modulo compilato il 13 novembre 2026.
-%   Da verificare: denominazione esatta dell'Ordine territoriale italiano.
-%   Risposte e stato dei chiarimenti: ../Chiarimenti-per-Giusy-CV.md.
+%   Original two-column layout retained at the user's request.
+%   Updated with the author's confirmations in chat on 6 December 2026.
+%   Notion sources: /3247791f93688007ae68f8a49961c89a (archive),
+%   /3327791f93688088a005c38d3e5d381e (employment),
+%   /3327791f9368804e8c4af3d748b57618 (training),
+%   /37e7791f936880eda27dd92a5c1b1b0f (congress contributions).
+%   Employment dates and ECM use the individual Notion records as instructed.
+%   Both French posts are full-time; DU: all 235 hours attended, no diploma claimed.
+%   ETC: 90 hours including practice. French registration is confirmed.
+%   Recognition was requested immediately but processing took time.
+%   Paid parental leave: June--September 2025; unpaid: October 2025--February 2026.
+%   Return to full-time work: 1 March 2026. No unstated leave days are inferred.
+%   No submission or signature applied.
 %
 %
 %
@@ -28,15 +35,16 @@
 \usepackage[margin=1.5cm]{geometry}
 % \addtolength{\topmargin}{-0.5cm}
 \usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \pagestyle{fancy}
 \fancyhf{}
 \rhead{Giuseppa Simioli}
 \lhead{Curriculum Vitae}
-\lfoot{\footnotesize\href{https://github.com/MasterToninus/cv}{Aggiornato a 11/2026} }
-\rfoot{\thepage \hspace{1pt} / \pageref{LastPage}}
+\lfoot{\footnotesize Aggiornato al 06/12/2026}
+% Resolve LastPage with two LaTeX passes using the same auxiliary files.
+\rfoot{\thepage{} / \pageref*{LastPage}}
 
 %\usepackage[backend=bibtex, style=nature]{biblatex}
 %\addbibresource{../data/publications.bib}
@@ -68,6 +76,13 @@
 \newcommand{\voice}[5]{\href{#4}{\textbf{#1}} \hfill #2 \\ \textit{#3} \\ {\small #5} \vspace{0.2cm} \\}
 %lastvoice: stesso stile, senza riga vuota prima del salto di pagina.
 \newcommand{\lastvoice}[5]{\href{#4}{\textbf{#1}} \hfill #2 \\ \textit{#3} \\ {\small #5}\par}
+% Employment entries retain the original typography with explicit contract details.
+\newcommand{\workvoice}[6]{%
+    \href{#4}{\textbf{#1}}\hfill{\small\mbox{#2}}\par
+    {\itshape #3\par}%
+    {\small #5\par #6\par}%
+    \vspace{0.08cm}%
+}
 \newcommand{\skill}[2]{\textbf{#1} \hfill #2 \\}
 \newcommand{\skillbar}[4]{\textbf{#1} \hfill \progbar{#2}{#3}{#4} \\}
 \newcommand{\txt}[1]{#1\\}
@@ -76,9 +91,9 @@
 \newlength{\cvsectionbefore}
 \newlength{\cvsectionafter}
 \newlength{\cventryafter}
-\setlength{\cvsectionbefore}{12pt}
-\setlength{\cvsectionafter}{6pt}
-\setlength{\cventryafter}{8pt}
+\setlength{\cvsectionbefore}{10pt}
+\setlength{\cvsectionafter}{5pt}
+\setlength{\cventryafter}{5pt}
 
 \newcommand{\cvsection}[1]{%
     \par\addvspace{\cvsectionbefore}%
@@ -125,7 +140,7 @@
 \begin{minipage}[c]{0.6\columnwidth}
     \center{\huge \textbf{Giuseppa SIMIOLI}}
     \\[-1.5em]
-    \textit{\flushleft{\normalsize \textit{Fisioterapista con circa dodici anni di esperienza in ambito pubblico e privato, con formazione ed esperienza in riabilitazione cardio-respiratoria, neurologica e posturale secondo il metodo Mézières.
+    \textit{\flushleft{\normalsize \textit{Fisioterapista con esperienza ospedaliera e riabilitativa in Italia e Francia, in ambito oncologico, cardiorespiratorio, neurologico, ortopedico e geriatrico. Formazione nel drenaggio autogeno, nella ventilazione meccanica, nell'approccio neurocognitivo ETC e nel metodo Mézières.
         }}
     \\
     }
@@ -148,79 +163,64 @@
 
     \block{Posizione Attuale}
 
-    \voice{Fisioterapista (Dipendente TI)}
-    {01/2021 -- Oggi}
+    \workvoice{Fisioterapista}
+    {01/01/2021 -- Oggi}
     {Centre Léon Bérard, Lyon, Francia}
     {https://www.centreleonberard.fr/en}
-    {
-        Ospedale oncologico privato di interesse nazionale.
-    Attività clinica nei reparti di chirurgia viscerale e ortopedica, terapia palliativa, chirurgia ORL e toracica, ed ematologia.
-    Responsabilità dirette nel percorso di riabilitazione post-operatoria e nel supporto respiratorio e funzionale dei pazienti oncologici.%\\
-    %Esperienza altamente formativa sia dal punto di vista clinico che umano, maturata in un contesto multidisciplinare e ad alta intensità assistenziale.
-    }
+    {Dipendente a tempo indeterminato e pieno; 38 ore/settimana.}
+    {Riabilitazione postoperatoria e supporto respiratorio e funzionale in oncologia:
+    chirurgia viscerale, ortopedica, ORL e toracica, ematologia e cure palliative.\par
+    \textbf{Congedi parentali:} retribuito giugno--settembre 2025;
+    non retribuito ottobre 2025--febbraio 2026.
+    Ripresa a tempo pieno dal 01/03/2026.}
 
     \block{Esperienze Professionali}
 
-    \voice{Fisioterapista (Dipendente TI)}
-    {11/2019 -- 12/2020}
-    {Centre Hospitalier de Valenciennes, Hauts-de-France, Francia}
+    \workvoice{Fisioterapista}
+    {01/11/2019 -- 31/12/2020}
+    {Centre Hospitalier de Valenciennes, Francia}
     {https://www.ch-valenciennes.fr/}
-    {
-    Riabilitazione respiratoria in contesto ospedaliero durante il periodo di emergenza Covid-19. Ruolo operativo nelle funzioni cliniche quotidiane con pazienti affetti da patologie respiratorie acute.%\\
-    %Esperienza di forte crescita clinica e organizzativa in un ambiente multidisciplinare ad alta intensità assistenziale.
-    }
-    %
-    %
-    % Tutte le attività di libera professione sono con partita IVA (confermato).
-    \voice{Fisioterapista (Libera professione, P. IVA)}
-    {12/2017 -- 09/2018}
-    {Istituto geriatrico Milanese (IGM), Milano (MI)}
+    {Dipendente a tempo indeterminato e pieno; 35 ore/settimana.}
+    {Riabilitazione ospedaliera delle patologie respiratorie acute,
+    anche durante l'emergenza Covid-19.}
+
+    \workvoice{Fisioterapista}
+    {01/12/2017 -- 30/09/2018}
+    {Istituto Geriatrico Milanese (IGM), Milano}
     {https://www.igm-care.it/service/istituto-geriatrico-milanese/}
-    {Responsabile della riabilitazione in un intero reparto di degenza geriatrica (circa 57 pazienti), con gestione autonoma dei programmi terapeutici, della documentazione clinica e delle attività amministrative correlate.}
-    %
-    \voice{Fisioterapista (Libera professione, P. IVA)}
-    {09/2014 -- 11/2017}
-    {Centro I.R.M.I. (Istituto Riabilitativo del Mezzogiorno d'Italia), Giugliano in Campania (NA)}
+    {Libera professione, partita IVA; 38 ore/settimana.}
+    {Responsabile della riabilitazione di circa 57 pazienti geriatrici:
+    gestione autonoma dei programmi terapeutici e della documentazione clinica e amministrativa.}
+
+    \workvoice{Fisioterapista}
+    {01/09/2014 -- 30/11/2017}
+    {I.R.M.I. -- Istituto Riabilitativo del Mezzogiorno d'Italia, Giugliano in Campania (NA)}
     {https://www.aiopcampania.it/mostrascheda.asp?id=1425}
-    {Attività fisioterapica, comprendente interventi di terapia occupazionale, per pazienti in convitto ex articolo 26.}
-    %
-    % Rapporto con partita IVA confermato nel modulo compilato.
-    \voice{Fisioterapista (Libera professione, P. IVA)}
-    {07/2014 -- 08/2014}
-    {Clinic Center, Fuorigrotta (NA)}
+    {Libera professione, partita IVA; 20 ore/settimana.}
+    {Attività fisioterapica, comprendente interventi di terapia occupazionale,
+    per pazienti in convitto ex articolo 26.}
+
+    \workvoice{Fisioterapista}
+    {01/07/2014 -- 31/08/2014}
+    {Clinic Center S.p.A., Fuorigrotta (NA)}
     {https://cliniccenter.eu/}
-    {Sostituzione estiva in clinica riabilitativa, con gestione autonoma dei trattamenti fisioterapici.
-    %avendo la possibilità di lavorare con i pazienti in piena libertà e in qualsiasi campo riabilitativo.
-    }
-    %
-    % Rapporto con partita IVA confermato nel modulo compilato.
-    \voice{Fisioterapista (Libera professione, P. IVA)}
-    {02/2014 -- 04/2015}
+    {Libera professione, partita IVA; 38 ore/settimana.}
+    {Sostituzione estiva in clinica riabilitativa; gestione autonoma dei trattamenti fisioterapici.}
+
+    \workvoice{Fisioterapista}
+    {01/02/2014 -- 30/04/2015}
     {Centro Golia, Aversa (CE)}
     {https://centrogolia.com/}
-    {
-        Riabilitazione ortopedica e posturale presso il Centro Golia.
-        Trattamenti con mezzi fisici: Tecar, magnetoterapia, elettroterapia.}
-    %
-    % Stage/tirocinio confermato nel modulo compilato.
-    \voice{Fisioterapista (Stage)}
-    {10/2013 -- 11/2013}
+    {Libera professione, partita IVA; 20 ore/settimana.}
+    {Riabilitazione ortopedica e posturale; Tecar, magnetoterapia ed elettroterapia.}
+
+    \workvoice{Fisioterapista -- Stage}
+    {01/10/2013 -- 30/11/2013}
     {Centro Aequilibrium, Caserta (CE)}
     {https://www.fisioterapistacaserta.it/About}
-    {Riabilitazione nell'ambito ortopedico e posturale:  gonartrosi, coxartrosi, ernie, lesioni muscolari e tendinee, scoliosi.
-    Trattamenti con mezzi fisici: Tecarterapia, TENS, magnetoterapia.}
- %
-%
-    % Confermato: fisioterapista con attività di massaggio e trattamenti posturali.
-    \voice{Fisioterapista in ambito wellness}
-    {02/2013 -- 06/2013}
-    {Angelo Caroli – Wellness and Beauty Spa, Milano (MI)}
-    {https://www.angelocaroli.com/}
-    {
-    Attività in contesto wellness, tecniche di massaggio rilassante, anticellulite e terapeutico.
-    Trattamenti posturali individuali.
-    }
-
+    {Stage; 20 ore/settimana.}
+    {Riabilitazione ortopedica e posturale: artrosi, lesioni muscolo-tendinee,
+    ernie e scoliosi. Tecarterapia, TENS e magnetoterapia.}
 
 \end{minipage}
 \hfill
@@ -228,9 +228,10 @@
 
     \block{Bio}
 
-    \skill{Nascita}{1987, Mugnano di Napoli}
+    \skill{Nascita}{16/05/1987}
+    %\txt{Mugnano di Napoli (NA)}
     \skill{Cittadinanza}{Italiana}
-    \skill{Stato Civile}{Sposata con 1 figlia}
+
 
 
     \block{Lingue}
@@ -278,15 +279,15 @@
 
     \vspace{-0.75em}
     \skill{Anni di esperienza}{circa 12}
-    \skill{Formazione}{500+ ore (stima)}
+
 
 
     \block{Albi Professionali}
 
     % Prima iscrizione confermata il 20/08/2020; domanda all'avvio a Valenciennes.
-    % Trasferimento al Rhône richiesto all'avvio a Lione; non è nota la conferma.
+    % Current registration in the Rhone confirmed by the user on 6 December 2026.
     \voice{Albo Francese}
-    {08/2020 -- Oggi}
+    {20/08/2020 -- Oggi}
     {Ordre des masseurs-kinésithérapeutes}
     {https://www.ordremk.fr/}
     {Registro attuale: Rhône, n.~131974.}
@@ -294,9 +295,9 @@
     % Mesi di iscrizione e cancellazione italiani non disponibili: conservati gli anni.
     \voice{Albo Italiano}
     {2019 -- 2021}
-    {Albo dei fisioterapisti -- Ordine TSRM e PSTRP (area di Napoli)}
+    {Albo dei fisioterapisti (Italia)}
     {https://www.tsrm-pstrp.org/}
-    {Cancellazione dall'albo italiano per l'impossibilità di conciliare gli obblighi di formazione continua previsti dagli albi professionali italiano e francese.}
+    {Iscrizione pregressa, cessata nel 2021.}
 
     \block{Altre Competenze }
 
@@ -325,11 +326,11 @@
     {0.1cm}
     {1.9cm}
     {0.25cm}
-    \skillbar{Pacchetto Office\footnote{Patente Europea del Computer (ECDL).}}
+    \skillbar{Pacchetto Office\footnote{Patente Europea del Computer (ECDL), 2004--2005.}}
     {1cm}
     {1cm}
     {0.25cm}
-
+    \skill{Patente di guida}{B}
 
 \end{minipage}
 
@@ -339,14 +340,14 @@
     \block{Formazione}
 
     \lastvoice{Laurea in Fisioterapia}
-    {11/2008 -- 04/2012}
+    {Conseguita il 23/04/2012}
     {Università degli Studi di Napoli Federico II%, Facoltà di Medicina e Chirurgia
     }
     {https://m78.corsidistudio.unina.it/}
     {
     Corsi e tirocini presso il \href{https://www.policlinico.unina.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1}{Policlinico Universitario Federico II}.
     Tirocinio Finale presso la \href{https://www.istitutoantoniano.it/}{Fondazione Istituto Antoniano} di Ercolano (NA) con esperienza diretta con pazienti affetti da autismo, sindrome di Down e disabilità intellettiva.\\
-    \textbf{Tesi:} “Autismo e dorso curvo posturale. Un percorso riabilitativo tra attività fisica e musicoterapia”,  \textbf{Voto:} 107/110.
+    \textbf{Tesi:} “Autismo e dorso curvo posturale. Un percorso riabilitativo tra attività fisica e musicoterapia”, ù      ù \textbf{Voto:} 107/110. \textbf{Abilitazione:} 23/04/2012.
     }
 
 %Formazione Post-Laurea
@@ -354,7 +355,7 @@
 % Durate individuali senza la dicitura "stima", come richiesto dall'utente.
 % Formazioni francesi: n/a al posto di 0 ECM, su indicazione dell'utente.
     \clearpage
-    \cvsection{Formazione Post-Laurea (corsi selezionati)}
+    \blockNp{Formazione Post-Laurea (corsi selezionati)}
 
     \cvtraining{Aides instrumentales -- Ausili strumentali per la fisioterapia respiratoria}
     {10/2026}
@@ -385,7 +386,7 @@
     {%
         Frequenza del percorso universitario in riabilitazione cardiorespiratoria, con approccio basato sulla letteratura scientifica e sull'applicazione clinica.%
     }
-    {235 ore complessive}
+    {235 ore complessive frequentate}
     {n/a}
     %
 
@@ -416,10 +417,10 @@
     {Centro Studi di Riabilitazione Neurocognitiva -- Villa Miari, Santorso (VI)}
     {https://riabilitazioneneurocognitiva.it/wp-content/uploads/2018/11/rn-formazione-base-corso_1_liv-2018.pdf}
     {%
-        Formazione nell'osservazione del paziente neurologico e nella progettazione del trattamento riabilitativo attraverso il confronto tra azioni. Percorso con 44 ore di teoria e due settimane di pratica.%
+        Osservazione del paziente neurologico e progettazione del trattamento attraverso il confronto tra azioni; 44 ore di teoria e due settimane di pratica.%
     }
     % Totale di teoria e pratica confermato dall'utente: 90 ore.
-    {90 ore complessive}
+    {90 ore totali}
     {25}
     %
 
@@ -476,10 +477,10 @@
     {“Non-Invasive Mechanical Ventilation implementation for lung SBRT: Workflow validation on healthy volunteers”}
     {}
     {%
-        Comunicazione congressuale \href{https://2026.js-sfpm.fr/communications/non-invasive-mechanical-ventilation-implementation-for-lung-sbrt-workflow-validation-on-healthy-volunteers-1168}{SFPM},
-        Lione, \textbf{06/2026}; contributo corrispondente come e-poster
-        \textbf{PO19\_161} al congresso \href{https://www.sfro-congres.fr/}{SFRO},
-        Parigi, \textbf{11/2026}.%
+        Comunicazione orale con abstract \href{https://2026.js-sfpm.fr/abstracts/733806.pdf}{SFPM 733806},
+        Lione, \textbf{17/06/2026}; stesso lavoro come e-poster
+        \textbf{PO19\_161} al congresso \href{https://www.sfro-congres.fr/storage/uploads/1ed72b9c-f496-4fcd-82cb-ebc293ff0012/mci-programme_2026.pdf\#page=61}{SFRO},
+        Paris--La Défense, \textbf{4--6/11/2026}.%
     }
 
 
@@ -495,9 +496,19 @@
         nell'assistenza ospedaliera.%
     }
 
-%Privacy
+% Declaration held together at the bottom of the last page.
     \vfill
-    {\small\itshape Autorizzo il trattamento dei dati personali contenuti nel presente curriculum ai sensi del Regolamento (UE) 2016/679.\par}
+    \begin{minipage}{\linewidth}
+    \cvsection{Dichiarazione sostitutiva}
+    {\small La sottoscritta Giuseppa Simioli, consapevole delle responsabilità e delle
+    sanzioni penali previste dall'art. 76 del D.P.R. 445/2000 e della decadenza dai
+    benefici prevista dall'art. 75, dichiara, ai sensi degli artt. 46 e 47 del medesimo
+    decreto, che quanto riportato nel presente curriculum corrisponde al vero.\par
+    Autorizzo il trattamento dei dati personali contenuti nel presente curriculum
+    ai sensi del Regolamento (UE) 2016/679.\par}
+    \vspace{0.35cm}
+    Luogo e data: \rule{5.5cm}{0.3pt}\hfill Firma: \rule{4.5cm}{0.3pt}
+    \end{minipage}
 
 
 \end{document}
