@@ -1,0 +1,1725 @@
+%+------------------------------------------------------------------------+
+%| NOTE: French translation of the freshly generated Academic Dossier CV.
+%| DATE: 2026-12-07
+%| Translation: OpenAI Codex; author review pending.
+%| Source data, bibliography, event titles and factual status preserved.
+%| Author: Antonio Michele Miti
+%| Credits: Repository CV sources; original credits retained in source.
+%+------------------------------------------------------------------------+
+
+
+\documentclass[a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+\usepackage{fontawesome}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Antonio Michele MITI}
+\lhead{Curriculum Vitae}
+\lfoot{\footnotesize\href{https://github.com/MasterToninus/cv}{Généré le 7 décembre 2026} }
+\rfoot{\thepage \hspace{1pt} / \pageref{LastPage}}
+
+\usepackage[backend=biber, style=ieee, maxnames=99]{biblatex}
+% Translate descriptive bibliography fields without editing the shared data.
+\DeclareFieldFormat{type}{%
+  \ifstrequal{#1}{Bachelor thesis}{Mémoire de bachelor}{%
+  \ifstrequal{#1}{Master Thesis}{Mémoire de master}{%
+  \ifstrequal{#1}{Doctoral thesis}{Thèse de doctorat}{#1}}}}
+\DeclareFieldFormat{pages}{%
+  \ifstrequal{#1}{to appear}{à paraître}{\mkpageprefix[pagination]{#1}}}
+
+\addbibresource{../data/publications.bib}
+
+
+\usepackage{academicons}
+\definecolor{orcidlogocol}{HTML}{A6CE39}
+
+\setlength\parindent{0pt}
+\setlength{\headheight}{13pt}
+\setlength{\emergencystretch}{2em}
+
+%barcharts
+% Command to create a colored rule
+% Usage: \crule[color]{width}{height}
+\newcommand{\crule}[3][black]{\textcolor{#1}{\rule{#2}{#3}}}
+
+% Command to create a progress bar
+% Usage: \progbar[color]{total_width}{filled_width}{height}
+\newcommand{\progbar}[4][black]{\crule[#1]{#3}{#4}\crule[#1!10!white!90]{#2}{#4}}
+
+%titles
+% Command to create a section block with a horizontal rule
+% Usage: \block{Title}
+\newcommand{\block}[1]{\par\Needspace{5\baselineskip}\hrule \vspace{0.2cm} \textbf{\Large #1} \par\nobreak\vspace{0.2cm}}
+
+% Command to create a larger section block with a horizontal rule
+% Usage: \Block{Title}
+\newcommand{\Block}[1]{\hrule \vspace{0.2cm} \textbf{\huge #1} \vspace{0.2cm}}
+
+% Command to create a new page section block without a horizontal rule
+% Usage: \blockNp{Title}
+\newcommand{\blockNp}[1]{\newpage \textbf{\Large #1} \vspace{0.2cm}}
+
+%longvoice
+% Command to create a long voice entry
+% Usage: \longvoice{Event_Title}{Type}{Url}{Approx_Date}{Organization}{Location}{Country}{Scheduled}
+\newcommand{\longvoice}[8]{
+	\begin{tabular}{@{}p{\dimexpr\linewidth-1.6cm-2\tabcolsep\relax}p{1.6cm}@{}}
+		\textbf{\href{#3}{#2: #1}} & #4
+		\\
+		\textit{#5, #6, #7;} & {\small\emph{#8}}
+	\end{tabular}
+	\vspace{.25em}
+}
+
+%voice
+% Command to create a short voice entry
+% Usage: \voice{what}{when}{where}{url}{info}
+\newcommand{\voice}[5]{%
+  \par\noindent\begin{minipage}{\linewidth}\raggedright
+  \ifstrempty{#4}{\textbf{#1}}{\href{#4}{\textbf{#1}}}\hfill\mbox{#2}%
+  \ifstrempty{#3}{}{\\\textit{#3}}%
+  \ifstrempty{#5}{}{\\{\small #5}}%
+  \end{minipage}\par\vspace{0.5em}}
+
+
+
+% Command to create a skill entry
+% Usage: \skill{Skill}{Level}
+\newcommand{\skill}[2]{\textbf{#1} \hfill #2 \\}
+
+% Command to create a skill entry with a progress bar
+% Usage: \skillbar{Skill}{total_width}{filled_width}{height}
+\newcommand{\skillbar}[4]{\textbf{#1} \hfill \progbar{#2}{#3}{#4} \\}
+
+% Command to create a text entry
+% Usage: \txt{Text}
+\newcommand{\txt}[1]{#1\\}
+
+% HAND-Tailored stuff
+\usepackage{tcolorbox}
+\usepackage{orcidlink}
+\usepackage{titlesec}
+
+\titleformat{\section}
+  {\bf\Large\scshape}{\thesection}{1em}{}
+
+\title{Curriculum Vitae}
+\author{\vspace{-1em}}
+\date{7 décembre 2026}
+
+% The build supplies only pages verified to contain no body text or graphics.
+\InputIfFileExists{\jobname.skip.tex}{}{}
+
+%---------- Document -----------
+\begin{document}
+
+\maketitle
+
+	\vfill
+
+	\begin{tcolorbox}
+		\begin{center}
+			\huge \textbf{Antonio Michele MITI}
+		\end{center}
+		\vspace{1em}
+
+		\begin{minipage}[t]{0.45\columnwidth}
+Dipartimento di Matematica Guido Castelnuovo,\\
+Sapienza Università di Roma,\\
+Piazzale Aldo Moro, 5,\\
+00185 Roma RM, Italie.\\
+\end{minipage}
+		\hfill
+		\begin{minipage}[t]{0.45\columnwidth}
+			\skill{\faPhone~ Téléphone}{+39~333~9825~418}
+			\skill{\faEnvelope~ Courriel}{\href{mailto:antoniomichele.miti@gmail.com}{antoniomichele.miti@gmail.com}}
+			\skill{\faGlobe~ Site web}{\href{https://www.antoniomiti.it/}{https://www.antoniomiti.it/}}
+			\skill{\faGithubSquare ~ Github}{\href{https://github.com/MasterToninus}{MasterToninus}}
+\skill{\orcidlink{0000-0002-8829-1943}~ Orcid}{\href{https://orcid.org/0000-0002-8829-1943}{0000-0002-8829-1943}}
+\end{minipage}
+	\end{tcolorbox}
+
+	\vfill
+
+	\begin{tcolorbox}
+		\begin{minipage}[t]{0.2\columnwidth}
+			\textbf{MOTS-CLÉS :}
+		\end{minipage}
+		\hfill
+		\begin{minipage}[t]{0.75\columnwidth}
+			\textbf{Géométrie différentielle et physique mathématique}
+		\begin{itemize}[leftmargin=*, itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt]
+\item[$\cdot$] Géométrie multisymplectique
+\item[$\cdot$] Algèbres $L_\infty$
+\item[$\cdot$] Structures supérieures
+\item[$\cdot$] Fondements axiomatiques de la physique
+\item[$\cdot$] Mécanique géométrique des systèmes de champs
+\item[$\cdot$] Quantification géométrique et algébrique
+\item[$\cdot$] Méthodes catégoriques et cohomologiques
+
+		\end{itemize}
+		\end{minipage}
+	\end{tcolorbox}
+
+	\vfill
+
+	\tableofcontents
+
+	\vfill
+
+	\clearpage
+
+%Header
+	\begin{minipage}[c]{0.6\columnwidth}
+		\center{\huge \textbf{Antonio Michele MITI}}
+		\\
+		\flushleft{\normalsize \textit{Chercheur en mathématiques spécialisé en géométrie différentielle, structures supérieures et applications à la physique.}}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.37\columnwidth}
+		\skill{Naissance}{1986 à Milan, Italie}
+		\skill{Nationalité}{Italienne}
+		\skill{Situation familiale}{Marié, 1 enfant (2025)}
+	\end{minipage}
+	\vspace{-0.25em}
+
+%Splash Page
+	\begin{minipage}[t]{0.6\columnwidth}
+
+
+
+\block{Dernier poste occupé}
+
+\voice{Chercheur postdoctoral (CIVIS-3i)}
+    {02/2024 -- 04/2026}
+    {Sapienza Universit\'a di Roma, Rome, Italie;}
+    {https://civis3i.univ-amu.fr/en/civis3i-alliance-programme}
+    {Projet de recherche MultiSymORI - Multisymplectic geometry: observables, reduction, and numerical integrators (MSCA-H2020 cofund).}
+
+
+
+
+
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.375\columnwidth}
+		\block{Langues}
+
+\skill{Italien}{Langue maternelle}
+\skill{Anglais}{TOEFL iBT : 102/120 (avr. 2018)}
+\skill{Français}{Débutant}
+
+		\block{{\large Compétences informatiques}}
+
+
+\skillbar{C/C++}
+			{1.4cm}
+			{0.6cm}
+			{0.25cm}
+\skillbar{Python}
+			{1.1cm}
+			{0.9cm}
+			{0.25cm}
+\skillbar{Haskell}
+			{1.5cm}
+			{0.5cm}
+			{0.25cm}
+\skillbar{Cuda}
+			{1.1cm}
+			{0.9cm}
+			{0.25cm}
+\skillbar{Java}
+			{1.2cm}
+			{0.8cm}
+			{0.25cm}
+\skillbar{Mathematica}
+			{1.4cm}
+			{0.6cm}
+			{0.25cm}
+\skillbar{\LaTeX}
+			{0.5cm}
+			{1.5cm}
+			{0.25cm}
+\skillbar{Linux (admin. sys.)}
+			{0.7cm}
+			{1.3cm}
+			{0.25cm}
+
+	\end{minipage}
+
+	\phantomsection
+	\addcontentsline{toc}{section}{Parcours}
+
+
+
+\block{Expérience professionnelle}
+
+\voice{Chercheur postdoctoral (Assegno di ricerca)}
+    {10/2022 -- 01/2024}
+    {Universit\'a Cattolica del Sacro Cuore, Brescia, Italie;}
+    {https://dipartimenti.unicatt.it/dmf-home}
+    {Financement de recherche en géométrie symplectique et multisymplectique et leurs applications.}
+\voice{Chercheur postdoctoral (MPIM)}
+    {10/2021 -- 09/2022}
+    {Max Planck Institute for Mathematics, Bonn, Allemagne;}
+    {https://www.mpim-bonn.mpg.de/}
+    {Financement de recherche sur les structures supérieures et leurs applications à la géométrie multisymplectique.}
+\voice{Stage en programmation Java}
+    {03/2016 -- 07/2016}
+    {CST s.r.l, Milan, Italie;}
+    {https://www.csttech.it/}
+    {Formation au langage de programmation Java et aux outils professionnels de développement logiciel.}
+\voice{Emploi étudiant en administration des systèmes}
+    {05/2014 -- 02/2015}
+    {LCM - Laboratorio di Calcolo e Multimedia, Universit\'a degli studi di Milano;}
+    {https://lcm.mi.infn.it/}
+    {Maintenance des grappes de calcul du LCM. Tutorat : installation et configuration du système Linux, cours de physique numérique.}
+
+
+
+
+
+\block{Formation}
+
+\voice{Doctorat en sciences : mathématiques}
+    {10/2018 -- 04/2021}
+    {KU Leuven, Belgique;}
+    {https://web.archive.org/save/http://scuoledidottorato.unicatt.it/phdschools/science-research-projects}
+    {Double diplôme : programme doctoral international en sciences.}
+\voice{Doctorat en sciences : mathématiques}
+    {11/2016 -- 09/2018}
+    {Universit\'a Cattolica del Sacro Cuore, Italie;}
+    {https://web.archive.org/save/http://scuoledidottorato.unicatt.it/phdschools/science-research-projects}
+    {Bourse de quatre ans avec prolongation liée à la COVID.}
+\voice{Master en physique}
+    {10/2013 -- 11/2015}
+    {Universit\'a degli Studi di Milano, Italie;}
+    {}
+    {Parcours de physique théorique axé sur les fondements et les méthodes mathématiques de la physique, la mécanique géométrique, la théorie algébrique des champs quantiques et les méthodes numériques.}
+\voice{Interruption des études}
+    {01/2011 -- 09/2013}
+    {pour raisons de santé.}
+    {}
+    {}
+\voice{Bachelor en physique}
+    {10/2005 -- 11/2010}
+    {Universit\'a degli Studi di Milano - Bicocca;}
+    {}
+    {Parcours de physique théorique axé sur la physique mathématique et les mécaniques classique et quantique.}
+
+
+
+
+	\blockNp{Diplômes}
+
+\voice{Doctorat en sciences : mathématiques}
+    {04/2021}
+    {(Double diplôme) Universit\'a Cattolica del Sacro Cuore et KU Leuven ;}
+    {https://web.archive.org/save/http://scuoledidottorato.unicatt.it/phdschools/science-research-projects}
+    {Directeurs de thèse : \href{http://docenti.unicatt.it/ita/mauro_spera/}{Mauro Spera}, \href{https://perswww.kuleuven.be/~u0096206/}{Marco Zambon}. \par Thèse : \href{https://limo.libis.be/primo-explore/fulldisplay?docid=LIRIAS3408626&context=L&vid=KULeuven&search_scope=ALL_CONTENT&tab=all_content_tab&lang=en_US}{Homotopy comomentum maps in multisymplectic geometry}.}
+\voice{Diplôme de master en physique théorique}
+    {11/2015}
+    {Universit\'a degli Studi di Milano;}
+    {https://fisica-lm.cdl.unimi.it/it}
+    {Directeurs de mémoire : \href{http://fisica.unipv.it/personale/Persona.php?ID=256}{Claudio Dappiaggi}, \href{http://users.mat.unimi.it/users/pizzocchero/}{Livio Pizzocchero}. \par Mémoire : \href{https://www.researchgate.net/publication/295548746_Algebraic_quantization_of_Jacobi_fields_and_geometric_approach_to_Peierls_brackets}{Algebraic quantization of Jacobi Fields and geometric approach to Peierls brackets}.}
+\voice{Diplôme de bachelor en physique}
+    {11/2010}
+    {Universit\'a degli Studi di Milano - Bicocca;}
+    {https://www.fisica.unimib.it/en}
+    {Directeur de mémoire : \href{http://staff.matapp.unimib.it/~/magri/}{Franco Magri}. \par Mémoire : \href{https://github.com/MasterToninus/TesiTriennale/blob/master/tesi.pdf}{Lie group theory and application to the rigid body mechanics}.}
+
+
+
+\block{Qualifications}
+
+\voice{Qualification aux fonctions de maître de conférences (section 25)}
+    {02/2022}
+    {}
+    {https://www.galaxie.enseignementsup-recherche.gouv.fr/ensup/qualification/Resultats_2022/qualifies_MCF_2022.pdf}
+    {Qualification française en mathématiques pures (n° 22225373453).}
+
+
+
+
+
+\block{Distinctions et financements}
+
+\voice{MSCA Seal of Excellence 2026}
+    {02/2026}
+    {Commission européenne, Horizon Europe;}
+    {https://www.dropbox.com/scl/fi/zr05hlqz8rpq4d9j51b7q/2602-MSCA-SealofExcellence.pdf?rlkey=ovu5ad8hmdjh9nkaqy8rmq3lb\&st=wbag5jwb\&dl=0}
+    {Proposition de projet \emph{GROCOMO-CFT -- Groupoid Covariance and Multilocal Observables in Classical Field Theories on Curved Backgrounds} (Horizon Europe MSCA-PF-2025, Univ. Lyon 1) reconnue par la Commission européenne pour sa grande qualité et recommandée pour un financement.}
+\voice{Progetto avvio alla ricerca 2025}
+    {02/2026}
+    {Sapienza Universit\'a di Roma;}
+    {https://research.uniroma1.it/cerca/irisap/SAP_RICERCA_2025_GROCO_MITI_A_01?anno=\&tipo=\&area=\&title=groupoid\&structure=\&form_build_id=form-DBnmXGkJc8k86RbACkhHb-lwkkcooJaQmzI4238724Q\&form_token=wq-Z-8duVSxCLFAB2wdHYw-dmNiRB4ijekxP1jC28B8\&form_id=irisap_search_form\&op=Cerca}
+    {Financement de recherche (2~800 euros) pour le projet de recherche GroCO.}
+\voice{Bourse de recherche à l'étranger}
+    {05/2023}
+    {Istituto Nazionale di Alta Matematica (INDAM);}
+    {https://www.altamatematica.it/wp-content/uploads/2022/12/bando-estero-2022-2023-1.pdf}
+    {Bourse de recherche (3~000 euros) pour un séjour de recherche en France.}
+\voice{Bourses de recherche}
+    {05/2021}
+    {Académie polonaise des sciences, EIMI Saint-Pétersbourg;}
+    {}
+    {Déclinées pour incompatibilité.}
+\voice{Bourse de doctorat}
+    {01/2017 -- 03/2021}
+    {Universit\'a Cattolica del Sacro Cuore;}
+    {https://www.dropbox.com/s/pmsg20xsxd6x5yf/External_Scholarship.pdf?dl=0}
+    {}
+\voice{Bourses de doctorat}
+    {10/2016}
+    {Universit\'a degli studi di Udine, University of Minho (Map-PDMA);}
+    {}
+    {Déclinées pour incompatibilité.}
+\voice{Premio di Studio e Laurea}
+    {12/2015}
+    {BCC di Carugate e Inzago;}
+    {https://web.archive.org/web/20191207203437/https://www.bccmilano.it/news/dettaglio_news_div.asp?i_menuID=54872\&hNewsID=132411}
+    {Prix de 1~200 euros décerné aux membres de la banque BCC ayant obtenu leur diplôme avec la note maximale durant l'année universitaire 2015-2016.}
+
+
+
+
+\par\vfill
+\block{Informations complémentaires}
+\begin{itemize}[leftmargin=*, topsep=0pt, partopsep=0pt, itemsep=0.1\baselineskip, parsep=0pt]
+\item[$\cdot$] Mon parcours professionnel a été marqué par plusieurs \emph{interruptions pour raisons de santé} dues à une dépression chronique, très récemment seulement mise en relation avec un trouble du spectre de l'autisme jusque-là non diagnostiqué -- désormais pris en charge de manière appropriée.
+\item[$\cdot$] Lors de mon dernier contrat, j'ai pris un \emph{congé parental} rémunéré à la suite de la naissance de ma fille, puis une interruption professionnelle non rémunérée de six mois liée à l'installation de ma famille en France.
+\end{itemize}
+
+
+	\clearpage
+	\section*{Enseignement et responsabilités collectives}
+	\phantomsection
+	\addcontentsline{toc}{section}{Enseignement et responsabilités collectives}
+
+		\begin{center}
+\begin{tabularx}{.5\linewidth}{|X|c|}
+\hline
+Cours dispensés aux niveaux master et doctorat & 5 \\
+\hline
+Heures d'enseignement & 58 \\
+\hline
+Colloques organisés & 4 \\
+\hline
+
+\end{tabularx}
+		\end{center}
+	\vspace{1em}
+
+
+
+\block{Enseignement}
+
+\voice{Réduction des observables (multi)-symplectiques}
+    {05/2024}
+    {Universit\'a degli Studi di Salerno, Fisciano, Italie;}
+    {https://www.antoniomiti.it/teaching/Obs-Constraint-2024/}
+    {Mini-cours dans le cadre d'un colloque, assuré conjointement avec le professeur Leonid Ryvkin.}
+\voice{Éléments de géométrie supérieure}
+    {10/2023 -- 12/2023}
+    {Universit\'a Cattolica del Sacro Cuore, Brescia, Italie;}
+    {https://dmf.unicatt.it/miti/teaching/IstGeoSup-22-23/}
+    {Assistant d'enseignement pour le cours de niveau master du professeur Mauro Spera.}
+\voice{Éléments de géométrie supérieure}
+    {10/2022 -- 12/2022}
+    {Universit\'a Cattolica del Sacro Cuore, Brescia, Italie;}
+    {https://dmf.unicatt.it/miti/teaching/IstGeoSup-22-23/}
+    {Assistant d'enseignement pour le cours de niveau master du professeur Mauro Spera.}
+\voice{Éléments de géométrie supérieure}
+    {10/2017 -- 01/2018}
+    {Universit\'a Cattolica del Sacro Cuore, Brescia, Italie;}
+    {http://docenti.unicatt.it/web/html/index.html\#/programmi/BS/2D9B/75017/2017/21065/MIH341/ita}
+    {Assistant d'enseignement pour le cours de niveau master du professeur Mauro Spera.}
+\voice{Topologie et géométrie différentielles}
+    {03/2018 -- 06/2018}
+    {Universit\'a Cattolica del Sacro Cuore, Brescia, Italie;}
+    {http://docenti.unicatt.it/web/html/index.html\#/programmi/BS/2D8B/75017/2017/21065/MGH344/ita}
+    {Assistant d'enseignement pour le cours de niveau master du professeur Mauro Spera.}
+
+
+
+
+
+\block{Affiliations}
+
+\voice{Chercheur MSCA (assegnista)}
+    {02/2024 -- 04/2026}
+    {Universit\'a di Roma la Sapienza, département de mathématiques - Rome, Italie;}
+    {https://www.mat.uniroma1.it/persone/miti}
+    {}
+\voice{Membre du \emph{projet émergent : Higher structures in differential geometry}}
+    {01/2023}
+    {Labex MiLyon, Lyon, France;}
+    {https://www.dropbox.com/s/36kh0vre45r38b2/2301-MiLyon-HigherGeometry.pdf?dl=0}
+    {}
+\voice{Membre du GNSAGA - Géométrie différentielle}
+    {01/2017}
+    {Istituto italiano di alta matematica (Indam);}
+    {https://web.archive.org/web/20170924125645/http://www.altamatematica.it/gnsaga/node/23}
+    {}
+
+
+
+
+
+\block{Organisation d'événements}
+
+\voice{Introduction à la pAQFT sur un espace-temps plat}
+    {12/2025}
+    {Département de mathématiques, Sapienza Università di Roma, Italie;}
+    {https://www.antoniomiti.it/teaching/aqft-2025/}
+    {Coorganisation d'un cours de niveau doctoral d'un mois, assuré par Fabrizio Zanello.}
+\voice{Structure difféologique des théories lagrangiennes des champs}
+    {11/2024 -- 12/2024}
+    {Institut Camille Jordan, Université Claude-Bernard Lyon 1, France;}
+    {https://www.antoniomiti.it/teaching/LFT-2024/}
+    {Séminaire de lecture de deux mois, coorganisé avec le professeur Marco D'Agostino.}
+\voice{Workshop on Multisymplectic Structures in Geometry and Physics}
+    {01/2024}
+    {Institut Camille Jordan, Université Claude-Bernard Lyon 1, France;}
+    {https://math.gmu.edu/~cblacke/lyon.html}
+    {Atelier international d'une journée, organisé en ligne conjointement avec le professeur Leonid Ryvkin et le docteur Casey Blacker.}
+\voice{Workshop on multisymplectic geometry}
+    {09/2020}
+    {KU Leuven, Louvain, Belgique;}
+    {https://wis.kuleuven.be/events/multisymplectic}
+    {Atelier international de deux jours, coorganisé avec le professeur Marco Zambon et tenu en ligne en raison des restrictions liées à la COVID.}
+
+
+
+
+
+\block{Autres responsabilités collectives}
+
+\voice{Évaluateur scientifique}
+    {06/2023 -- aujourd'hui}
+    {Évaluation d'articles pour les revues suivantes :}
+    {}
+    {SIGMA. Symmetry, Integrability and Geometry: Methods and Applications (ISSN 1815-0659); Geometriae Dedicata (ISSN 0046-5755); Differential Geometry and its Applications (DGA; ISSN 0926-2245).}
+\voice{Assistant en administration des systèmes informatiques}
+    {03/2017 -- 10/2018}
+    {Universit\'a Cattolica del Sacro Cuore, Brescia, Italie;}
+    {https://dipartimenti.unicatt.it/dmf-home}
+    {Maintenance des systèmes informatiques du département de mathématiques et de physique.}
+
+
+
+
+	\clearpage
+	\section*{Activités de recherche}
+	\phantomsection
+	\addcontentsline{toc}{section}{Activités de recherche}
+
+	\txt{Spécialiste de géométrie différentielle, je travaille sur les méthodes de géométrie supérieure, en particulier en géométrie symplectique et multisymplectique. Mes recherches portent sur la mécanique géométrique, les théories classiques des champs, la quantification et l'algèbre homotopique, avec un intérêt particulier pour les structures géométriques et les structures à homotopie près inspirées de la physique théorique. }
+
+		\begin{minipage}[t]{0.45\columnwidth}
+		\center
+\begin{tabularx}{\linewidth}{|X|c|}
+\hline
+Articles publiés & 7 \\
+\hline
+Prépublications & 2 \\
+\hline
+Articles en préparation & 3 \\
+\hline
+Expérience postdoctorale (années) & 5 \\
+\hline
+
+\end{tabularx}
+		\end{minipage}
+		\hfill
+		\begin{minipage}[t]{0.45\columnwidth}
+		\center
+\begin{tabularx}{\linewidth}{|X|c|}
+\hline
+Exposés invités & 17 \\
+\hline
+Communications et affiches & 20 \\
+\hline
+Colloques et écoles suivis & 59 \\
+\hline
+Séjours de recherche & 12 \\
+\hline
+
+\end{tabularx}
+		\end{minipage}
+	\vspace{1em}
+
+	{\block{Publications}
+
+	Toutes mes publications sont accessibles en ligne :
+	\begin{itemize}[leftmargin=*, itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt]
+		\item[$\cdot$] \textbf{Dropbox}: \url{https://www.dropbox.com/sh/asop74adf1c0gbi/AADDEeq-8XCf3IISOMzrlbroa?dl=0}
+
+		\item[$\cdot$] \textbf{ORCID}: \href{https://orcid.org/0000-0002-8829-1943}{0000-0002-8829-1943}
+
+	\end{itemize}
+
+	Mes données bibliométriques sont consultables à l'adresse suivante : \url{https://www.antoniomiti.it/bibliometrics/}~.
+
+\subsection*{Articles publiés}
+\begin{itemize}
+\item \fullcite{Miti2020}
+\item \fullcite{Miti2021a}
+\item \fullcite{Miti2021c}
+\item \fullcite{Miti2024}
+\item \fullcite{Blacker2024}
+\item \fullcite{Miti2025}
+\item \fullcite{Luongo2025}
+
+\end{itemize}
+\subsection*{Thèses et mémoires}
+\begin{itemize}
+\item \fullcite{Miti2010}
+\item \fullcite{Miti2015}
+\item \fullcite{Miti2021b}
+
+\end{itemize}
+\subsection*{Prépublications}
+\begin{itemize}
+\item \fullcite{Luongo2024}
+\item \fullcite{Fiorenza2026}
+
+\end{itemize}
+\subsection*{En cours de finalisation}
+\begin{itemize}
+\item \fullcite{DAgostino2026}
+\item \fullcite{Miti2026}
+\item \fullcite{Basu2026}
+
+\end{itemize}
+	}
+
+\vspace{1em}
+
+
+
+\block{Séjours de recherche}
+
+\voice{Institut Camille Jordan, Université Lyon 1}
+    {03/2026 -- 07/2026}
+    {Lyon, France;}
+    {https://physmath.pages.math.cnrs.fr/}
+    {Collaboration scientifique avec l'équipe de physique mathématique de l'ICJ dans le cadre de la période de mobilité CIVIS-3i (5 mois).}
+\voice{Département de mathématiques, Universit\'a degli studi di Salerno}
+    {02/2026}
+    {Fisciano, Italie;}
+    {http://geometria.dipmat.unisa.it/events.html}
+    {Collaboration scientifique avec l'équipe de recherche en géométrie et participation à un atelier (1 semaine).}
+\voice{Institut Mittag-Leffler}
+    {03/2025}
+    {Djursholm, Suède;}
+    {https://www.mittag-leffler.se/activities/cohomological-aspects-of-quantum-field-theory/}
+    {Programme thématique : Cohomological Aspects of Quantum Field Theory (1 mois).}
+\voice{Institut Camille Jordan, Université Lyon 1}
+    {10/2024 -- 12/2024}
+    {Lyon, France;}
+    {https://physmath.pages.math.cnrs.fr/}
+    {Collaboration scientifique avec l'équipe de physique mathématique de l'ICJ dans le cadre de la période de mobilité CIVIS-3i (2 mois).}
+\voice{Institut Camille Jordan, Université Lyon 1}
+    {12/2023 -- 01/2024}
+    {Lyon, France;}
+    {https://physmath.pages.math.cnrs.fr/}
+    {Collaboration scientifique avec l'équipe de physique mathématique de l'ICJ dans le cadre de la bourse INDAM de recherche à l'étranger (2 mois).}
+\voice{Département de mathématiques, University of Göttingen }
+    {07/2023}
+    {Göttingen, Allemagne;}
+    {https://www.uni-goettingen.de/en/606540.html}
+    {Collaboration scientifique avec F. Zanello et séminaire de recherche (1 semaine).}
+\voice{Institut Camille Jordan, Université Lyon 1}
+    {06/2023}
+    {Lyon, France;}
+    {https://physmath.pages.math.cnrs.fr/}
+    {Collaboration scientifique avec l'équipe de physique mathématique de l'ICJ et séminaire de recherche (2 semaines).}
+\voice{Département de mathématiques, KU Leuven}
+    {03/2023}
+    {Louvain, Belgique;}
+    {https://wis.kuleuven.be/meetkunde/research}
+    {Collaboration scientifique avec G. Sevestre et participation à l'atelier GMC (2 semaines).}
+\voice{Institut Camille Jordan, Université Lyon 1}
+    {02/2023}
+    {Lyon, France;}
+    {https://physmath.pages.math.cnrs.fr/}
+    {Collaboration scientifique avec l'équipe de physique mathématique de l'ICJ (1 mois).}
+\voice{Institut Camille Jordan, Université Lyon 1}
+    {12/2022}
+    {Lyon, France;}
+    {https://physmath.pages.math.cnrs.fr/}
+    {Collaboration scientifique avec L. Ryvkin et participation à l'atelier Higher Geometry (1 semaine).}
+\voice{Erwin Schrödinger International Institute for Mathematics and Physics}
+    {08/2022}
+    {Vienne, Autriche;}
+    {https://www.esi.ac.at/events/e430/}
+    {Programme thématique : Higher Structures and Field Theory (1 semaine).}
+\voice{Département de mathématiques, Universit\'a degli studi di Salerno}
+    {03/2019}
+    {Fisciano, Italie;}
+    {http://geometria.dipmat.unisa.it/events.html}
+    {Collaboration scientifique avec l'équipe de recherche en géométrie et séminaire de recherche (1 semaine).}
+
+
+
+
+	\blockNp{Exposés et communications}
+
+\longvoice{Canonical morphisms and homotopy fibers in higher Courant geometry: from twisted algebroids to higher Dirac structures}
+    {Exposé invité}
+    {https://ncatlab.org/nlab/show/Center+for+Quantum+and+Topological+Systems\#MitiSep2026}
+    {09/2026}
+    {NYU Abu Dhabi}
+    {En ligne}
+    {}
+    {}
+\longvoice{Construction and Reduction of the Lie infinity Algebra of Observables associated with a BV-Module}
+    {Exposé invité}
+    {https://www.mat.uniroma2.it/~ricerca/algebr/page-AREA_files/page-AREA-2_files/talks.html}
+    {10/2025}
+    {Tor Vergata, Università di Roma 2}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{A canonical morphism between twisted and untwisted higher Courant Lie infinity algebras}
+    {Exposé invité}
+    {https://www.mat.uniroma2.it/~kowalzig/ws.html}
+    {07/2025}
+    {Indam}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Canonical $L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r+1)$-Lie algebras}
+    {Exposé invité}
+    {https://iecl.univ-lorraine.fr/events/antonio-miti-rome-titre-a-venir/}
+    {06/2025}
+    {Institut Elie Cartan Lorraine}
+    {Metz}
+    {France}
+    {}
+\longvoice{Symmetries and Reduction of Multisymplectic Manifolds}
+    {Communication}
+    {https://sites.google.com/view/xix-yrw-verona/home}
+    {01/2025}
+    {Università di Verona}
+    {Vérone}
+    {Italie}
+    {}
+\longvoice{Symmetries and reduction of multisymplectic manifolds}
+    {Exposé invité}
+    {https://indico.math.cnrs.fr/event/12743/contributions/12152/}
+    {09/2024}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{Multisymplectic approach to LFT and the Stress-Energy tensor}
+    {Exposé invité}
+    {https://www.researchgate.net/publication/381297576_Multisymplectic_approach_to_LFT_the_Stress-Energy_tensor}
+    {05/2024}
+    {Università di Torino}
+    {Turin}
+    {Italie}
+    {}
+\longvoice{Multisymplectic observables and higher Courant algebroids}
+    {Exposé invité}
+    {https://sites.google.com/view/poisson2024/seminars-workshops?authuser=0}
+    {05/2024}
+    {Università di Napoli Federico II}
+    {Naples}
+    {Italie}
+    {}
+\longvoice{Multisymplectic observables and higher Courant algebroids}
+    {Exposé invité}
+    {http://wpage.unina.it/francesco.dandrea/Caprarola2024/speakers.html}
+    {03/2024}
+    {INFN}
+    {Caprarola}
+    {Italie}
+    {}
+\longvoice{Multisymplectic observables and higher Courant algebroids}
+    {Exposé invité}
+    {https://www.mathematik.uni-wuerzburg.de/mathematicalphysics/forschung/veranstaltungen/workshops-und-konferenzen/single/news/poisson-geometry-higher-structures-and-deformation-theory/}
+    {09/2023}
+    {University of Würzburg}
+    {Würzburg}
+    {Allemagne}
+    {}
+\longvoice{Multisymplectic observables and higher Courant algebroids}
+    {Exposé invité}
+    {https://www.uni-goettingen.de/de/50226.html?cid=844690}
+    {07/2023}
+    {University of Göttingen}
+    {Göttingen}
+    {Allemagne}
+    {}
+\longvoice{The multisymplectic structure of Lagrangian field theories}
+    {Communication}
+    {https://www.dropbox.com/s/lsaqjhq6g0rmagw/2307-Gottingen-MsLFT.pdf?dl=0}
+    {07/2023}
+    {University of Göttingen}
+    {Göttingen}
+    {Allemagne}
+    {}
+\longvoice{Symmetries and reduction of multisymplectic manifolds}
+    {Exposé invité}
+    {https://mathematicalphysicspavia.wordpress.com/2023/04/04/antonio-michele-miti-28-04-2023-symmetries-and-reduction-of-multisymplectic-manifoldsantonio-michele-miti/}
+    {04/2023}
+    {University of Pavia}
+    {Pavie}
+    {Italie}
+    {}
+\longvoice{Symmetries and reduction of multisymplectic manifolds}
+    {Communication}
+    {https://wis.kuleuven.be/events/young-researchers-workshop2023/abstractsforcontributedtalks}
+    {03/2023}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{On the Lie infinity algebra associated to higher Courant algebroids}
+    {Communication}
+    {https://www.dropbox.com/s/whusmg6kj8dbqd7/2302-Lyon-HigherGeoWorkgroup.pdf?dl=0}
+    {02/2023}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{First steps in geometric quantum mechanics}
+    {Communication}
+    {https://www.dropbox.com/s/oqd6psmeiexwhnt/2301-Brescia-PhdSeminar.pdf?dl=0}
+    {01/2023}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Multisymplectic observables and higher Courant algebroids}
+    {Exposé invité}
+    {https://indico.math.cnrs.fr/event/8621/}
+    {12/2022}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{Symmetries and reduction of multisymplectic manifolds}
+    {Exposé invité}
+    {https://www.esi.ac.at/events/t1028/}
+    {08/2022}
+    {ESI}
+    {Vienne}
+    {Autriche}
+    {}
+\longvoice{Symmetries and reduction of multisymplectic manifolds}
+    {Exposé invité}
+    {https://www.dropbox.com/s/2elzcczx7m0o9zf/2206-Brescia-YoungPeople4Math.pdf?dl=0}
+    {06/2022}
+    {University of Brescia}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Lie infinity structures via the Nijenhuis-Richardson algebra}
+    {Communication}
+    {https://www.dropbox.com/s/lq862vynwme0eyn/2206-Online-GoodMorningSfars.pdf?dl=0}
+    {06/2022}
+    {University of Göttingen}
+    {En ligne}
+    {-}
+    {}
+\longvoice{Symmetries and reduction of multisymplectic manifolds}
+    {Communication}
+    {https://www.mpim-bonn.mpg.de/node/11285}
+    {04/2022}
+    {MPIM}
+    {Bonn}
+    {Allemagne}
+    {}
+\longvoice{Morphisms and Yoneda lemma for stacks}
+    {Communication}
+    {https://www.dropbox.com/s/rfu7cw1plq0wpzb/2203-Bonn-StackMorphisms.pdf?dl=0}
+    {03/2022}
+    {MPIM}
+    {Bonn}
+    {Allemagne}
+    {}
+\longvoice{Gauge transformations of multisymplectic manifolds and L-infinity observables}
+    {Communication}
+    {https://www.dropbox.com/s/x267gvrge9xghq1/2112-Bonn-HigherSeminar.pdf?dl=0}
+    {12/2021}
+    {MPIM}
+    {Bonn}
+    {Allemagne}
+    {}
+\longvoice{Gauge transformations of multisymplectic manifolds and L-infinity observables}
+    {Communication}
+    {https://www.researchgate.net/publication/353463068_Gauge_transformations_of_multisymplectic_manifolds_and_L_observables}
+    {07/2021}
+    {EIMI}
+    {En ligne}
+    {-}
+    {}
+\longvoice{What is... Geometric Mechanics?}
+    {Communication}
+    {https://wis.kuleuven.be/agenda/PhdColloquia/ay20-21/copy4_of_PhD-coll-Molag}
+    {04/2021}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Homotopy co-moment maps for compact actions on spheres}
+    {Communication}
+    {https://www.researchgate.net/publication/344220375_Homotopy_co-moment_maps_for_compact_actions_on_spheres}
+    {09/2020}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Gauge transformations of multisymplectic manifolds and $L_\infty$ observables}
+    {Communication}
+    {https://www.researchgate.net/publication/344044689_Gauge_transformations_of_multisymplectic_manifolds_and_L_infinity_observables}
+    {05/2020}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{MultiSymplectic manifolds and homotopy co-momentum maps}
+    {Affiche}
+    {https://www.researchgate.net/publication/338019063_Multisymplectic_manifolds_and_Homotopy_co-momentum_maps}
+    {12/2019}
+    {University of Luxembourg}
+    {Luxembourg}
+    {Luxembourg}
+    {}
+\longvoice{Multisymplectic Geometry and Knots}
+    {Exposé invité}
+    {https://www.researchgate.net/publication/331939491_Multisymplectic_aspects_of_link_invariants}
+    {03/2019}
+    {Universita' degli Studi di Salerno}
+    {Fisciano}
+    {Italie}
+    {}
+\longvoice{(An introduction to )MultiSymplectic Geometry and Classical Field systems}
+    {Communication}
+    {https://www.dropbox.com/s/q68uv6hbbej8d09/1902-Talk-MultisymplecticFields.pdf?dl=0}
+    {02/2019}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{A Homotopy co-momentum Map in Hydrodynamics}
+    {Communication}
+    {https://www.researchgate.net/publication/329572409_Homotopy_co-momentum_Map_in_Hydrodynamics}
+    {12/2018}
+    {University of Coimbra}
+    {Coimbra}
+    {Portugal}
+    {}
+\longvoice{On some (multi)symplectic aspects of link invariants}
+    {Exposé invité}
+    {https://web.archive.org/web/20180424133109/https://wis.kuleuven.be/agenda/sem-geometry/academic-year-2017-2018/seminar_differential_geometry_Miti}
+    {05/2018}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{On the Convenient Category of Diffeological Spaces}
+    {Communication}
+    {https://www.dropbox.com/s/thm6unntpduynh3/1801-Talk-ConvenientDiffeological.pdf?dl=0}
+    {01/2018}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{An Invitation to Geometric Mechanics}
+    {Communication}
+    {https://www.dropbox.com/s/k066hn2ubovhaop/1711-talk-invitationGeoMec.pdf?dl=0}
+    {11/2017}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Multi-symplectic Geometry and Covariant Phase Space}
+    {Affiche}
+    {https://www.researchgate.net/publication/319301416_Multi-symplectic_Geometry_and_Covariant_Phase_Space}
+    {06/2017}
+    {ICMAT}
+    {Madrid}
+    {Espagne}
+    {}
+\longvoice{Covariant Phase Space Via Multysimplectic Geometry}
+    {Communication}
+    {https://www.researchgate.net/publication/319301194_Notes_on_Covariant_Phase_Space_via_MultiSymplectic_Geometry}
+    {05/2017}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Runde Summer 2016: Demystifying the Peierls' Brackets Construction}
+    {Exposé invité}
+    {https://www.dropbox.com/s/slk28t877e2nxtq/1607-Liepzig-RundeSummer.PDF?dl=0}
+    {07/2016}
+    {IMPRS, Mathematics in the Sciences}
+    {Leipzig}
+    {Allemagne}
+    {}
+
+
+	\block{Ateliers et colloques}
+
+\longvoice{Workshop on DG Manifolds in Geometry and Physics}
+    {Atelier}
+    {https://sites.google.com/view/rims2027dgmfd/}
+    {03/2027}
+    {RIMS}
+    {Kyoto}
+    {Japon}
+    {(prévu)}
+\longvoice{Mathematical Challenges in Quantum Mechanics 2027}
+    {Atelier}
+    {https://www.foqus.polimi.it/mcqm27/}
+    {02/2027}
+    {Politecnico di Milano}
+    {Milan}
+    {Italie}
+    {(prévu)}
+\longvoice{XXI Young Researchers Workshop on Geometry, Dynamics and Field Theory}
+    {Atelier}
+    {https://physmath.pages.math.cnrs.fr/events/gdf2026/\#xxi-young-researchers-workshop-on-geometry-dynamics-and-field-theory}
+    {01/2027}
+    {Istitut Camille Jordan}
+    {Lyon}
+    {France}
+    {(prévu)}
+\longvoice{Higher Structures in Rome}
+    {Atelier}
+    {https://www.mat.uniroma2.it/~kowalzig/operads/op.html}
+    {09/2026}
+    {Indam}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Higher Structures in Pavia}
+    {Atelier}
+    {http://wpage.unina.it/francesco.dandrea/Pavia2026/index.html}
+    {06/2026}
+    {University of Pavia}
+    {Pavie}
+    {Italie}
+    {}
+\longvoice{Super Geometry}
+    {Atelier}
+    {https://ryvkin.eu/conferences/sg2026/}
+    {06/2026}
+    {Université Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{Higher Differential Geometry}
+    {Atelier}
+    {https://www.wiko-greifswald.de/en/registrations/higher-differential-geometry}
+    {05/2026}
+    {University of Greifswald}
+    {Greifswald}
+    {Allemagne}
+    {}
+\longvoice{Bari-Salerno Differential Geometry Days}
+    {Atelier}
+    {https://www.dipmat2.unisa.it/people/vitagliano/www/workshop_BA-SA.html}
+    {02/2026}
+    {University of Salerno}
+    {Fisciano}
+    {Italie}
+    {}
+\longvoice{QFT at the crossroads between mathematics and physics}
+    {Atelier}
+    {https://sites.google.com/view/qft-at-the-crossroads/home?authuser=0}
+    {09/2025}
+    {Sapienza Università di Roma}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{61st Seminar Sophus Lie}
+    {Colloque}
+    {https://sites.google.com/view/slw61/home-page?authuser=0}
+    {09/2025}
+    {University of Rome Tor Vergata}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Geometry and Topology in Rome}
+    {Atelier}
+    {https://www.mat.uniroma2.it/~kowalzig/ws.html}
+    {07/2025}
+    {Indam}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Cohomological Aspects of Quantum Field Theory}
+    {Atelier}
+    {https://www.mittag-leffler.se/activities/cohomological-aspects-of-quantum-field-theory/}
+    {03/2025}
+    {Institut Mittag-Leffler}
+    {Djursholm}
+    {Suède}
+    {}
+\longvoice{XIX Young Researchers Workshop in Geometry, Dynamics and Field Theory}
+    {Atelier}
+    {https://sites.google.com/view/xix-yrw-verona/program?authuser=0}
+    {01/2025}
+    {Università di Verona}
+    {Vérone}
+    {Italie}
+    {}
+\longvoice{High Performance Computing and Quantum Computing – Seventh Edition}
+    {Atelier}
+    {https://eventi.cineca.it/en/hpc/high-performance-computing-and-quantum-computing-seventh-edition/bologna-20241212}
+    {12/2024}
+    {CINECA}
+    {Bologne}
+    {Italie}
+    {}
+\longvoice{Journées Physique-Mathématique}
+    {Atelier}
+    {https://indico.math.cnrs.fr/event/12743/overview}
+    {09/2024}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{GAP XIX: Moduli spaces and higher structures}
+    {Atelier}
+    {https://www1.mat.uniroma1.it/~fiorenza/GAP-Rome/GAP-XIX-2024-Rome.html}
+    {09/2024}
+    {Sapienza Università di Roma}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Focus Program on Poisson Geometry}
+    {Colloque}
+    {https://sites.google.com/view/poisson2024/poisson-2024?authuser=0}
+    {07/2024}
+    {Università di Napoli Federico II}
+    {Naples}
+    {Italie}
+    {}
+\longvoice{Geometric conservation laws in physics}
+    {Atelier}
+    {https://www.dropbox.com/scl/fi/j54tl4m10fl2scbrtc4sx/2405-Torino-Conservationlaws.pdf?rlkey=ay7nrxda4fg8lklvox578g6yj\&st=9t3jx47r\&dl=0}
+    {05/2024}
+    {Università di Torino}
+    {Turin}
+    {Italie}
+    {}
+\longvoice{Symmetry and Reduction in Poisson and Related Geometries}
+    {Atelier}
+    {https://sites.google.com/view/poisson2024/seminars-workshops/symmetry-reduction?authuser=0}
+    {05/2024}
+    {Università di Salerno}
+    {Fisciano}
+    {Italie}
+    {}
+\longvoice{Higher structures in Caprarola}
+    {Atelier}
+    {http://wpage.unina.it/francesco.dandrea/Caprarola2024/index.html}
+    {02/2024}
+    {INFN}
+    {Caprarola}
+    {Italie}
+    {}
+\longvoice{Workshop on Multisymplectic Structures in Geometry and Physics}
+    {Atelier}
+    {https://math.gmu.edu/~cblacke/lyon.html}
+    {01/2024}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{Atelier on Higher Structures in Differential Geometry}
+    {Atelier}
+    {https://ryvkin.eu/hs2023/index.html}
+    {10/2023}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{Poisson Geometry, Higher Structures, and Deformation Theory}
+    {Atelier}
+    {https://www.mathematik.uni-wuerzburg.de/mathematicalphysics/forschung/veranstaltungen/workshops-und-konferenzen/single/news/poisson-geometry-higher-structures-and-deformation-theory/}
+    {09/2023}
+    {University of Würzburg}
+    {Würzburg}
+    {Allemagne}
+    {}
+\longvoice{Dg-manifolds in Geometry and Physics}
+    {Atelier}
+    {https://indico.math.cnrs.fr/event/7885/}
+    {07/2023}
+    {IHP}
+    {Paris}
+    {France}
+    {}
+\longvoice{17th YOUNG RESEARCHERS WORKSHOP on Geometry, Mechanics and Control}
+    {Atelier}
+    {https://wis.kuleuven.be/events/young-researchers-workshop2023/young-researchers-workshop2023}
+    {03/2023}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Atelier on higher structures in differential geometry}
+    {Atelier}
+    {https://ryvkin.eu/atelier2022/}
+    {12/2022}
+    {Université Claude-Bernard Lyon 1}
+    {Lyon}
+    {France}
+    {}
+\longvoice{Higher structures and field theory}
+    {Atelier}
+    {https://www.esi.ac.at/events/e430/}
+    {08/2022}
+    {ESI}
+    {Vienne}
+    {Autriche}
+    {}
+\longvoice{YoungPeople4Math}
+    {Atelier}
+    {https://www.dropbox.com/s/2elzcczx7m0o9zf/2206-Brescia-YoungPeople4Math.pdf?dl=0}
+    {06/2022}
+    {University of Brescia}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Workshop on Foundations and Constructive Aspects of Quantum Field Theory}
+    {Atelier}
+    {https://en.www.math.fau.de/mathematical-physics/gandalf-lechner/events10056/workshop-lqp46/}
+    {06/2022}
+    {FAU-Erlangen-Nurnberg}
+    {Erlangen}
+    {Allemagne}
+    {}
+\longvoice{Young Researchers' Virtual Multisymplectic Geometry Conference}
+    {Atelier}
+    {https://public.eimi.ru/~cblacker/yrvmgc_21.html}
+    {07/2021}
+    {EIMI}
+    {En ligne}
+    {-}
+    {}
+\longvoice{Workshop on Multisymplectic Geometry}
+    {Atelier}
+    {https://wis.kuleuven.be/events/archive/multisymplectic}
+    {09/2020}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Higher Spin Gauge Theories, Topological Field Theory and Deformation Quantization}
+    {Atelier}
+    {http://www.solvayinstitutes.be/event/workshop/higher_spin_2020/higher_spin_2020.html}
+    {02/2020}
+    {ULB}
+    {Bruxelles}
+    {Belgique}
+    {}
+\longvoice{Supergeometry, supersymmetry and quantization}
+    {Colloque}
+    {http://math.uni.lu/SuperWork/SuperConference.html}
+    {12/2019}
+    {University of Luxembourg}
+    {Luxembourg}
+    {Luxembourg}
+    {}
+\longvoice{Souriau 2019}
+    {Colloque}
+    {https://web.archive.org/web/20190831102558/http://souriau2019.fr/?page_id=2}
+    {05/2019}
+    {Universite' Paris-Diderot}
+    {Paris}
+    {France}
+    {}
+\longvoice{Workshop on Singular foliations}
+    {Atelier}
+    {https://wis.kuleuven.be/agenda/sem-geometry/sem-geometry-upcoming}
+    {05/2019}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Higher Homotopy Algebras in Topology}
+    {Colloque}
+    {https://web.archive.org/web/20190831103619/https://www.mpim-bonn.mpg.de/node/9245}
+    {05/2019}
+    {MPIM-Bonn}
+    {Bonn}
+    {Allemagne}
+    {}
+\longvoice{Higher Geometric Structures along the Lower Rhine XII}
+    {Atelier}
+    {https://web.archive.org/web/20190831103524/https://www.math.ru.nl/~sagave/higher-structures-XII/}
+    {01/2019}
+    {Radboud University Nijmegen}
+    {Nijmegen}
+    {Pays-Bas}
+    {}
+\longvoice{The Noether Theorems, a hundred years later}
+    {Atelier}
+    {https://web.archive.org/web/20190831105634/http://noether.iecl.univ-lorraine.fr/noether_en.html}
+    {01/2019}
+    {Institut Henri Poincare'}
+    {Paris}
+    {France}
+    {}
+\longvoice{13th International YOUNG RESEARCHERS WORKSHOP on Geometry, Mechanics and Control}
+    {Atelier}
+    {https://web.archive.org/web/20190831103121/http://www.uc.pt/en/congressos/13yrw/programa}
+    {12/2018}
+    {University of Coimbra}
+    {Coimbra}
+    {Portugal}
+    {}
+\longvoice{Symplectic techniques in differential geometry}
+    {Atelier}
+    {https://www.uantwerpen.be/nl/personeel/sonja-hohloch/private-webpage/excellence-of-scienc/minicourses/}
+    {11/2018}
+    {ULB}
+    {Bruxelles}
+    {Belgique}
+    {}
+\longvoice{Symplectic techniques in differential geometry}
+    {Atelier}
+    {https://www.uantwerpen.be/nl/personeel/sonja-hohloch/private-webpage/excellence-of-scienc/minicourses/}
+    {11/2018}
+    {UAntwerpen}
+    {Anvers}
+    {Belgique}
+    {}
+\longvoice{Weekly Poisson Workshops}
+    {Atelier}
+    {https://wis.kuleuven.be/meetkunde/PoissonWorkingGroup}
+    {10/2018}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Poisson Geometry and Higher Structures}
+    {Atelier}
+    {https://web.archive.org/web/20190831103317/http://www1.mat.uniroma1.it/ricerca/convegni/2018/hippo2018/index.html}
+    {09/2018}
+    {Istituto Nazionale di Alta Matematica}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Workshop on MultiSymplecitc Geometry and Applications}
+    {Atelier}
+    {https://web.archive.org/web/20180704152639/http://www.math.univ-metz.fr/~wurzbacher/GEMSA.html}
+    {09/2018}
+    {Institut Elie Cartan Lorraine}
+    {Metz}
+    {France}
+    {}
+\longvoice{Focus Program on Poisson Geometry and Physics}
+    {Colloque}
+    {https://web.archive.org/web/20190831105328/http://www.fields.utoronto.ca/activities/18-19/poisson-2018}
+    {07/2018}
+    {Fields Institute for Research in Mathematical Sciences}
+    {Toronto}
+    {Canada}
+    {}
+\longvoice{12th International YOUNG RESEARCHERS WORKSHOP on Geometry, Mechanics and Control}
+    {Atelier}
+    {http://events.math.unipd.it/12YRW/}
+    {01/2018}
+    {Universita' degli Studi di Padova}
+    {Padoue}
+    {Italie}
+    {}
+\longvoice{Physics and Geometry}
+    {Atelier}
+    {https://agenda.infn.it/conferenceDisplay.py?confId=14261}
+    {11/2017}
+    {Universita' degli Studi di Bologna}
+    {Bologne}
+    {Italie}
+    {}
+\longvoice{Formal Theory of PDEs}
+    {Atelier}
+    {http://www.dipmat2.unisa.it/people/vitagliano/www/micro-workshop.html}
+    {11/2017}
+    {Universita' degli Studi di Salerno}
+    {Fisciano}
+    {Italie}
+    {}
+\longvoice{PADGE 2017}
+    {Colloque}
+    {https://web.archive.org/web/20170924130155/https://wis.kuleuven.be/events/padge2017}
+    {08/2017}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{QFT Day}
+    {Atelier}
+    {https://web.archive.org/web/20170924130005/http://www.matematica.unimi.it/extfiles/unimidire/66001/attachment/qft-day-2017-1.pdf}
+    {04/2017}
+    {Universita' degli Studi di Milano}
+    {Milan}
+    {Italie}
+    {}
+
+
+	\block{Formations complémentaires}
+
+\longvoice{Model Categories and Abstract Homotopy Theory}
+    {Cours doctoral}
+    {https://eugeniolandi.github.io/homotopy}
+    {03/2026}
+    {Sapienza Università di Roma}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Introduction to pAQFT on flat spacetimes}
+    {Cours doctoral}
+    {https://www.antoniomiti.it/teaching/aqft-2025/}
+    {12/2025}
+    {Sapienza Università di Roma}
+    {Rome}
+    {Italie}
+    {}
+\longvoice{Higher Structures in Geometry and Mathematical Physics}
+    {École thématique}
+    {https://conferences.cirm-math.fr/2697.html}
+    {04/2023}
+    {CIRM}
+    {Marseille}
+    {France}
+    {}
+\longvoice{Interactions between Poisson Geometry and Quantisation}
+    {École thématique}
+    {https://sites.google.com/view/poissonquantisation2023}
+    {03/2023}
+    {University of Gottingen}
+    {Gottingen}
+    {Allemagne}
+    {}
+\longvoice{Bicategories, categorification and quantum theory}
+    {École thématique}
+    {https://conferences.leeds.ac.uk/bcqt2022/}
+    {07/2022}
+    {University of Leeds}
+    {Leeds}
+    {Royaume-Uni}
+    {}
+\longvoice{Reading Seminar on Differentiable Stacks}
+    {Séminaire de lecture}
+    {https://www.dropbox.com/s/a9tmw4g8m58ymkf/2203-Bonn-StackReadingSeminar.pdf?dl=0}
+    {03/2022}
+    {MPIM}
+    {Bonn}
+    {Allemagne}
+    {}
+\longvoice{Toposes as Bridges - a short course}
+    {Cours doctoral}
+    {https://warwick.ac.uk/fac/sci/maths/research/events/events2021-22/toposesasbridges/}
+    {02/2022}
+    {Warwick University}
+    {En ligne}
+    {-}
+    {}
+\longvoice{Functional Programming and Domain-Specific Languages}
+    {Formation professionnelle}
+    {https://dtai.cs.kuleuven.be/events/fpcourse/}
+    {10/2019}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Summer School in Algebra and Topology}
+    {École thématique}
+    {https://web.archive.org/save/https://uclouvain.be/en/research-institutes/irmp/summer-school-in-algebra-and-topology-2019.html}
+    {09/2019}
+    {UCLouvain}
+    {Louvain la Neuve}
+    {Belgique}
+    {}
+\longvoice{XXII Summer Diffiety School}
+    {École thématique}
+    {https://sites.google.com/site/levicivitainstitute/Activities/DiffietySchools/xxii-summer-diffiety-school}
+    {07/2019}
+    {Diffiety Institute association and Levi-Civita association}
+    {Lizzano in Belvedere}
+    {Italie}
+    {}
+\longvoice{Mirror symmetry seminar}
+    {Séminaire de lecture}
+    {https://wis.kuleuven.be/algebra/mirror-symmetry-seminar}
+    {02/2019}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Introduction to Motivic Homotopy Theory}
+    {Cours doctoral}
+    {https://www.dropbox.com/s/fpqd1xsz4g8ecu4/1902-Verona-MotivicHomotopy.pdf?dl=0}
+    {02/2019}
+    {Universita' di Verona}
+    {Vérone}
+    {Italie}
+    {}
+\longvoice{Cartan's theory of local symmetries}
+    {Cours doctoral}
+    {https://wis.kuleuven.be/methusalem-pure-math/methusalem-lecture-series/methusalem-lecture-series}
+    {11/2018}
+    {KU Leuven}
+    {Louvain}
+    {Belgique}
+    {}
+\longvoice{Symplectic and Poisson geometry}
+    {Cours doctoral}
+    {https://web.archive.org/web/20190831102514/http://homepages.ulb.ac.be/~rklaasse/symplecticpoissongeometry.html}
+    {10/2018}
+    {ULB}
+    {Bruxelles}
+    {Belgique}
+    {}
+\longvoice{Summer School on Poisson Geometry}
+    {École thématique}
+    {https://web.archive.org/web/20190831105310/http://www.fields.utoronto.ca/activities/18-19/poisson-summer-school}
+    {07/2018}
+    {Fields Institute for Research in Mathematical Sciences}
+    {Toronto}
+    {Canada}
+    {}
+\longvoice{Diffeology, Categories and Toposes and Non-commutative Geometry}
+    {École thématique}
+    {https://web.archive.org/web/20171123204026/http://www.nesinkoyleri.org/eng/events-detail.php?egitimkod=203\#icerikler}
+    {06/2018}
+    {Nesin Mathematics Village}
+    {Sirince}
+    {Turquie}
+    {}
+\longvoice{Scientific computing with Python}
+    {Cours doctoral}
+    {https://web.archive.org/web/20180604081514/http://dmf.unicatt.it/~della/pythoncourse18/}
+    {06/2018}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Tools making research easy}
+    {Cours doctoral}
+    {https://web.archive.org/web/20180604080852/http://www.dmf.unicatt.it/kropf/scientifictools18.html}
+    {05/2018}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Control of biological functions mediated by nanostructured materials}
+    {Cours doctoral}
+    {https://www.dropbox.com/s/8udz4zmfaxr9xb8/1805-Course-Ciofani.pdf?dl=0}
+    {05/2018}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Classical and Quantum Knots}
+    {Cours doctoral}
+    {https://www.dropbox.com/s/stqvkes58o410zk/1802-Course-RiccaKnots.pdf?dl=0}
+    {02/2018}
+    {Universita' degli Studi di Milano Bicocca, Università degli Studi di Pavia}
+    {Milan}
+    {Italie}
+    {}
+\longvoice{Computational methods for the solution of Differential Equations}
+    {Cours doctoral}
+    {https://www.dropbox.com/s/q2rapau2k49n5t7/1802-Course-NumericalPdeAvella.pdf?dl=0}
+    {02/2018}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Category Theory}
+    {Cours de master}
+    {https://web.archive.org/web/20190831103757/http://www.mat.unimi.it/users/mantovani/}
+    {09/2017}
+    {Universita' degli Studi di Milano}
+    {Milan}
+    {Italie}
+    {}
+\longvoice{11th International Summer School on Geometry, Mechanics and Control}
+    {École thématique}
+    {https://web.archive.org/web/20170623165825/http://gmcnet.webs.ull.es/?q=activity-detaill/1812}
+    {06/2017}
+    {ICMAT}
+    {Madrid}
+    {Espagne}
+    {}
+\longvoice{Graduate School: Introduction To Geometric Analysis: The Atiyah-Singer Index Theorem}
+    {École thématique}
+    {https://web.archive.org/web/20170623165642/http://www.bcamath.org/es/workshops/bcam-upv-ehu-graduate-school-geometry}
+    {06/2017}
+    {BCAM}
+    {Bilbao}
+    {Espagne}
+    {}
+\longvoice{Complex Geometry mod 1}
+    {Cours de master}
+    {http://www.ccdmat.unimi.it/it/corsiDiStudio/2015/F4Yof1/F4Y-A/F4Y-114/F4Y-114.15.1/programma_it.html}
+    {03/2017}
+    {Universita' degli Studi di Milano}
+    {Milan}
+    {Italie}
+    {}
+\longvoice{Differential Topology and Geometry}
+    {Cours de master}
+    {http://docenti.unicatt.it/web/html/index.html\#/programmi/BS/2D8B/75017/2017/21065/MGH344/ita}
+    {03/2017}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Python for computational science}
+    {Formation}
+    {https://web.archive.org/web/20170623170252/https://eventi.cineca.it/en/hpc/python-computational-science}
+    {02/2017}
+    {CINECA-SCAI}
+    {Milan}
+    {Italie}
+    {}
+\longvoice{Topics in Symplectic and Multi-symplectic Geometry}
+    {Cours doctoral}
+    {https://web.archive.org/save/http://scuoledidottorato.unicatt.it/phdschools/science-10545.html}
+    {01/2017}
+    {Universita' Cattolica del Sacro Cuore}
+    {Brescia}
+    {Italie}
+    {}
+\longvoice{Geometric Cauchy problems on Lorentzian manifolds}
+    {École thématique}
+    {https://web.archive.org/web/20170623170457/http://www-app.uni-regensburg.de/Fakultaeten/MAT/GK/index.php/Summer_School_2016}
+    {07/2016}
+    {University of Regensburg}
+    {Ratisbonne}
+    {Allemagne}
+    {}
+\longvoice{XIX Summer Diffiety School}
+    {École thématique}
+    {https://web.archive.org/web/20170623170547/https://sites.google.com/site/levicivitainstitute//Activities/DiffietySchools/xix-summer-diffiety-school}
+    {07/2016}
+    {Diffiety Institute association and Levi-Civita association}
+    {Lizzano in Belvedere}
+    {Italie}
+    {}
+\longvoice{Causal Fermion Systems}
+    {École thématique}
+    {https://web.archive.org/web/20170623170718/http://www.uni-regensburg.de/mathematics/causal-fermion-systems/}
+    {03/2016}
+    {University of Regensburg}
+    {Ratisbonne}
+    {Allemagne}
+    {}
+\longvoice{Introduction to Scientific and Technical Computing in C++}
+    {Formation}
+    {https://web.archive.org/save/http://www.hpc.cineca.it/content/introduction-object-oriented}
+    {03/2016}
+    {CINECA-SCAI}
+    {Milan}
+    {Italie}
+    {}
+\longvoice{B2 General English Intensive course}
+    {Formation}
+    {https://www.britishcouncil.it/en/english/courses-adults/general}
+    {01/2016}
+    {British Council Milano}
+    {Milan}
+    {Italie}
+    {}
+\longvoice{Introduction to Scientific Programming using GPGPU and CUDA}
+    {Formation}
+    {https://web.archive.org/web/20170623171128/http://www.hpc.cineca.it/content/introduction-to-gpu}
+    {03/2014}
+    {CINECA-SCAI}
+    {Milan}
+    {Italie}
+    {}
+
+
+
+
+\clearpage
+\section*{Référents scientifiques}
+\phantomsection
+\addcontentsline{toc}{section}{Référents scientifiques}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{http://docenti.unicatt.it/ita/mauro_spera/}{Mauro Spera}} & \textit{Professeur titulaire} \\
+\textit{Département de mathématiques et de physique - UCSC, Brescia, Italie;} & {\small\href{mailto:mauro.spera@unicatt.it}{\nolinkurl{mauro.spera@unicatt.it}}} \\
+{\small Directeur de thèse et mentor lors de mon contrat postdoctoral à l'UCSC.} & \\
+\end{tabularx}
+\end{minipage}\par
+\vspace{0.4cm}
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{https://www.kuleuven.be/wieiswie/en/person/00096206}{Marco Zambon}} & \textit{Professeur titulaire} \\
+\textit{Département de mathématiques - KU Leuven, Louvain, Belgique;} & {\small\href{mailto:marco.zambon@kuleuven.be}{\nolinkurl{marco.zambon@kuleuven.be}}} \\
+{\small Directeur de thèse.} & \\
+\end{tabularx}
+\end{minipage}\par
+\vspace{0.4cm}
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{http://people.mpim-bonn.mpg.de/blohmann/}{Christian Blohmann}} & \textit{Chercheur permanent} \\
+\textit{Max Planck Institute for Mathematics, Bonn, Allemagne;} & {\small\href{mailto:blohmann@mpim-bonn.mpg.de}{\nolinkurl{blohmann@mpim-bonn.mpg.de}}} \\
+{\small Mentor lors de mon contrat postdoctoral au MPIM.} & \\
+\end{tabularx}
+\end{minipage}\par
+\vspace{0.4cm}
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{https://www1.mat.uniroma1.it/~fiorenza/}{Domenico Fiorenza}} & \textit{Professeur titulaire} \\
+\textit{Università di Roma La Sapienza, Rome, Italie;} & {\small\href{mailto:domenico.fiorenza@uniroma1.it}{\nolinkurl{domenico.fiorenza@uniroma1.it}}} \\
+{\small Mentor lors de mon contrat postdoctoral CIVIS-3i.} & \\
+\end{tabularx}
+\end{minipage}\par
+\vspace{0.4cm}
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{https://math.univ-lyon1.fr/~frabetti/}{Alessandra Frabetti}} & \textit{Maîtresse de conférences} \\
+\textit{Institut Camille Jordan, Université Claude Bernard Lyon 1, Villeurbanne, France;} & {\small\href{mailto:frabetti@math.univ-lyon1.fr}{\nolinkurl{frabetti@math.univ-lyon1.fr}}} \\
+{\small Mentore lors de la période de mobilité de mon contrat postdoctoral CIVIS-3i.} & \\
+\end{tabularx}
+\end{minipage}\par
+\vspace{0.4cm}
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{http://www.dipmat2.unisa.it/people/vitagliano/www/}{Luca Vitagliano}} & \textit{Professeur titulaire} \\
+\textit{Département de mathématiques - Universit\'a degli studi di Salerno, Fisciano, Italie;} & {\small\href{mailto:lvitagliano@unisa.it}{\nolinkurl{lvitagliano@unisa.it}}} \\
+{\small Hôte lors de mes séjours de recherche à l'université de Salerne.} & \\
+\end{tabularx}
+\end{minipage}\par
+\vspace{0.4cm}
+\noindent\begin{minipage}{\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{\href{https://iecl.univ-lorraine.fr/membre-iecl/wurzbacher-tilmann/}{Tilmann Wurzbacher}} & \textit{Professeur titulaire} \\
+\textit{Institut \'Elie Cartan - Universit\'e de Lorraine, Metz, France;} & {\small\href{mailto:tilmann.wurzbacher@univ-lorraine.fr}{\nolinkurl{tilmann.wurzbacher@univ-lorraine.fr}}} \\
+{\small Rapporteur externe et membre du jury de ma thèse de doctorat.} & \\
+\end{tabularx}
+\end{minipage}\par
+
+
+
+\end{document}

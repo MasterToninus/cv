@@ -7,3 +7,7 @@ Use the [naming convention](../AGENTS.md#ai-document-filenames-and-versions): `Y
 Start each new adaptation from the [fresh-generation workflow](../AGENTS.md#tailoring-a-cv-for-a-position). Keep PDFs and auxiliary files in `build/`, substantive notes in [`docs/ai-tailored/`](../docs/ai-tailored/README.md), and provenance records in [`docs/AI-policy-disclosure/`](../docs/AI-policy-disclosure/README.md).
 
 See [standalone compilation](../docs/build.md#standalone-documents) and [author-confirmed data](../docs/confirmed-data.md) before reusing a variant.
+
+## Translations
+
+- [French academic dossier](2026-Cv-Tony-Academic-Dossier-FR-Draft.tex): translation prepared on 7 December 2026, pending author review. See the [source and validation notes](../docs/ai-tailored/2026-Cv-Tony-Academic-Dossier-FR-Draft-Notes.md).
