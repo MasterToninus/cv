@@ -1,0 +1,211 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Rényi Postdoctoral Fellowship 2027, Budapest. Application completed.
+%| File: 2026-Cv-Tony-Budapest-Renyi-29653.tex
+%| DATE: 2026-12-17 (first adaptation). Clean export 2026-12-20.
+%| Author: Antonio Michele Miti
+%| Credits: Academic CV generator, repository data and SDU publication macros.
+%| Codex assisted selection, copyediting, verification and layout.
+%| Base: gen/Cv-Academic.tex regenerated 17 December 2026.
+%+------------------------------------------------------------------------+
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{charter,microtype,csquotes}
+\usepackage[scaled=.93]{helvet}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  doi=true,
+  eprint=true,
+  url=true,
+  isbn=false,
+  giveninits=false,
+  maxbibnames=99,
+  minbibnames=4,
+  maxcitenames=99,
+  mincitenames=4
+]{biblatex}
+\addbibresource{../data/publications.bib}
+
+% Keep the shared database intact. Use issue records for the two online-first
+% articles, and distinguish the conference paper from its full preprint.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{\step[typesource=preprint, typetarget=unpublished]}
+    \map{\step[typesource=draft, typetarget=unpublished]}
+  }
+}
+
+
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Academic CV and publications | Antonio Michele Miti},
+  pdfsubject={Rényi Postdoctoral Fellowship 2027, Budapest},pdfauthor={Antonio Michele Miti},pdflang={en-GB}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\definecolor{ink}{HTML}{1E3545}
+\definecolor{muted}{HTML}{445D6B}
+\definecolor{linegrey}{HTML}{ABC2C6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Antonio Michele Miti}
+\fancyhead[R]{\small\sffamily\color{muted}Curriculum vitae\enspace\textbar\enspace Rényi Postdoctoral Fellowship}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Antonio Michele Miti}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}20 December 2026\quad\textbar\quad \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\cvtitle}[1]{{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\block}[1]{%
+  \par\addvspace{13pt}{\large\bfseries\color{ink}#1}\par
+  \vspace{-6pt}{\color{linegrey}\rule{\linewidth}{0.5pt}}\par\nobreak\vspace{4pt}}
+\newcommand{\rowgap}{7pt}
+\newcommand{\cvitem}[3]{%
+  \noindent\begin{minipage}[t]{35mm}\raggedright\small\sffamily\leavevmode\color{muted}#1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright
+  \textbf{#2}\par #3\strut\end{minipage}\par\addvspace{\rowgap}}
+\newcommand{\talk}[3]{\cvitem{#1}{#2}{#3}}
+\newcounter{work}
+\DeclareNameAlias{author}{given-family}
+\DeclareDelimFormat{finalnamedelim}{\addcomma\space}
+\DeclareFieldFormat{pubtitle}{#1}
+\DeclareFieldFormat{doilink}{\href{https://doi.org/#1}{DOI\enspace\nolinkurl{#1}}}
+\DeclareFieldFormat{arxivlink}{\href{https://arxiv.org/abs/#1}{arXiv\enspace\nolinkurl{#1}}}
+% The two corrected titles follow the public title page and the arXiv record.
+\newbibmacro{renyititle}{%
+  \iffieldequalstr{entrykey}{Fiorenza2026}
+   {$L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r{+}1)$-Lie algebroids}
+   {\iffieldequalstr{entrykey}{Miti2015}
+     {Algebraic quantization of Jacobi fields and geometric approach to Peierls brackets}
+     {\iffieldequalstr{entrykey}{Miti2021c}
+       {A hydrodynamical homotopy co-momentum map and a multisymplectic interpretation of higher-order linking numbers}
+       {\printfield[pubtitle]{title}}}}}
+\DeclareCiteCommand{\worktitle}{}{\usebibmacro{renyititle}}{}{}
+\DeclareCiteCommand{\workauthors}{}{\printnames{author}}{}{}
+\DeclareCiteCommand{\worklinks}{}{%
+  \iffieldundef{doi}{}{\printfield[doilink]{doi}}%
+  \iffieldequalstr{entrykey}{Luongo2025}{}{%
+    \iffieldundef{eprint}{}{\iffieldundef{doi}{}{\printtext{\quad\textbar\quad}}%
+      \printfield[arxivlink]{eprint}}}}{}{}
+\newcommand{\work}[2]{%
+  \refstepcounter{work}\label{pub:#1}%
+  \noindent\makebox[8mm][l]{\sffamily\bfseries\color{muted}\thework}%
+  \begin{minipage}[t]{\dimexpr\linewidth-8mm\relax}\raggedright
+    {\bfseries\worktitle{#1}\par}%
+    {\small\workauthors{#1}\par}%
+    {\small #2\par}%
+    {\footnotesize\sffamily\color{muted}\worklinks{#1}\par}%
+  \end{minipage}\par\addvspace{12pt}}
+\begin{document}
+\pdfbookmark[1]{Academic profile}{cvprofile}
+\cvtitle{Antonio Michele Miti}
+{\sffamily\small\color{muted}%
+\href{mailto:antoniomichele.miti@gmail.com}{antoniomichele.miti@gmail.com}\hfill
+\href{https://www.antoniomiti.it/}{www.antoniomiti.it}\hfill
+\href{https://orcid.org/0000-0002-8829-1943}{ORCID\enspace 0000-0002-8829-1943}\par}
+
+\block{Research interests}
+I study symmetries and observables in multisymplectic geometry, with applications to geometric mechanics and classical field theory. My work focuses on homotopy comomentum maps, higher Dirac and Courant structures, and the reduction of observable $L_\infty$-algebras.
+
+\block{Postdoctoral appointments}
+\cvitem{Feb 2024 -- Apr 2026}{Sapienza Università di Roma, Italy}
+{\href{https://civis3i.univ-amu.fr/en/civis3i-alliance-programme}{CIVIS-3i postdoctoral fellow, MSCA COFUND}. MultiSymORI project on multisymplectic geometry, observables, reduction and numerical integrators.}
+\cvitem{Oct 2022 -- Jan 2024}{Università Cattolica del Sacro Cuore, Brescia, Italy}
+{Postdoctoral fellow (\emph{assegno di ricerca}) in symplectic and multisymplectic geometry and their applications.}
+\cvitem{Oct 2021 -- Sep 2022}{Max Planck Institute for Mathematics, Bonn, Germany}
+{Postdoctoral fellow in higher structures and their applications to multisymplectic geometry.}
+
+\block{Education}
+\cvitem{Apr 2021}{Doctorate in Science, Mathematics}
+{Università Cattolica del Sacro Cuore and KU Leuven, joint doctoral programme.\\
+\href{https://arxiv.org/abs/2105.05645}{\emph{Homotopy comomentum maps in multisymplectic geometry}}.\\
+Supervised by Mauro Spera and Marco Zambon.}
+\cvitem{Nov 2015}{Master's degree in Theoretical Physics}
+{Università degli Studi di Milano.\\
+\href{https://doi.org/10.13140/RG.2.1.4219.8805}{\emph{Algebraic quantization of Jacobi fields and geometric approach to Peierls brackets}}.\\
+Supervised by Claudio Dappiaggi and Livio Pizzocchero.}
+\cvitem{Nov 2010}{Bachelor's degree in Physics}
+{Università degli Studi di Milano-Bicocca.}
+
+\block{Selected distinctions and grants}
+\cvitem{Feb 2026}{Marie Sk\l{}odowska-Curie Actions Seal of Excellence}
+{European Commission, Horizon Europe. Proposal \emph{GROCOMO-CFT} on groupoid covariance and multilocal observables in classical field theories.}
+\cvitem{Feb 2026}{Progetto avvio alla ricerca 2025}
+{Sapienza Università di Roma. Research grant of EUR~2,800 for the GroCO project.}
+\cvitem{May 2023}{Research Abroad Grant}
+{Istituto Nazionale di Alta Matematica. EUR~3,000 for a research stay in France.}
+
+\block{Academic qualification}
+\cvitem{Feb 2022}{Qualification aux fonctions de maître de conférences}
+{France, section 25 (mathematics).}
+
+\clearpage
+\pdfbookmark[1]{Publications}{cvpublications}
+\cvtitle{Publications}
+\block{Journal articles}
+\work{Miti2024}{\emph{Communications in Contemporary Mathematics} \textbf{27} (2025), no.~8, 2550006.}
+\work{Miti2025}{\emph{Differential Geometry and its Applications} \textbf{100} (2025), 102272.}
+\work{Blacker2024}{\emph{SIGMA} \textbf{20} (2024), 061, 47 pp.}
+\work{Miti2021c}{\emph{Journal of the Australian Mathematical Society} \textbf{112} (2022), no.~3, 335--354.}
+\work{Miti2021a}{\emph{Bollettino dell'Unione Matematica Italiana} \textbf{14} (2021), no.~2, 269--284.}
+\work{Miti2020}{\emph{Journal of Symplectic Geometry} \textbf{18} (2020), no.~6, 1751--1785.}
+
+\block{Conference proceedings}
+\work{Luongo2025}{\emph{62nd ACM/IEEE Design Automation Conference (DAC)}, San Francisco, 2025, pp.~1--7.}
+
+\block{Preprints}
+\work{Fiorenza2026}{Preprint, 2026.}
+\work{Luongo2024}{Preprint, 2024. Full version of the conference paper listed as item~\ref{pub:Luongo2025}.}
+
+\clearpage
+\pdfbookmark[1]{Research and teaching activities}{cvactivities}
+\renewcommand{\rowgap}{4.7pt}
+\cvtitle{Research and teaching activities}
+\block{Selected invited talks}
+\talk{Sep 2026}{\href{https://ncatlab.org/nlab/show/Center+for+Quantum+and+Topological+Systems\#MitiSep2026}{Canonical morphisms and homotopy fibers in higher Courant geometry: from twisted algebroids to higher Dirac structures}}{NYU Abu Dhabi, online.}
+\talk{Oct 2025}{\href{https://www.mat.uniroma2.it/~ricerca/algebr/page-AREA_files/page-AREA-2_files/talks.html}{Construction and Reduction of the Lie infinity Algebra of Observables associated with a BV-Module}}{Università degli Studi di Roma Tor Vergata, Rome.}
+\talk{Jun 2025}{\href{https://iecl.univ-lorraine.fr/events/antonio-miti-rome-titre-a-venir/}{Canonical $L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r+1)$-Lie algebras}}{Institut Élie Cartan de Lorraine, Metz.}
+\talk{Sep 2024}{\href{https://indico.math.cnrs.fr/event/12743/contributions/12152/}{Symmetries and reduction of multisymplectic manifolds}}{Université Claude Bernard Lyon 1, Lyon.}
+\talk{May 2024}{\href{https://www.researchgate.net/publication/381297576_Multisymplectic_approach_to_LFT_the_Stress-Energy_tensor}{Multisymplectic approach to LFT and the Stress-Energy tensor}}{Università degli Studi di Torino, Turin.}
+\talk{Jul 2023}{\href{https://www.uni-goettingen.de/de/50226.html?cid=844690}{Multisymplectic observables and higher Courant algebroids}}{University of Göttingen, Göttingen.}
+
+\block{Selected research visits and programmes}
+\cvitem{Mar -- Jul 2026\\Oct -- Dec 2024}{Institut Camille Jordan, Université Claude Bernard Lyon 1, France}
+{Research visits with the mathematical physics group.}
+\cvitem{Feb 2026}{Università degli Studi di Salerno, Fisciano, Italy}
+{Research visit and workshop with the geometry group.}
+\cvitem{Mar 2025}{Institut Mittag-Leffler, Djursholm, Sweden}
+{\href{https://www.mittag-leffler.se/activities/cohomological-aspects-of-quantum-field-theory/}{Thematic programme on cohomological aspects of quantum field theory.}}
+\cvitem{Aug 2022}{Erwin Schrödinger International Institute, Vienna, Austria}
+{\href{https://www.esi.ac.at/events/e430/}{Thematic programme on higher structures and field theory.}}
+
+\block{Academic organisation}
+\cvitem{Dec 2025}{\href{https://www.antoniomiti.it/teaching/aqft-2025/}{Introduction to pAQFT on flat spacetime}}
+{Co-organiser of a doctoral course taught by Fabrizio Zanello at Sapienza, Rome.}
+\cvitem{Nov -- Dec 2024}{\href{https://www.antoniomiti.it/teaching/LFT-2024/}{Diffeological structure of Lagrangian field theories}}
+{Reading seminar co-organised with Marco D'Agostino at Institut Camille Jordan.}
+\cvitem{Jan 2024}{\href{https://math.gmu.edu/~cblacke/lyon.html}{Workshop on Multisymplectic Structures in Geometry and Physics}}
+{Online workshop co-organised with Leonid Ryvkin and Casey Blacker.}
+
+\block{Teaching and service}
+\cvitem{May 2024}{\href{https://www.antoniomiti.it/teaching/Obs-Constraint-2024/}{Reduction of (multi)-symplectic observables}}
+{Conference mini-course taught jointly with Leonid Ryvkin in Fisciano, Italy.}
+\cvitem{2017--18, 2022, 2023}{Teaching assistant, Università Cattolica del Sacro Cuore, Brescia}
+{Master's courses in higher geometry and in differential topology and geometry.}
+\noindent\begin{minipage}[t]{35mm}\small\sffamily\leavevmode\color{muted}Peer review\end{minipage}%
+\begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright Referee for \emph{SIGMA}, \emph{Geometriae Dedicata} and \emph{Differential Geometry and its Applications}.\end{minipage}
+\end{document}
