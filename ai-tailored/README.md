@@ -1,6 +1,8 @@
 # AI-assisted application documents
 
-Standalone CVs, publication lists, bibliographies, and scientific portfolios adapted for particular applications. They are independent of the generated outputs.
+Standalone CVs, publication lists, bibliographies and scientific portfolios are independent of the generated outputs.
+
+For industry applications, start with the [four reusable CVs and their review status](../docs/jobs-industry/README.md). The [approved Quantum CV](2026-Cv-Tony-Industry-Quantum.tex) is the first base.
 
 Use the [naming convention](../AGENTS.md#ai-document-filenames-and-versions): `YYYY-<Type>-Tony-<Target>[-<Role>][-Draft].tex`. A draft suffix indicates pending review; compilation alone does not establish approval.
 

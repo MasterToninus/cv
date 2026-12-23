@@ -30,6 +30,12 @@ Add a short README when introducing a versioned source or documentation director
 
 ## Tailoring a CV for a position
 
+For industry roles, select the closest [career transition CV](docs/jobs-industry/README.md)
+first. Reuse an approved, current base unchanged when it meets the requirements.
+Keep company-specific changes exceptional and preserve the base. For a new base,
+a refresh or a necessary variant, follow the checks below and retain approved
+wording wherever it still applies.
+
 Whenever the user asks to adapt a CV to a job, call, or academic position, start
 from a freshly generated CV using the current repository data. Apply this
 workflow on every request, even when a previous tailored version exists.
@@ -55,9 +61,9 @@ workflow on every request, even when a previous tailored version exists.
    data; refreshing the website snapshot is a separate, deliberate operation.
    If validation or generation fails, fix or report the failure before adapting
    the CV; do not silently fall back to an older generated file.
-5. Choose the newly generated TeX matching the requested position: normally
-   `gen/Cv-Industry.tex` for industry, and `gen/Cv-Academic.tex` or
-   `gen/Cv-Academic-Dossier.tex` for academic applications. Honor any format
+5. Use the freshly generated `gen/Cv-Academic.tex` for industry transition
+   CVs, retaining its standard template, macros and style. For academic CVs,
+   choose `gen/Cv-Academic.tex` or `gen/Cv-Academic-Dossier.tex`. Honor any format
    explicitly requested by the user. Use `gen/All-Publications.tex` when a
    publication list is needed.
 6. Copy that generated TeX into `ai-tailored/`, following the naming convention

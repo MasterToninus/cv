@@ -4,6 +4,7 @@ Application preparation notes, author responses, and metadata evidence are kept 
 
 | Note | Purpose |
 | --- | --- |
+| [Quantum transition CV](2026-Cv-Tony-Industry-Quantum-Notes.md) | Technical evidence, bibliography and build checks for the first [industry base](../jobs-industry/README.md) |
 | [Shared academic review](2026-Cv-Tony-Academic-Review.md) | Translated author answers about employment, publications, certificates, and the corrected Stockholm endorsement name |
 | [Shared follow-up](2026-Cv-Tony-Academic-FollowUp.md) | Availability and relocation response, with unanswered affiliation/contact questions retained |
 | [Academic draft source notes](2026-Cv-Tony-Academic-Draft-Notes.md) | Primary metadata sources, verification limits, publication-counting choices, and the original draft context |

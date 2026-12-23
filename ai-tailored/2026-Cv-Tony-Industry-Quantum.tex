@@ -1,0 +1,327 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Industry transition CV, Quantum. Approved by the author on 2026-12-23.
+%| DATE: 2026-12-23
+%| Author: Antonio Michele Miti
+%| Source: gen/Cv-Academic.tex, rebuilt on 2026-12-23.
+%| Credits: Repository CV sources. OpenAI Codex assisted selection,
+%|          English drafting, metadata verification and LaTeX adaptation.
+%+------------------------------------------------------------------------+
+\documentclass[a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome}
+\usepackage[left=1.5cm,right=1.5cm,top=2.05cm,bottom=2.1cm,headheight=13pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\input{glyphtounicode}
+% Give the academic template's contact icons meaningful text equivalents.
+\pdfglyphtounicode{phone}{0054 0065 006C}
+\pdfglyphtounicode{envelope}{0045 006D 0061 0069 006C}
+\pdfglyphtounicode{alt}{0020}
+\pdfglyphtounicode{globe}{0057 0065 0062}
+\pdfglyphtounicode{github}{0047 0069 0074 0048 0075 0062}
+\pdfglyphtounicode{sign}{0020}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\usepackage{xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Antonio Michele Miti},
+    pdftitle={Antonio Michele Miti | Quantum computing},
+    pdfsubject={Quantum circuit design and scientific computing},pdflang={en-GB}}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Antonio Michele Miti}
+\lhead{Curriculum Vitae \enspace\textbar\enspace Quantum computing}
+\lfoot{\footnotesize 23 December 2026}
+\rfoot{\thepage \hspace{1pt} / \pageref{LastPage}}
+
+\usepackage[backend=biber,style=ieee,sorting=none,maxnames=99,giveninits=false]{biblatex}
+\addbibresource{../data/publications.bib}
+
+\setlength\parindent{0pt}
+
+% Academic CV entry macros.
+\newcommand{\block}[1]{\hrule \vspace{0.2cm} \textbf{\Large #1} \vspace{0.2cm}}
+\newcommand{\blockNp}[1]{\newpage \textbf{\Large #1} \vspace{0.2cm}}
+% Keep the academic five-argument interface. A blank URL gives a plain title.
+\newcommand{\voicegap}{0.25cm}
+\newcommand{\voicetext}{\small}
+\newcommand{\voice}[5]{%
+    \if\relax\detokenize{#4}\relax\textbf{#1}\else\href{#4}{\textbf{#1}}\fi
+    \hfill #2 \\ \textit{#3} \\ {\voicetext #5\par}\vspace{\voicegap}}
+\newcommand{\skill}[2]{\textbf{#1} \hfill #2 \\}
+
+% The first citation sets the publication order. BibLaTeX supplies both the
+% numeric labels and the internal links to the corresponding bibliography items.
+\DeclareFieldFormat{cvdoi}{\href{https://doi.org/#1}{DOI~#1}}
+\newbibmacro*{cvbyline}{%
+    \printnames[given-family]{author}\addperiod\par
+    \href{https://doi.org/\thefield{doi}}{\mkbibemph{%
+        \iffieldequalstr{entrykey}{Miti2021c}
+          {A hydrodynamical homotopy co-momentum map and a multisymplectic
+           interpretation of higher-order linking numbers}
+          {\thefield{title}}}}\addperiod\par}
+% Keep the verified issue citations local to this CV.
+\newcommand{\articleentry}[2]{\csdef{cvvenue:#1}{#2}\nocite{#1}}
+\DeclareBibliographyDriver{article}{%
+    \usebibmacro{cvbyline}%
+    \csuse{cvvenue:\thefield{entrykey}}\hfill{\small\printfield[cvdoi]{doi}}%
+    \renewcommand*{\finentrypunct}{}\finentry}
+\DeclareBibliographyDriver{inproceedings}{%
+    \usebibmacro{cvbyline}%
+    \printfield{booktitle}\setunit{\addcomma\space}\printfield{year}%
+    \setunit{\addcomma\space}\printtext{pp.~1--7}\addperiod\par
+    \href{https://arxiv.org/abs/\thefield{eprint}}{Extended preprint (arXiv:\thefield{eprint})}%
+    \hfill{\small\printfield[cvdoi]{doi}}%
+    \renewcommand*{\finentrypunct}{}\finentry}
+
+% Group repeat visits by host while preserving the original date ranges.
+\newcommand{\researchvisit}[3]{%
+    \textbf{#1}\hfill\textit{#2}\par
+    #3\par\vspace{\voicegap}}
+\newcommand{\activity}[3]{%
+    \textbf{#1}\hfill #2\par
+    #3\par\vspace{\voicegap}}
+\begin{document}
+%Header
+\begin{minipage}[t]{0.6\columnwidth}
+    {\centering\huge \textbf{Antonio Michele Miti}\par}
+    \vspace{.55em}
+    \raggedright\textit{I am a mathematician trained in theoretical physics.
+    I have held three postdoctoral positions in geometry and collaborated
+    on quantum circuit design. I am looking for a role in quantum IT
+    where I can apply and broaden my technical skills while tackling
+    challenging~problems.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.375\columnwidth}
+    \raggedright
+    \skill{\normalfont\faPhone~}{+39~333~9825~418}
+    \skill{\normalfont\faEnvelope~}{\href{mailto:antoniomichele.miti@gmail.com}{antoniomichele.miti@gmail.com}}
+    \skill{\normalfont\faGlobe~}{\href{https://www.antoniomiti.it/}{www.antoniomiti.it}}
+    \skill{\normalfont\faGithubSquare~}{\href{https://github.com/MasterToninus}{github.com/MasterToninus}}
+\end{minipage}\par
+
+\vspace{1.45em}
+% The two columns use the widths of the standard academic CV.
+\begin{minipage}[t]{0.6\columnwidth}
+    \raggedright
+    \linespread{1.16}\selectfont
+    \renewcommand{\voicegap}{0.57cm}
+    \renewcommand{\voicetext}{\normalsize}
+    \block{Quantum circuit design}
+
+    \voice{Quantum circuits for modular arithmetic}
+        {DAC 2025}
+        {62nd ACM/IEEE Design Automation Conference}
+        {https://doi.org/10.1109/DAC63849.2025.11132981}
+        {I worked with Alessandro Luongo, Varun Narasimhachar and
+         Adithya Sireesh on the cost of clearing temporary data in
+         quantum~arithmetic~circuits~\cite{Luongo2025}.\par\smallskip
+         \textbf{My contribution.} I helped design circuits for modular
+         addition and verify their mathematical correctness.\par\smallskip
+         \textbf{Resource estimates.} We compared Toffoli gate counts and
+         circuit depth for designs with and without measurement-based
+         uncomputation.}
+
+    \block{Scientific computing}
+
+    \voice{Determinants on CPUs and GPUs}
+        {C++ / CUDA}
+        {Computational physics coursework \enspace\textbar\enspace
+         \href{https://github.com/MasterToninus/Computational-Physics-Exercise/blob/master/Condensation\%20Algorithm\%20in\%20CUDA/Relazione/RelazioneAntonioMiti.pdf}{\underline{Report}} and
+         \href{https://github.com/MasterToninus/Computational-Physics-Exercise/tree/master/Condensation\%20Algorithm\%20in\%20CUDA}{\underline{code}}}
+        {}
+        {I built a C++ and CUDA module for computing determinants of
+         dense matrices by condensation. I tested pivoting strategies for
+         numerical stability and compared two GPU kernels with different
+         memory access patterns.}
+
+    \block{Software and systems experience}
+
+    \voice{Java programming intern}
+        {03/2016 -- 07/2016}
+        {CST s.r.l., Milan, Italy}
+        {}
+        {Training in Java programming and software development tools.}
+    \voice{Linux cluster support (student role)}
+        {05/2014 -- 02/2015}
+        {Laboratorio di Calcolo e Multimedia, Università degli Studi di Milano}
+        {}
+        {I maintained the laboratory's computer clusters and helped students
+         install and configure Linux. I also tutored students in computational
+         physics courses.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.375\columnwidth}
+    \raggedright
+    \linespread{1.16}\selectfont
+    \renewcommand{\voicegap}{0.46cm}
+    \block{Education}
+
+    \voice{PhD in Mathematics}
+        {04/2021}
+        {Università Cattolica del Sacro Cuore and KU Leuven}
+        {https://arxiv.org/abs/2105.05645}
+        {Double degree. Thesis on homotopy comomentum maps in multisymplectic geometry.}
+    \voice{MSc in Theoretical Physics}
+        {11/2015}
+        {Università degli Studi di Milano}
+        {https://fisica-lm.cdl.unimi.it/it}
+        {Final grade 110/110. Thesis on algebraic quantization of Jacobi fields and Peierls brackets.}
+    \voice{BSc in Physics}
+        {11/2010}
+        {Università degli Studi di Milano-Bicocca}
+        {https://github.com/MasterToninus/Bachelor-Thesis/blob/master/tesi.pdf}
+        {Thesis on Lie groups and rigid body mechanics.}
+
+    \block{Technical skills}
+
+    \skill{Quantum circuits}{Resource estimation}
+    \skill{C++}{Numerical linear algebra}
+    \skill{CUDA}{GPU programming}
+    \skill{Linux}{Cluster maintenance}
+    \skill{Python}{Scientific computing courses}
+    \skill{Java}{Programming internship}
+    \vspace{.25cm}
+
+    \block{Languages}
+
+    \skill{Italian}{Native}
+    \skill{English}{TOEFL iBT 102/120 (2018)}
+    \skill{French}{Beginner}
+\end{minipage}\par
+
+\block{Technical Training}
+
+\begingroup
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+    \textbf{HPC and Quantum Computing} & \textit{CINECA workshop, Bologna} & 2024 \\
+    \textbf{Functional programming} & \textit{KU Leuven, Belgium} & 2019 \\
+    \textbf{Scientific Python} & \textit{CINECA-SCAI and Università Cattolica del Sacro Cuore} & 2017 and 2018 \\
+    \textbf{Scientific computing in C++} & \textit{CINECA-SCAI, Milan} & 2016 \\
+    \textbf{GPGPU and CUDA} & \textit{CINECA-SCAI, Milan} & 2014 \\
+\end{tabular*}\par
+\endgroup
+
+% The detailed page follows the full-width part of the academic template.
+\blockNp{Postdoctoral appointments}
+\linespread{1.075}\selectfont
+\raggedright
+\renewcommand{\voicegap}{0.54cm}
+\renewcommand{\voicetext}{\normalsize}
+
+\voice{Postdoctoral fellow, CIVIS3i}
+    {02/2024 -- 04/2026}
+    {Sapienza Università di Roma, Rome, Italy}
+    {https://civis3i.univ-amu.fr/en/civis3i-alliance-programme}
+    {My project, MultiSymORI, concerned observables, reduction and numerical
+     integrators in multisymplectic geometry. I studied how constraints affect
+     the algebra of observables, in joint work with Leonid Ryvkin.}
+\voice{Postdoctoral fellow}
+    {10/2022 -- 01/2024}
+    {Università Cattolica del Sacro Cuore, Brescia, Italy}
+    {https://dipartimenti.unicatt.it/dmf-home}
+    {I worked on symplectic and multisymplectic geometry and their applications
+     to mathematical physics. As a teaching assistant for \emph{Elements of Higher Geometry},
+     I taught 30 hours across the 2022 and 2023 editions of this master's course.}
+\voice{Postdoctoral fellow}
+    {10/2021 -- 09/2022}
+    {Max Planck Institute for Mathematics, Bonn, Germany}
+    {https://www.mpim-bonn.mpg.de/}
+    {I studied higher algebraic structures in multisymplectic geometry,
+     including the relation between observables and higher Courant algebroids
+     in joint work with Marco Zambon.}
+
+\block{Research visits}
+
+Three universities hosted me for nine collaborative visits in geometry and mathematical physics.\par
+\medskip
+\researchvisit{Institut Camille Jordan, Université Claude Bernard Lyon 1}
+    {Lyon, France}
+    {03/2026 -- 07/2026,\enspace 10/2024 -- 12/2024,\enspace 12/2023 -- 01/2024,\enspace
+     06/2023,\enspace 02/2023,\enspace 12/2022}
+\researchvisit{Dipartimento di Matematica, Università degli Studi di Salerno}
+    {Fisciano, Italy}
+    {02/2026,\enspace 03/2019}
+\researchvisit{Department of Mathematics, University of Göttingen}
+    {Göttingen, Germany}
+    {07/2023}
+
+\block{Thematic research programmes}
+
+\voice{Cohomological Aspects of Quantum Field Theory}
+    {10--28 March 2025}
+    {Institut Mittag-Leffler, Djursholm, Sweden}
+    {}{}
+\voice{Higher Structures and Field Theory}
+    {21--28 August 2022}
+    {Erwin Schrödinger International Institute for Mathematics and Physics, Vienna, Austria}
+    {}{}
+
+\block{Research funding and recognition}
+
+\voice{Marie Skłodowska-Curie Actions Seal of Excellence}
+    {02/2026}
+    {European Commission, Horizon Europe}
+    {}
+    {The European Commission recognised my proposal with Université Claude Bernard Lyon 1
+     on symmetries and observables in classical field theory on curved backgrounds.}
+\voice{Progetto avvio alla ricerca 2025}
+    {02/2026}
+    {Sapienza Università di Roma, Rome, Italy}
+    {}
+    {I received a research grant of EUR~2,800 for the GroCO project.}
+\voice{CIVIS3i Postdoctoral Fellowship}
+    {02/2024 -- 04/2026}
+    {European Union, Horizon 2020 (MSCA COFUND)}
+    {https://cordis.europa.eu/project/id/101034324}
+    {The fellowship supported my \href{https://civis3i.univ-amu.fr/en/antonio-michele-miti}{MultiSymORI project} at Sapienza Università di Roma.}
+
+\blockNp{Teaching and scientific communication}
+\linespread{1.10}\selectfont
+\renewcommand{\voicegap}{0.55cm}
+
+\activity{Talks and posters}{2016 -- 2026}
+    {I spoke at \textbf{13 workshops and conferences}, as an invited speaker at eight
+     and a contributing speaker at five. Including seminars, I gave
+     \href{https://www.antoniomiti.it/resume/}{\textbf{35~talks}} (17 invited and 18 contributed).
+     I also presented two posters.}
+\activity{Organisation of scientific meetings and courses}{2020 -- 2025}
+    {I co-organised \textbf{two international workshops} on multisymplectic geometry
+     with KU Leuven (2020) and Institut Camille Jordan (2024). I also co-organised a
+     \href{https://www.antoniomiti.it/teaching/LFT-2024/}{reading seminar on Lagrangian field theory}
+     in Lyon and a \href{https://www.antoniomiti.it/teaching/aqft-2025/}{doctoral course on perturbative
+     algebraic quantum field theory} in Rome.}
+\activity{University teaching}{2017 -- 2024}
+    {My \textbf{58 hours of teaching} include 50 hours of exercise classes in higher geometry
+     and differential topology at Università Cattolica del Sacro Cuore and an
+     \href{https://www.antoniomiti.it/teaching/Obs-Constraint-2024/}{eight-hour mini-course
+     on the reduction of multisymplectic observables} that I co-taught with Leonid Ryvkin in Salerno.}
+\activity{Publications and citations}{2020 -- 2026}
+    {I co-authored \textbf{six journal articles} and \textbf{one conference paper}.
+     My two preprints are an extended version of the DAC paper
+     (\href{https://arxiv.org/abs/2407.20167}{arXiv:2407.20167}) and a separate paper
+     on higher Courant algebroids with Domenico Fiorenza
+     (\href{https://arxiv.org/abs/2602.14702}{arXiv:2602.14702}).\par\smallskip
+     \href{https://scholar.google.com/citations?user=DWKPuJYAAAAJ\&hl=en}{\underline{Google Scholar}}
+     (23 December 2026)\quad \textbf{63} citations\quad $h$-index \textbf{4}\quad
+     i10-index \textbf{2}}
+
+\block{Publications}
+
+\articleentry{Miti2025}{Differential Geometry and its Applications \textbf{100} (2025), 102272.}
+\articleentry{Miti2024}{Communications in Contemporary Mathematics \textbf{27}(8) (2025), 2550006.}
+\articleentry{Blacker2024}{SIGMA \textbf{20} (2024), 061.}
+\articleentry{Miti2021c}{Journal of the Australian Mathematical Society \textbf{112}(3) (2022), 335--354.}
+\articleentry{Miti2021a}{Bollettino dell'Unione Matematica Italiana \textbf{14}(2) (2021), 269--284.}
+\articleentry{Miti2020}{Journal of Symplectic Geometry \textbf{18}(6) (2020), 1751--1785.}
+\setlength{\bibitemsep}{1em}
+\printbibliography[heading=none]
+\medskip
+\hfill\href{https://www.antoniomiti.it/research/}{\underline{Further publications}}\par
+\end{document}

@@ -11,6 +11,7 @@
 
 ## Application records
 
+- [Industry CV plan](jobs-industry/README.md) for Quantum, Scientific Computing / HPC, AI Engineering and general IT.
 - [AI-assisted document notes](ai-tailored/README.md): preparation notes, author responses, metadata sources, and historical review context.
 - [AI-policy disclosure records](AI-policy-disclosure/README.md): application-specific versions, fingerprints, review limits, and provenance.
 
