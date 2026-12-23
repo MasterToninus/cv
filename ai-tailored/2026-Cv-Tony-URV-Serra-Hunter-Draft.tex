@@ -1,0 +1,214 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Serra Hunter CV for URV-LE-262-017. Internal review copy.
+%| DATE: 2026-12-17
+%| Author: Antonio Michele Miti
+%| Credits: Repository CV sources; original credits retained in source.
+%+------------------------------------------------------------------------+
+
+\documentclass[a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome}
+\usepackage[left=2cm,right=2cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Antonio Michele Miti}
+\lhead{Serra H\'unter \enspace URV-LE-262-017 \enspace / \enspace CV review}
+\lfoot{\footnotesize\href{https://github.com/MasterToninus/cv}{Generated on 17/12/26} }
+\rfoot{\thepage \hspace{1pt} / \pageref{LastPage}}
+
+\usepackage[backend=biber, style=ieee, maxnames=99]{biblatex}
+\addbibresource{../data/publications.bib}
+
+\usepackage{academicons}
+\definecolor{orcidlogocol}{HTML}{A6CE39}
+
+\setlength\parindent{0pt}
+
+%barcharts
+% Command to create a colored rule
+% Usage: \crule[color]{width}{height}
+\newcommand{\crule}[3][black]{\textcolor{#1}{\rule{#2}{#3}}}
+
+% Command to create a progress bar
+% Usage: \progbar[color]{total_width}{filled_width}{height}
+\newcommand{\progbar}[4][black]{\crule[#1]{#3}{#4}\crule[#1!10!white!90]{#2}{#4}}
+
+%titles
+% Command to create a section block with a horizontal rule
+% Usage: \block{Title}
+\newcommand{\block}[1]{\hrule \vspace{0.2cm} \textbf{\Large #1} \vspace{0.2cm}}
+
+% Command to create a larger section block with a horizontal rule
+% Usage: \Block{Title}
+\newcommand{\Block}[1]{\hrule \vspace{0.2cm} \textbf{\huge #1} \vspace{0.2cm}}
+
+% Command to create a new page section block without a horizontal rule
+% Usage: \blockNp{Title}
+\newcommand{\blockNp}[1]{\newpage \textbf{\Large #1} \vspace{0.2cm}}
+
+%longvoice
+% Command to create a long voice entry
+% Usage: \longvoice{Event_Title}{Type}{Url}{Approx_Date}{Organization}{Location}{Country}{Scheduled}
+\newcommand{\longvoice}[8]{
+    \begin{tabular}{p{0.83\linewidth} p{0.17\linewidth} }
+        \textbf{\href{#3}{#2: #1}} & #4 
+        \\ 
+        \textit{#5, #6, #7;} & {\small\emph{#8}}
+    \end{tabular}
+    \vspace{.5em}
+}
+
+%voice
+% Command to create a short voice entry
+% Usage: \voice{what}{when}{where}{url}{info}
+\newcommand{\voice}[5]{\href{#4}{\textbf{#1}} \hfill #2 \\ \textit{#3} \\ {\small #5} \vspace{0.2cm} \\}
+
+% Command to create a skill entry
+% Usage: \skill{Skill}{Level}
+\newcommand{\skill}[2]{\textbf{#1} \hfill #2 \\}
+
+
+
+
+
+% Command to create a skill entry with a progress bar
+% Usage: \skillbar{Skill}{total_width}{filled_width}{height}
+\newcommand{\skillbar}[4]{\textbf{#1} \hfill \progbar{#2}{#3}{#4} \\}
+
+% Command to create a text entry
+% Usage: \txt{Text}
+\newcommand{\txt}[1]{#1\\}
+
+
+
+%---------- Document -----------
+
+% The English DOCX and its native Word PDF preserve the required SHP form.
+% Candidate-supplied records extracted from the freshly generated academic CV.
+% 17 December 2026. ChatGPT/Codex assisted organisation, English and formatting.
+% Review only. Publication metadata corrections are local to this adaptation.
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\headheight}{15pt}
+\hypersetup{hidelinks,pdfauthor={Antonio Michele Miti},pdftitle={Serra Hunter CV - internal review}}
+\definecolor{corrected}{HTML}{AA1515}
+\definecolor{tentative}{HTML}{BA5400}
+\newcommand{\AiCorrection}[1]{{\color{corrected}#1}}
+\newcommand{\AiSpeculation}[1]{{\color{tentative}#1}}
+\newcommand{\cvitem}[1]{\par\noindent\begin{minipage}{\linewidth}\raggedright #1\end{minipage}\par\smallskip}
+\begin{document}
+\nocite{Miti2010,Miti2015,Miti2021b,Miti2020,Miti2021a,Miti2021c,Miti2024,Blacker2024,Luongo2024,Miti2025,Luongo2025,Fiorenza2026}
+{\LARGE\bfseries Antonio Michele Miti}\par
+Independent researcher, Lyon, France  \textperiodcentered{}  Male  \textperiodcentered{}  +39 333 9825 418  \textperiodcentered{}  antoniomichele.miti@gmail.com\par
+Researcher ID \href{https://www.webofscience.com/wos/author/record/JNS-8304-2023}{JNS-8304-2023}\quad Scopus Author ID \href{https://www.scopus.com/authid/detail.uri?authorId=57218509273}{57218509273}\quad ORCID ID \href{https://orcid.org/0000-0002-8829-1943}{0000-0002-8829-1943}\par
+\medskip
+{\small\AiCorrection{Reformulated English and organisation}\quad
+Academic statement approved on 17 December 2026}\par
+\section*{Academic statement of purpose}
+\cvitem{\AiCorrection{My research lies at the intersection of differential geometry, homotopical algebra and mathematical physics. I study how symmetries and constraints affect the algebra of observables in classical field theory. At Universitat Rovira i Virgili, I would like to pursue a question that arose in my work on multisymplectic geometry. Under what conditions does reducing the algebra of observables recover the algebra constructed directly on the reduced space?}}
+\cvitem{\AiCorrection{My training in theoretical physics shapes the way I teach geometry and topology. I like to return to a familiar example as the theory develops. In geometric mechanics, for instance, I would use the same mechanical system to introduce phase space, Hamiltonian dynamics, symmetries and reduction. At each stage, I would ask students to explain which features of the example generalise and where additional hypotheses are needed.}}
+\section*{Education}
+\cvitem{\AiCorrection{\textbf{PhD in Science (Mathematics) \textperiodcentered{} April 2021}\\*Double degree from Università Cattolica del Sacro Cuore, Brescia, Italy, and KU Leuven, Belgium. My thesis, \href{https://arxiv.org/abs/2105.05645}{Homotopy comomentum maps in multisymplectic geometry}, was supervised by Mauro Spera and Marco Zambon.}}
+\cvitem{\AiCorrection{\textbf{MSc in Theoretical Physics \textperiodcentered{} November 2015}\\*Università degli Studi di Milano, Italy. Final grade 110/110.\\*Thesis on the algebraic quantization of Jacobi fields and a geometric approach to Peierls brackets, supervised by Claudio Dappiaggi and Livio Pizzocchero.}}
+\cvitem{\AiCorrection{\textbf{BSc in Physics \textperiodcentered{} November 2010}\\*Università degli Studi di Milano-Bicocca, Italy. Thesis on Lie groups and their applications to rigid body mechanics, supervised by Franco Magri.}}
+\section*{Positions held}
+\cvitem{\AiCorrection{\textbf{Feb 2024 -- Apr 2026 \textperiodcentered{} CIVIS3i Postdoctoral Fellow}\\*Department of Mathematics, Sapienza University of Rome, Italy. Multisymplectic geometry with Domenico Fiorenza.}}
+\cvitem{\AiCorrection{\textbf{Oct 2022 -- Jan 2024 \textperiodcentered{} Postdoctoral Fellow}\\*Università Cattolica del Sacro Cuore, Brescia, Italy. Symplectic and multisymplectic geometry with Mauro Spera.}}
+\cvitem{\AiCorrection{\textbf{Oct 2021 -- Sep 2022 \textperiodcentered{} Postdoctoral Fellow}\\*Max Planck Institute for Mathematics, Bonn, Germany. Higher structures in multisymplectic geometry with Christian Blohmann.}}
+\cvitem{\AiCorrection{\textbf{Mar 2017 -- Oct 2018 \textperiodcentered{} Systems administration assistant}\\*Department of Mathematics and Physics, Università Cattolica del Sacro Cuore, Brescia, Italy.}}
+\cvitem{\AiCorrection{\textbf{Mar--Jul 2016 \textperiodcentered{} Java programming intern}\\*CST s.r.l., Milan, Italy.}}
+\cvitem{\AiCorrection{\textbf{May 2014 -- Feb 2015 \textperiodcentered{} Student assistant in systems administration}\\*Laboratorio di Calcolo e Multimedia, Università degli Studi di Milano, Italy.}}
+\clearpage
+\section*{Teaching, student supervision and course development}
+\cvitem{\AiCorrection{\textbf{Reduction of Multisymplectic Observables \textperiodcentered{} May 2024}\\*University of Salerno, Italy. I co-taught this \href{https://www.antoniomiti.it/teaching/Obs-Constraint-2024/}{eight-hour doctoral minicourse} with Leonid Ryvkin. My contribution included a comparison of approaches to singular symplectic reduction.}}
+\cvitem{\AiCorrection{\textbf{Elements of Higher Geometry \textperiodcentered{} 45 hours}\\*Università Cattolica del Sacro Cuore, Brescia. As teaching assistant for Mauro Spera's master's course, I taught problem classes and selected lectures on smooth submanifolds and Cartan calculus (15 hours each in autumn 2023, autumn 2022 and Oct 2017 -- Jan 2018).}}
+\cvitem{\AiCorrection{\textbf{Differential Topology and Geometry \textperiodcentered{} 5 hours, Mar--Jun 2018}\\*Università Cattolica del Sacro Cuore, Brescia. As teaching assistant for Mauro Spera's master's course, I led exercises in differential topology and simplicial homology and helped assess students.}}
+\cvitem{\AiCorrection{\textbf{Jan--Sep 2020.} Examination supervision at Brescia and KU Leuven.}}
+\section*{Involvement in research projects}
+\cvitem{\AiCorrection{\textbf{GroCO \textperiodcentered{} February 2026}\\*Research grant of EUR~2,800, \emph{Avvio alla ricerca 2025}, Sapienza University of Rome.}}
+\cvitem{\AiCorrection{\textbf{MultiSymORI \textperiodcentered{} February 2024 -- April 2026}\\*\emph{Multisymplectic geometry: observables, reduction, and numerical integrators.} CIVIS3i postdoctoral project at Sapienza under the EU Horizon 2020 Marie Skłodowska-Curie COFUND scheme.}}
+\cvitem{\AiCorrection{\textbf{Higher structures in differential geometry \textperiodcentered{} January 2023}\\*Project member, LabEx MILYON, Lyon, France.}}
+\section*{Publications}
+\subsection*{Peer-reviewed journals}
+\cvitem{\textbf{A. M. Miti} and L. Ryvkin (2025). \href{https://doi.org/10.1016/j.difgeo.2025.102272}{Multisymplectic observable reduction using constraint triples}. \emph{Differential Geometry and its Applications} 100, 102272.}
+\cvitem{\textbf{A. M. Miti} and M. Zambon (2025). \href{https://doi.org/10.1142/S0219199725500063}{Observables on multisymplectic manifolds and higher Courant algebroids}. \emph{Communications in Contemporary Mathematics} 27(8), 2550006. First published online in 2024.}
+\cvitem{C. Blacker, \textbf{A. M. Miti} and L. Ryvkin (2024). \href{https://doi.org/10.3842/SIGMA.2024.061}{Reduction of L$_{\infty}$-algebras of observables on multisymplectic manifolds}. \emph{SIGMA} 20, 061, 47 pp.}
+\cvitem{\textbf{A. M. Miti} and M. Spera (2022). \href{https://doi.org/10.1017/S1446788720000518}{A hydrodynamical homotopy co-momentum map and a multisymplectic interpretation of higher-order linking numbers}. \emph{Journal of the Australian Mathematical Society} 112(3), 335--354. First published online in 2021.}
+\cvitem{\textbf{A. M. Miti} and M. Spera (2021). \href{https://doi.org/10.1007/s40574-020-00254-5}{Derivation of the HOMFLYPT knot polynomial via helicity and geometric quantization}. \emph{Bollettino dell'Unione Matematica Italiana} 14(2), 269--284.}
+\cvitem{\textbf{A. M. Miti} and L. Ryvkin (2020). \href{https://doi.org/10.4310/JSG.2020.v18.n6.a6}{Multisymplectic actions of compact Lie groups on spheres}. \emph{Journal of Symplectic Geometry} 18(6), 1751--1785.}
+\subsection*{Conference proceedings}
+\cvitem{A. Luongo, \textbf{A. M. Miti}, V. Narasimhachar and A. Sireesh (2025). \href{https://doi.org/10.1109/DAC63849.2025.11132981}{Measurement-based uncomputation of quantum circuits for modular arithmetic}. \emph{62nd ACM/IEEE Design Automation Conference}, 1--7. \href{https://arxiv.org/abs/2407.20167}{Extended version}.}
+\subsection*{Preprint}
+\cvitem{D. Fiorenza and \textbf{A. M. Miti} (2026). L$_{\infty}$-morphisms between twisted Courant r-Lie algebras and untwisted Courant (r+1)-Lie algebroids. \href{https://arxiv.org/abs/2602.14702}{arXiv:2602.14702}.}
+\subsection*{Books and chapters}
+\cvitem{---}
+\subsection*{Education and teaching books}
+\cvitem{---}
+\clearpage
+\section*{Professional activities}
+\subsection*{Editorial responsibilities and peer review}
+\cvitem{\AiCorrection{\textbf{Peer review.} I have refereed manuscripts for \emph{SIGMA}, \emph{Geometriae Dedicata} and \emph{Differential Geometry and its Applications}.}}
+\subsection*{Conference and seminar organisation}
+\cvitem{\AiCorrection{\textbf{Dec 2025 \textperiodcentered{} Sapienza University of Rome}\\*I co-organised \href{https://www.antoniomiti.it/teaching/aqft-2025/}{Introduction to pAQFT on flat spacetime}, a doctoral course taught by Fabrizio Zanello.}}
+\cvitem{\AiCorrection{\textbf{Nov--Dec 2024 \textperiodcentered{} Institut Camille Jordan, Lyon}\\*I co-organised a \href{https://www.antoniomiti.it/teaching/LFT-2024/}{reading seminar} on the diffeological structure of Lagrangian field theories with Marco Valerio D'Agostino. On 26 November I gave the session on diffeological spaces as concrete sheaves.}}
+\cvitem{\AiCorrection{\textbf{Jan 2024 \textperiodcentered{} Institut Camille Jordan, Lyon (online)}\\*I co-organised the \emph{Workshop on Multisymplectic Structures in Geometry and Physics} with Casey Blacker and Leonid Ryvkin.}}
+\cvitem{\AiCorrection{\textbf{Sep 2020 \textperiodcentered{} KU Leuven (online)}\\*Marco Zambon and I organised the \emph{Workshop on Multisymplectic Geometry}.}}
+\section*{Other professional activities}
+\cvitem{\AiCorrection{\textbf{Scientific membership.} Differential Geometry section of GNSAGA, Istituto Nazionale di Alta Matematica (INdAM), Italy, since January 2017.}}
+\subsection*{Selected research seminars}
+\cvitem{\AiCorrection{\textbf{Sep 2026 \textperiodcentered{} NYU Abu Dhabi, online.} Canonical morphisms and homotopy fibers in higher Courant geometry, from twisted algebroids to higher Dirac structures.}}
+\cvitem{\AiCorrection{\textbf{Oct 2025 \textperiodcentered{} University of Rome Tor Vergata.} Construction and reduction of the L$_{\infty}$-algebra of observables associated with a BV-module.}}
+\cvitem{\AiCorrection{\textbf{Jun 2025 \textperiodcentered{} Institut Élie Cartan de Lorraine, Metz.} Canonical L$_{\infty}$-morphisms between twisted and untwisted higher Courant structures.}}
+\cvitem{\AiCorrection{\textbf{Jul 2023 \textperiodcentered{} University of Göttingen.} Invited talk on multisymplectic observables and higher Courant algebroids, and a contributed talk on the multisymplectic structure of Lagrangian field theories.}}
+\cvitem{\AiCorrection{\textbf{Feb 2023 \textperiodcentered{} Université Claude Bernard Lyon 1.} On the L$_{\infty}$-algebra associated to higher Courant algebroids.}}
+\cvitem{\AiCorrection{\textbf{Dec 2022 \textperiodcentered{} Institut Camille Jordan, Lyon.} Multisymplectic observables and higher Courant algebroids.}}
+\cvitem{\AiCorrection{\textbf{Apr 2022 \textperiodcentered{} Max Planck Institute for Mathematics, Bonn.} Symmetries and reduction of multisymplectic manifolds.}}
+\clearpage
+\section*{Participation in international conferences}
+\subsection*{Selected invited talks}
+\cvitem{\AiCorrection{\textbf{Jul 2025 \textperiodcentered{} Geometry and Topology in Rome, Italy.} A canonical morphism between twisted and untwisted higher Courant L$_{\infty}$-algebras.}}
+\cvitem{\AiCorrection{\textbf{Sep 2024 \textperiodcentered{} Journées Physique-Mathématique, Lyon, France.} Symmetries and reduction of multisymplectic manifolds.}}
+\cvitem{\AiCorrection{\textbf{May 2024 \textperiodcentered{} Geometric Conservation Laws in Physics, Turin, Italy.} Multisymplectic approach to Lagrangian field theory and the stress-energy tensor.}}
+\cvitem{\AiCorrection{\textbf{Mar 2024 \textperiodcentered{} Higher Structures in Caprarola, Italy.} Multisymplectic observables and higher Courant algebroids.}}
+\cvitem{\AiCorrection{\textbf{Sep 2023 \textperiodcentered{} Poisson Geometry, Higher Structures, and Deformation Theory, Würzburg, Germany.} Multisymplectic observables and higher Courant algebroids.}}
+\cvitem{\AiCorrection{\textbf{Aug 2022 \textperiodcentered{} Higher Structures and Field Theory, Erwin Schrödinger Institute, Vienna, Austria.} Symmetries and reduction of multisymplectic manifolds.}}
+\subsection*{Selected contributed talks and posters}
+\cvitem{\AiCorrection{\textbf{Jan 2025 \textperiodcentered{} XIX Young Researchers Workshop in Geometry, Dynamics and Field Theory, Verona, Italy.} Contributed talk on constraint algebras of multisymplectic observables.}}
+\cvitem{\AiCorrection{\textbf{Mar 2023 \textperiodcentered{} 17th Young Researchers Workshop on Geometry, Mechanics and Control, Leuven, Belgium.} Contributed talk on symmetries and reduction of multisymplectic manifolds.}}
+\cvitem{\AiCorrection{\textbf{Jul 2021 \textperiodcentered{} Young Researchers' Virtual Multisymplectic Geometry Conference.} Contributed talk on gauge transformations of multisymplectic manifolds and L$_{\infty}$ observables.}}
+\cvitem{\AiCorrection{\textbf{Dec 2019 \textperiodcentered{} Supergeometry, Supersymmetry and Quantization, Luxembourg.} Poster on multisymplectic manifolds and homotopy co-momentum maps.}}
+\cvitem{\AiCorrection{\textbf{Dec 2018 \textperiodcentered{} 13th International Young Researchers Workshop on Geometry, Mechanics and Control, Coimbra, Portugal.} Contributed talk on a homotopy co-momentum map in hydrodynamics.}}
+\cvitem{\AiCorrection{\textbf{Jun 2017 \textperiodcentered{} ICMAT, Madrid, Spain.} Poster on multisymplectic geometry and covariant phase space.}}
+\subsection*{Recent participation}
+\cvitem{\AiCorrection{\textbf{2026.} Higher Structures in Rome (September), Higher Structures in Pavia and Super Geometry in Lyon (June), Higher Differential Geometry in Greifswald (May), Bari--Salerno Differential Geometry Days in Fisciano (February).}}
+\section*{Knowledge or technology transfer activities}
+\cvitem{\AiCorrection{\textbf{Public teaching resources.} The \href{https://www.antoniomiti.it/teaching/Obs-Constraint-2024/}{Salerno minicourse page} presents the course outline and references for students interested in multisymplectic observables. I made my notes and their source files on diffeological spaces as concrete sheaves available through the \href{https://www.antoniomiti.it/teaching/LFT-2024/}{Lyon reading seminar page}.}}
+\cvitem{\AiCorrection{\textbf{Computational physics.} At the University of Milan's computing laboratory, I tutored students in Linux installation and configuration for use in computational physics courses (2014--2015).}}
+\clearpage
+\section*{Academic or research stays in foreign centres}
+\cvitem{\AiCorrection{\textbf{Institut Camille Jordan, Université Claude Bernard Lyon 1, France}\\*I worked with the mathematical physics group during visits in Mar--Jul 2026, Oct--Dec 2024, Dec 2023 -- Jan 2024, Jun 2023 and Feb 2023. In Dec 2022 I visited Leonid Ryvkin and took part in a workshop on higher geometry.}}
+\cvitem{\AiCorrection{\textbf{University of Salerno, Fisciano, Italy \textperiodcentered{} Feb 2026 and Mar 2019}\\*Research visits to the geometry group, including a workshop in 2026 and a seminar in 2019.}}
+\cvitem{\AiCorrection{\textbf{Institut Mittag-Leffler, Djursholm, Sweden \textperiodcentered{} 10--28 Mar 2025}\\*Thematic programme on \href{https://www.mittag-leffler.se/activities/cohomological-aspects-of-quantum-field-theory/}{Cohomological Aspects of Quantum Field Theory}.}}
+\cvitem{\AiCorrection{\textbf{University of Göttingen, Germany \textperiodcentered{} 10--15 Jul 2023}\\*Research collaboration with Fabrizio Zanello and seminar presentations.}}
+\cvitem{\AiCorrection{\textbf{KU Leuven, Belgium \textperiodcentered{} 20--31 Mar 2023}\\*Research collaboration with G. Sevestre and participation in the Young Researchers Workshop on Geometry, Mechanics and Control.}}
+\cvitem{\AiCorrection{\textbf{Erwin Schrödinger Institute, Vienna, Austria \textperiodcentered{} 21--28 Aug 2022}\\*Thematic programme on \href{https://www.esi.ac.at/events/e430/}{Higher Structures and Field Theory}.}}
+\cvitem{\AiCorrection{\textbf{KU Leuven, Belgium \textperiodcentered{} Doctoral research}\\*I spent the first 21 months of my doctoral scholarship at Università Cattolica del Sacro Cuore in Brescia and the next 30 months at KU Leuven.}}
+\section*{Awards and honours}
+\cvitem{\AiCorrection{\textbf{Feb 2026 \textperiodcentered{} Marie Skłodowska-Curie Seal of Excellence}\\*The European Commission recognised my 2025 Postdoctoral Fellowship proposal \emph{GROCOMO-CFT -- Groupoid Covariance and Multilocal Observables in Classical Field Theories on Curved Backgrounds}, with Université Claude Bernard Lyon 1.}}
+\cvitem{\AiCorrection{\textbf{May 2023 \textperiodcentered{} INdAM Research Abroad Grant}\\*EUR~3,000 for a research stay at the Institut Camille Jordan in Lyon.}}
+\cvitem{\AiCorrection{\textbf{Jan 2017 -- Mar 2021 \textperiodcentered{} Doctoral scholarship}\\*Università Cattolica del Sacro Cuore, Brescia, for doctoral research in Italy and Belgium.}}
+\cvitem{\AiCorrection{\textbf{Dec 2015 \textperiodcentered{} Premio di Studio e Laurea}\\*BCC di Carugate e Inzago awarded me EUR~1,200 for graduating with full marks.}}
+\section*{Other achievements}
+\cvitem{\AiCorrection{\textbf{French national qualification \textperiodcentered{} February 2022}\\*Qualification for appointment as \emph{maître de conférences} in mathematics (section 25), no. 22225373453.}}
+\cvitem{\AiCorrection{\textbf{Languages.} Native Italian, English (TOEFL iBT 102/120, April 2018) and elementary French.}}
+\cvitem{\textbf{Academic website.} \href{https://www.antoniomiti.it/}{www.antoniomiti.it}}
+\end{document}

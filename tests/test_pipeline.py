@@ -13,6 +13,7 @@
 # | Date      Author       Revision
 # | 20261104  Miti/Codex   Document pipeline and standardize source headers.
 # | 20261105  Miti/Codex   Record approved position and final-information displays.
+# | 20261223  Codex        Update the approved peer-review record in the CV snapshot.
 # | Tools             : OpenAI ChatGPT/Codex
 # +---------------------------------------------------------------------------
 """Offline checks for data acquisition and the preserved CV semantics."""
@@ -415,6 +416,7 @@ class ImportAndRenderingTests(unittest.TestCase):
         # descriptions from info instead of source-level spacing commands.
         # The saved external-reviewer description for Wurzbacher is retained.
         # Frabetti's secondment description follows the author's PDF annotation.
+        # The author added Journal of Mathematical Physics to peer review.
         # Inspect the rendered diff before accepting further content changes.
         content = "\n".join(
             line for line in rendered.splitlines() if not line.lstrip().startswith("%")
@@ -423,7 +425,7 @@ class ImportAndRenderingTests(unittest.TestCase):
         # first inspect the CV diff and obtain approval for factual changes.
         self.assertEqual(
             hashlib.sha256(content.encode("utf-8")).hexdigest(),
-            "58607cd4050f9c85ffbc720a6112ad9f7838f299f982f8d78e8aedcc59fbdbb2",
+            "49b9dc16838be9f90317a0eb62eafe82852e6c0ca31cc6cc4f78899a06fc2224",
         )
 
 

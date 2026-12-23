@@ -1,0 +1,166 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Research outputs and publications. Masaryk University, Brno 82295. Review draft.
+%|       File: 2026-Publications-Tony-Masaryk-Brno-82295-Draft.tex
+%| DATE: 2026-12-23
+%| Author: Antonio Michele Miti
+%| Credits: Candidate's work and records. OpenAI Codex assisted selection,
+%| checking sources, editing and LaTeX. Earlier AI assistance retained.
+%| Source: gen/All-Publications.tex (23 Dec), January II layout and Qiushi text.
+%| English. Human (black), Ai-Correction (red), Ai-Speculation (orange).
+%| No approval, referee consent, signature or submission implied.
+%+------------------------------------------------------------------------+
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{charter,microtype,csquotes}
+\usepackage[scaled=.93]{helvet}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  doi=true,
+  eprint=true,
+  url=true,
+  isbn=false,
+  giveninits=false,
+  maxbibnames=99,
+  minbibnames=4,
+  maxcitenames=99,
+  mincitenames=4
+]{biblatex}
+\addbibresource{../data/publications.bib}
+
+% Keep the shared database intact. Use issue records for the two online-first
+% articles, and distinguish the conference paper from its full preprint.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{\step[typesource=preprint, typetarget=unpublished]}
+    \map{\step[typesource=draft, typetarget=unpublished]}
+  }
+}
+
+
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Research outputs and publications | Antonio Michele Miti},
+  pdfsubject={Masaryk University, Brno 82295},pdfauthor={Antonio Michele Miti},pdflang={en-GB}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\definecolor{ink}{HTML}{1E3545}
+\definecolor{muted}{HTML}{445D6B}
+\definecolor{linegrey}{HTML}{ABC2C6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Antonio Michele Miti}
+\fancyhead[R]{\small\sffamily\color{muted}Research outputs and publications\enspace\textbar\enspace Review draft}
+\fancyfoot[L]{\reviewline}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}23 December 2026\quad\textbar\quad \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\cvtitle}[1]{{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\block}[1]{%
+  \par\addvspace{13pt}{\large\bfseries\color{ink}#1}\par
+  \vspace{-6pt}{\color{linegrey}\rule{\linewidth}{0.5pt}}\par\nobreak\vspace{4pt}}
+\newcommand{\rowgap}{7pt}
+\newcommand{\cvitem}[3]{%
+  \noindent\begin{minipage}[t]{35mm}\raggedright\small\sffamily\leavevmode\color{muted}#1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright
+  \textbf{#2}\par #3\strut\end{minipage}\par\addvspace{\rowgap}}
+\newcommand{\talk}[3]{\cvitem{#1}{#2}{#3}}
+\newcounter{work}
+\DeclareNameAlias{author}{given-family}
+\DeclareDelimFormat{finalnamedelim}{\addcomma\space}
+\DeclareFieldFormat{pubtitle}{#1}
+\DeclareFieldFormat{doilink}{\href{https://doi.org/#1}{DOI\enspace\nolinkurl{#1}}}
+\DeclareFieldFormat{arxivlink}{\href{https://arxiv.org/abs/#1}{arXiv\enspace\nolinkurl{#1}}}
+% The display titles follow the public title page and the arXiv record.
+\newbibmacro{pubworktitle}{%
+  \iffieldequalstr{entrykey}{Fiorenza2026}
+   {$L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r{+}1)$-Lie algebroids}
+   {\iffieldequalstr{entrykey}{Miti2015}
+     {Algebraic quantization of Jacobi fields and geometric approach to Peierls brackets}
+     {\iffieldequalstr{entrykey}{Miti2021c}
+       {A hydrodynamical homotopy co-momentum map and a multisymplectic interpretation of higher-order linking numbers}
+       {\printfield[pubtitle]{title}}}}}
+\DeclareCiteCommand{\worktitle}{}{\usebibmacro{pubworktitle}}{}{}
+\DeclareCiteCommand{\workauthors}{}{\printnames{author}}{}{}
+\DeclareCiteCommand{\worklinks}{}{%
+  \iffieldundef{doi}{}{\printfield[doilink]{doi}}%
+  \iffieldequalstr{entrykey}{Luongo2025}{}{%
+    \iffieldundef{eprint}{}{\iffieldundef{doi}{}{\printtext{\quad\textbar\quad}}%
+      \printfield[arxivlink]{eprint}}}}{}{}
+\newcommand{\work}[2]{%
+  \refstepcounter{work}\label{pub:#1}%
+  \noindent\makebox[8mm][l]{\sffamily\bfseries\color{muted}\thework}%
+  \begin{minipage}[t]{\dimexpr\linewidth-8mm\relax}\raggedright
+    {\bfseries\worktitle{#1}\par}%
+    {\small\workauthors{#1}\par}%
+    {\small #2\par}%
+    {\footnotesize\sffamily\color{muted}\worklinks{#1}\par}%
+  \end{minipage}\par\addvspace{12pt}}
+
+\definecolor{AIred}{HTML}{AD1731}
+\definecolor{AIorange}{HTML}{9C4F00}
+\newcommand{\reviewline}{\small\sffamily Review draft\enspace\textbar\enspace Human\enspace\textbar\enspace\textcolor{AIred}{Ai-Correction}\enspace\textbar\enspace\textcolor{AIorange}{Ai-Speculation}}
+\begin{document}
+\pdfbookmark[1]{Research outputs}{outputs}
+\cvtitle{Research outputs}
+{\sffamily\color{muted}Multisymplectic geometry and classical field theory\par}
+\setlength{\parskip}{5pt}
+\newcommand{\pubref}[1]{\hyperref[pub:#1]{\textcolor{muted}{\sffamily[\ref*{pub:#1}]}}}
+
+\textcolor{AIred}{I study} how higher observable algebras capture quantities related to symmetries and conservation laws in classical field theory. A key distinction is between a local current, which records information along a field configuration, and an integrated charge, obtained by integrating the current over a suitable hypersurface. This integration yields a conserved charge when the equations of motion and boundary conditions are satisfied.
+
+\textcolor{AIred}{For instance, two currents that differ by an exact form yield the same charge when the boundary term vanishes.} Comparing only integrated charges may therefore miss distinctions present at the local level.
+
+\block{Observables and higher Courant algebras}
+With Marco Zambon, we constructed an $L_\infty$-embedding of multisymplectic observables into the twisted higher Courant algebra in the corresponding degree. We applied Nijenhuis--Richardson calculus to derive explicit formulas involving Bernoulli numbers~\pubref{Miti2024}.
+
+\textcolor{AIred}{In a joint preprint with Domenico Fiorenza, we recover this morphism from the universal property of homotopy fibres.} \textcolor{AIred}{The preprint also constructs canonical} $L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r+1)$-Lie algebroids~\pubref{Fiorenza2026}.
+
+\block{Reduction in the presence of constraints}
+With Casey Blacker and Leonid Ryvkin, we developed reduction of observable $L_\infty$-algebras without assuming that the geometric quotient is a smooth manifold~\pubref{Blacker2024}. In subsequent work with Ryvkin, we formulated this construction through constraint triples and algebraic Cartan calculus~\pubref{Miti2025}.
+
+\textcolor{AIred}{The algebraic construction starts with a Gerstenhaber algebra and a BV-module. A constraint triple specifies which observables are admissible and which of these should vanish after reduction. The reduced algebra is obtained by taking the quotient of the admissible observables by this ideal.}
+
+When geometric reduction yields a smooth quotient, one can construct its observables directly from the reduced form. A Hamiltonian pair on this quotient consists of a differential form and a corresponding Hamiltonian vector field. Such a pair need not come from a pair on the original manifold that both satisfies the Hamiltonian equation everywhere and is compatible with reduction.
+
+\block{Symmetries and conserved quantities}
+My doctoral research focused on homotopy comomentum maps, which extend the relation between symmetries and conserved quantities from symplectic to multisymplectic geometry. With Leonid Ryvkin, I studied their existence and constructed examples for compact effective actions on higher-dimensional spheres~\pubref{Miti2020}. With Mauro Spera, I investigated volume-preserving diffeomorphisms and their relation to hydrodynamics, including higher linking information~\pubref{Miti2021c}.
+
+\textcolor{AIred}{In our hydrodynamical example, transgression takes the homotopy comomentum map to its classical counterpart. The multisymplectic description also gives an interpretation of higher-order linking numbers associated with Massey products.}
+
+\clearpage
+\setlength{\parskip}{0pt}
+\pdfbookmark[1]{Publications}{cvpublications}
+\cvtitle{Publications}
+\block{Journal articles}
+\work{Miti2024}{\emph{Communications in Contemporary Mathematics} \textbf{27} (2025), no.~8, 2550006.}
+\work{Miti2025}{\emph{Differential Geometry and its Applications} \textbf{100} (2025), 102272.}
+\work{Blacker2024}{\emph{SIGMA} \textbf{20} (2024), 061, 47 pp.}
+\work{Miti2021c}{\emph{Journal of the Australian Mathematical Society} \textbf{112} (2022), no.~3, 335--354.}
+\work{Miti2021a}{\emph{Bollettino dell'Unione Matematica Italiana} \textbf{14} (2021), no.~2, 269--284.}
+\work{Miti2020}{\emph{Journal of Symplectic Geometry} \textbf{18} (2020), no.~6, 1751--1785.}
+
+\block{Conference proceedings}
+\work{Luongo2025}{\emph{62nd ACM/IEEE Design Automation Conference (DAC)}, San Francisco, 2025, pp.~1--7.}
+
+\block{Preprints}
+\work{Fiorenza2026}{Preprint, 2026.}
+\work{Luongo2024}{Preprint, 2024. Full version of the conference paper listed as item~\ref{pub:Luongo2025}.}
+
+\end{document}

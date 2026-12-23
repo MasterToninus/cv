@@ -62,10 +62,9 @@ workflow on every request, even when a previous tailored version exists.
    If validation or generation fails, fix or report the failure before adapting
    the CV; do not silently fall back to an older generated file.
 5. Use the freshly generated `gen/Cv-Academic.tex` for industry transition
-   CVs, retaining its standard template, macros and style. For academic CVs,
-   choose `gen/Cv-Academic.tex` or `gen/Cv-Academic-Dossier.tex`. Honor any format
-   explicitly requested by the user. Use `gen/All-Publications.tex` when a
-   publication list is needed.
+   CVs and preserve the [approved industry layout](docs/jobs-industry/README.md#shared-format-and-evidence).
+   For academic CVs, choose `gen/Cv-Academic.tex` or `gen/Cv-Academic-Dossier.tex`.
+   Use `gen/All-Publications.tex` when a publication list is needed.
 6. Copy that generated TeX into `ai-tailored/`, following the naming convention
    below, for example `2026-Cv-Tony-Organization-Role-Draft.tex`. Adapt this
    copy of the generated source. `gen/` remains reproducible build output; an
@@ -80,6 +79,20 @@ workflow on every request, even when a previous tailored version exists.
    performed, including bibliography sources, verification date, corrections,
    and unresolved metadata. Do not treat tailoring as authorization to commit, push, submit,
    or send the application.
+
+## Shared layout for AI-assisted CVs
+
+Use [cv-Ai-style.sty](ai-tailored/cv-Ai-style.sty) by default for each new
+AI-assisted CV and when revising an active draft. Follow the
+[layout guide](docs/templates.md#shared-layout-for-tailored-cvs).
+Keep content in the TeX file and reusable formatting in the package.
+Extend the package when needed, using an option for a distinct layout.
+Preserve explicit user instructions, required institutional formats and
+approved track layouts. Leave approved and submitted CVs intact.
+
+When changing the package, recompile the affected drafts and check page
+breaks, text, links and review markings. Include the package when sharing
+the LaTeX sources.
 
 ## Bibliography metadata checks
 

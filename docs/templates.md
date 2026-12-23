@@ -133,4 +133,25 @@ python build.py --format publications --date 2026-11-04
 The output is `gen/All-Publications.tex/pdf`. It uses BibLaTeX and Biber, followed by repeated LaTeX passes to resolve citations and page totals. Both CLIs include this format when using the default `--format all`.
 
 
+## Shared layout for tailored CVs
+
+After [generating the current CV](../AGENTS.md#tailoring-a-cv-for-a-position), use [cv-Ai-style.sty](../ai-tailored/cv-Ai-style.sty) in the tailored copy. Replace the generated layout definitions with the package. Keep the candidate's details, content and section order in the TeX source. An explicit format request, a mandatory template or an approved track layout takes precedence.
+
+```tex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage[review]{cv-Ai-style}
+\cvsetup{Full name}{Curriculum vitae}{Display date}{PDF subject}
+\begin{document}
+\cvtitle{\cvname}
+\cvcontacts{Email}{Website}{ORCID}
+\block{Education}
+\cvitem{Dates}{Degree}{University}
+\end{document}
+```
+
+Use `\talk` for a talk with the same three fields as `\cvitem` and `\cvnote{Label}{Text}` for a row without a heading. Switch to `\cvcompactrows` for a dense list and restore spacing with `\cvregularrows`. The `review` option adds a draft label and colour key. Omitting it leaves any explicit colours in the text intact.
+
+Compile from `ai-tailored/` with pdfLaTeX, keeping the style alongside the source. When a layout needs a new feature, extend the shared package and check the other drafts that load it.
+
 [Template sources](../tmpl/README.md) · [Documentation index](README.md)

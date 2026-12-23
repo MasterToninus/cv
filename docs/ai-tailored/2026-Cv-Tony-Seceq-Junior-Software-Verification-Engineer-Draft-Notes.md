@@ -1,0 +1,49 @@
+# Seceq Junior Software Verification Engineer CV
+
+Prepared **9 December 2026** for author review. The [English vacancy](https://seceq.com/careers/junior-verification-engineer) describes a full-time junior role, remote or in Milan or Prague. It lists theorem provers, functional programming, cryptography and Rust or OCaml as desirable. The advertised application consists of the CV and a short motivation note. No AI-use instruction appeared in the vacancy.
+
+The English CV follows the two-page, monochrome layout approved for Human Value on 8 December 2026. The Seceq vacancy states no page limit. Page one presents the three projects and then the Sapienza fellowship, followed by the Brescia and Bonn appointments. The Sapienza entry describes symmetry reduction of observables, as in the [Miti–Ryvkin paper](https://arxiv.org/abs/2506.00234). The author describes a recent interest in using Lean to formalise mathematics and is seeking a junior industry role that draws on his mathematical training. Technical Experience lists the Java internship and Linux cluster work with dates. Technical Training lists Haskell, Python, CUDA and C++ separately. The DAC entry identifies the 10–15% reduction in Toffoli gate count and depth as a joint result for one family of modular adders. [Sapienza publication record](https://iris.uniroma1.it/handle/11573/1746864). The 2019 KU Leuven course is recorded in [the author's activity register](https://www.antoniomiti.it/data/). The [current course URL](https://dtai.cs.kuleuven.be/events/fpcourse/) displays the 2020 edition and is omitted from the CV. Python training uses the 2017 CINECA-SCAI and 2018 Università Cattolica entries.
+
+The source is newly generated gen/Cv-Industry.tex from the working snapshot of the local CV repository (HEAD 6e94598, reference date 2026-12-09). The generator loaded data/cv.yaml, data/activities.csv and data/publications.bib. The legacy getactivities checks passed. There was a warning for the uncategorised activity types Certification, Other, Seminars and Teaching. All four baseline PDFs compiled, with Biber for the academic formats and publication list. Pybtex and Biber read all 15 distinct bibliography keys. No shared YAML, CSV or BibTeX files were edited.
+
+## Shared data for author review
+
+- In data/cv.yaml, consider replacing both bachelor thesis URLs under diplomas and both under edu from github.com/MasterToninus/TesiTriennale/blob/master/tesi.pdf to github.com/MasterToninus/Bachelor-Thesis/blob/master/tesi.pdf. This is the [repository URL already used in the bibliography](https://github.com/MasterToninus/Bachelor-Thesis/blob/master/tesi.pdf).
+- The students list contains John Doe and Jane Smith. If both are placeholders, replace those records with an empty list until actual supervision details are confirmed.
+- The contact address in the shared YAML is Sapienza and the recorded appointment ended in April 2026. Confirm the preferred mailing address if the academic CV should display it. This draft uses the existing email and phone.
+
+## Bibliography review
+
+Checked 9 December 2026. The application CV cites the DAC paper and its expanded arXiv version together in the project entry. The four authors are Alessandro Luongo, Antonio Michele Miti, Varun Narasimhachar and Adithya Sireesh, in that order. Page one includes journal peer review. Page two contains technical training, languages and all 15 numbered bibliography entries. The titles, full author lists and issue metadata follow that approved bibliography. English labels were applied to the theses and manuscripts.
+
+| Key | Verification and proposed corrections |
+| --- | --- |
+| Miti2010 | [Author's thesis](https://github.com/MasterToninus/Bachelor-Thesis/blob/master/tesi.pdf) and [research index](https://www.antoniomiti.it/research/). The repository's author-confirmed notes record the degree award on 30 November 2010. |
+| Miti2015 | The [author-deposited thesis and title page](https://www.researchgate.net/publication/295548746_Algebraic_quantization_of_Jacobi_fields_and_geometric_approach_to_Peierls_brackets) support title, author, degree, month/year and DOI. Use “geometric approach” in place of “geometrical approach” in the BibTeX title. The DOI redirect could not be independently accessed. |
+| Miti2020 | [arXiv](https://arxiv.org/abs/1906.08790) verifies the author order, title, DOI and final citation 18(6), 1751–1785 (2020). The legacy International Press URL was inaccessible, and the calendar month was not independently confirmed. |
+| Miti2021a | [Springer](https://link.springer.com/article/10.1007/s40574-020-00254-5) confirms authors, title, DOI and 14(2), 269–284 (2021). Online publication was 13 August 2020, before the June 2021 issue. |
+| Miti2021c | [Cambridge](https://www.cambridge.org/core/journals/journal-of-the-australian-mathematical-society/article/hydrodynamical-homotopy-comomentum-map-and-a-multisymplectic-interpretation-of-higherorder-linking-numbers/498962ADEF0D1AA0203421DC64EFB2DE) distinguishes online publication on 11 February 2021 from the June 2022 issue. Update the issue citation from 2021, 1–20 to 2022, 112(3), 335–354 and use the Cambridge article URL. [arXiv](https://arxiv.org/abs/1805.01696) agrees on the issue citation. |
+| Miti2021b | [Università Cattolica](https://publicatt.unicatt.it/handle/10280/94031) gives 1 April 2021 as the defence, with institutional DOI 10.83049/unicatt/publicatt/10280_94031. The thesis cover identifies both awarding universities. The [arXiv version](https://arxiv.org/abs/2105.05645) was deposited on 12 May 2021 and last revised on 20 July 2022. Add the institutional DOI and keep the arXiv item as a distinct version. The legacy institutional link was inaccessible. |
+| Miti2024 | [KU Leuven](https://wis.kuleuven.be/english/methusalem-pure-math/publications) confirms the October 2025 issue citation 27(8), article 2550006. Change the issue citation from 2024, 1–48 to that record, retaining the citation key. [arXiv](https://arxiv.org/abs/2209.05836) confirms the DOI and gives the 2024 online year. The World Scientific DOI landing page was inaccessible. |
+| Blacker2024 | [SIGMA](https://sigma-journal.com/2024/061/) confirms the full author order, DOI, volume 20, article 061, 47 pages and publication on 3 July 2024. The legacy EMIS URL redirects to it. [arXiv](https://arxiv.org/abs/2206.03137) shows v3 on the publication date. |
+| Luongo2024 | [arXiv v1](https://arxiv.org/abs/2407.20167v1) confirms all four authors and 29 July 2024. Drop the duplicated arXiv identifier from ISBN and pages. Retain the link to the distinct, shortened proceedings paper. |
+| Miti2025 | The [article copy](https://arxiv.org/pdf/2506.00234) and [arXiv record](https://arxiv.org/abs/2506.00234) confirm the title, author order, 2025, volume 100, article 102272, DOI and v2. The DOI and old Elsevier link did not open directly. |
+| Luongo2025 | The [IEEE DOI](https://doi.org/10.1109/DAC63849.2025.11132981) reaches IEEE Xplore. [Sapienza](https://iris.uniroma1.it/handle/11573/1746864) confirms all four authors, the title and the 62nd ACM/IEEE DAC (2025). The old DAC proceedings URL and the precise publication day and pagination were not verified directly. |
+| Fiorenza2026 | [arXiv v1](https://arxiv.org/abs/2602.14702v1) gives the two authors and 16 February 2026. The final word of the title is “algebroids”, in place of “algebras”. The author confirmed peer-review submission on 5 December. |
+| DAgostino2026 | 🔴 Confirm manuscript status. No public bibliographic record or acceptance could be verified. The current record combines draft with forthcoming and to appear. |
+| Miti2026 | 🔴 Confirm manuscript status. No public bibliographic record or acceptance could be verified. The current record combines draft with forthcoming and to appear. |
+| Basu2026 | 🔴 Confirm manuscript status. The [September 2026 seminar programme](https://ncatlab.org/nlab/show/Center%2Bfor%2BQuantum%2Band%2BTopological%2BSystems) describes related ongoing work with the same collaborators. Publication status and pagination remain unverified. |
+
+Existing ISSNs were retained. This review did not independently verify every ISSN or recover inaccessible legacy redirects. The three draft records appear as manuscripts with no acceptance or publication claim. AI assistance covered evidence matching, drafting, bibliography review, typesetting and validation.
+
+## PDF verification
+
+The draft compiled in three pdfLaTeX passes. Both A4 pages were rendered and reviewed at 144 DPI. Poppler and pypdf agree on text extraction, dates, section order, page numbering and all 15 bibliography entries. The 15 entries are ordered from 2010 to 2026 using issue dates for journal articles. The three manuscripts dated only to 2026 retain their relative order. The project on page one links to the extended preprint [8] and the DAC proceedings paper [9]. The PDF contains 19 external hyperlinks. Both C++ project links were confirmed through the GitHub contents API. There are no overfull or underfull boxes or warnings in the final LaTeX pass.
+
+Previous chronological draft SHA-256: 8f99d4b120285c0829fae820c7c0e7707c5fb4a88455a2b7f6d0036b76ad4764
+
+PDF SHA-256: c743fb2460af1f70e2982893f04b4b88ad7a7812c52018336727cd1c1d184509
+
+## Vacancy sources
+
+Checked 9 December 2026. The junior role appears on [Seceq Careers](https://seceq.com/careers) and its [official vacancy page](https://seceq.com/careers/junior-verification-engineer). Public searches for an exact match on LinkedIn Jobs, Indeed, Glassdoor, Jooble and specialist boards did not identify another verifiable copy. [Jooble](https://it.jooble.org/jdp/7034466477342844284) and [Euspert](https://it.euspert.com/offerte-lavoro/cryptography-engineer-43158803.html) list the separate Cryptography Engineer position. The author said the junior opening was brought to his attention. The official Careers page is the source to cite for the description.

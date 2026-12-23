@@ -12,59 +12,17 @@
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage{charter,microtype,csquotes}
-\usepackage[scaled=.93]{helvet}
-\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
-\usepackage{xcolor}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{tabularx}
-\usepackage{enumitem}
-\usepackage[hyphens]{url}
-\urlstyle{same}
+\usepackage[review]{cv-Ai-style}
+\cvsetup{Antonio Michele Miti}{Curriculum vitae}{21 December 2026}
+  {January 2027 applications}
 
-\usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Curriculum vitae | Antonio Michele Miti},
-  pdfsubject={January 2027 applications},pdfauthor={Antonio Michele Miti},pdflang={en-GB}}
-\input{glyphtounicode}
-\pdfgentounicode=1
-\pdfinterwordspaceon
-\definecolor{ink}{HTML}{1E3545}
-\definecolor{muted}{HTML}{445D6B}
-\definecolor{linegrey}{HTML}{ABC2C6}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Antonio Michele Miti}
-\fancyhead[R]{\small\sffamily\color{muted}Curriculum vitae\enspace\textbar\enspace Review draft}
-\fancyfoot[L]{\reviewline}
-\fancyfoot[R]{\footnotesize\sffamily\color{muted}21 December 2026\quad\textbar\quad \thepage\ of \pageref{LastPage}}
-\renewcommand{\headrulewidth}{0.45pt}
-\renewcommand{\footrulewidth}{0.3pt}
-\setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{1.2em}
-\raggedbottom
-\newcommand{\cvtitle}[1]{{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\vspace{5pt}}
-\newcommand{\block}[1]{%
-  \par\addvspace{13pt}{\large\bfseries\color{ink}#1}\par
-  \vspace{-6pt}{\color{linegrey}\rule{\linewidth}{0.5pt}}\par\nobreak\vspace{4pt}}
-\newcommand{\rowgap}{7pt}
-\newcommand{\cvitem}[3]{%
-  \noindent\begin{minipage}[t]{35mm}\raggedright\small\sffamily\leavevmode\color{muted}#1\end{minipage}%
-  \begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright
-  \textbf{#2}\par #3\strut\end{minipage}\par\addvspace{\rowgap}}
-\newcommand{\talk}[3]{\cvitem{#1}{#2}{#3}}
-\definecolor{AIred}{HTML}{AD1731}
-\definecolor{AIorange}{HTML}{9C4F00}
-\newcommand{\reviewline}{\small\sffamily Review draft\enspace|\enspace Human\enspace|\enspace\textcolor{AIred}{Ai-Correction}\enspace|\enspace\textcolor{AIorange}{Ai-Speculation}}
 \begin{document}
 \pdfbookmark[1]{Academic profile}{cvprofile}
-\cvtitle{Antonio Michele Miti}
-{\sffamily\small\color{muted}%
-\href{mailto:antoniomichele.miti@gmail.com}{antoniomichele.miti@gmail.com}\hfill
-\href{https://www.antoniomiti.it/}{www.antoniomiti.it}\hfill
-\href{https://orcid.org/0000-0002-8829-1943}{ORCID\enspace 0000-0002-8829-1943}\par}
+\cvtitle{\cvname}
+\cvcontacts
+  {\href{mailto:antoniomichele.miti@gmail.com}{antoniomichele.miti@gmail.com}}
+  {\href{https://www.antoniomiti.it/}{www.antoniomiti.it}}
+  {\href{https://orcid.org/0000-0002-8829-1943}{ORCID\enspace 0000-0002-8829-1943}}
 
 \block{Research interests}
 I study symmetries and observables in multisymplectic geometry, with applications to geometric mechanics and classical field theory. My work focuses on homotopy comomentum maps, higher Dirac and Courant structures, and the reduction of observable $L_\infty$-algebras.
@@ -103,7 +61,7 @@ Supervised by Claudio Dappiaggi and Livio Pizzocchero.}
 
 \clearpage
 \pdfbookmark[1]{Research and teaching activities}{cvactivities}
-\renewcommand{\rowgap}{4.7pt}
+\cvcompactrows
 \cvtitle{Research and teaching activities}
 \block{Selected invited talks}
 \talk{Sep 2026}{\href{https://ncatlab.org/nlab/show/Center+for+Quantum+and+Topological+Systems\#MitiSep2026}{Canonical morphisms and homotopy fibers in higher Courant geometry: from twisted algebroids to higher Dirac structures}}{NYU Abu Dhabi, online.}
@@ -136,6 +94,6 @@ Supervised by Claudio Dappiaggi and Livio Pizzocchero.}
 {Conference mini-course taught jointly with Leonid Ryvkin in Fisciano, Italy.}
 \cvitem{2017--18, 2022, 2023}{Teaching assistant, Università Cattolica del Sacro Cuore, Brescia}
 {Master's courses in higher geometry and in differential topology and geometry.}
-\noindent\begin{minipage}[t]{35mm}\small\sffamily\leavevmode\color{muted}Peer review\end{minipage}%
-\begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright Referee for \emph{SIGMA}, \emph{Geometriae Dedicata} and \emph{Differential Geometry and its Applications}.\end{minipage}
+\cvnote{Peer review}
+{Referee for \emph{SIGMA}, \emph{Geometriae Dedicata} and \emph{Differential Geometry and its Applications}.}
 \end{document}

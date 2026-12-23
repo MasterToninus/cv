@@ -1,0 +1,239 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Seceq Junior Software Verification Engineer CV, draft.
+%| DATE: 2026-12-09
+%| Author: Antonio Michele Miti
+%| Credits: AI-assisted adaptation of Cv-Industry.tex in the approved two-page industry layout.
+%+------------------------------------------------------------------------+
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.75cm,includefoot,footskip=18pt]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks,pdfauthor={Antonio Michele Miti},
+    pdftitle={Antonio Michele Miti | Junior Software Verification Engineer | Seceq},
+    pdflang={en}]{hyperref}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\urlstyle{same}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\rfoot{\footnotesize Page \thepage{} of \pageref{LastPage}}
+
+\newcommand{\cvsection}[1]{%
+    \Needspace{4\baselineskip}%
+    \par\addvspace{0.85em}%
+    {\large\bfseries #1}\par
+    \vspace{0.15em}\hrule\vspace{0.4em}%
+}
+\newcommand{\entry}[4]{%
+    \Needspace{4\baselineskip}%
+    \textbf{#1}\par
+    #2\hfill #3\par
+    #4\par\smallskip
+}
+
+\begin{document}
+\raggedright
+
+{\huge\bfseries Antonio Michele Miti}\par
+\vspace{0.25em}
+{\large\bfseries Junior Software Verification Engineer}\enspace\textbar\enspace Application to Seceq\par
+\vspace{0.35em}
+Email \href{mailto:antoniomichele.miti@gmail.com}{antoniomichele.miti@gmail.com}\enspace\textbar\enspace Phone +39~333~9825~418\par
+\href{https://www.antoniomiti.it/}{www.antoniomiti.it}
+\enspace\textbar\enspace
+\href{https://github.com/MasterToninus}{github.com/MasterToninus}
+\enspace\textbar\enspace
+\href{https://orcid.org/0000-0002-8829-1943}{ORCID: 0000-0002-8829-1943}\par
+
+\cvsection{Profile}
+
+My research in differential geometry centres on mathematical proof. I recently became interested in
+how proofs can be written and checked in Lean. I would now like to bring my mathematical training
+to a junior engineering role where I can learn to specify software behaviour and prove that an
+implementation meets its specification.\par
+
+\cvsection{Selected Projects}
+
+\textbf{Quantum circuits for modular arithmetic}\enspace\textbar\enspace DAC 2025
+\begin{itemize}
+    \item Helped design simplified circuits and analyse why they compute the same modular sum.
+    \item For one family of modular adders, our analysis showed a \textbf{10--15\% reduction in Toffoli gate count and depth} with measurement-based uncomputation.
+\end{itemize}
+{\small Extended preprint and proceedings paper~\cite{Luongo2024,Luongo2025}
+\enspace\textbar\enspace
+\href{https://github.com/AdithyaSireesh/mbu-arithmetic}{Companion notebook}.\par}
+\medskip
+
+\textbf{Computing determinants on CPUs and GPUs}\enspace\textbar\enspace University project\enspace\textbar\enspace
+\href{https://github.com/MasterToninus/Computational-Physics-Exercise/tree/master/Condensation\%20Algorithm\%20in\%20CUDA}{Source code}
+\begin{itemize}
+    \item Implemented and tested a condensation algorithm in \textbf{C++ and CUDA}.
+    \item Compared CPU and GPU runtimes across matrix sizes and examined the effect of pivoting on numerical stability.
+\end{itemize}
+\smallskip
+
+\textbf{Monte Carlo simulation of the Ising model}\enspace\textbar\enspace University project\enspace\textbar\enspace
+\href{https://github.com/MasterToninus/Computational-Physics-Exercise/tree/master/Ising\%20simulation\%20Metropolis\%20vs\%20Cluster}{Source code}
+\begin{itemize}
+    \item Implemented and compared Metropolis and cluster algorithms in \textbf{C++}.
+\end{itemize}
+
+\cvsection{Research Experience}
+
+\entry{Postdoctoral Fellow, CIVIS-3i (MSCA COFUND)}
+      {Sapienza University of Rome}{02/2024 -- 04/2026}{%
+    Studied which observables remain well defined when a multisymplectic system is reduced using
+    its symmetries (MultiSymORI project).%
+}
+\textbf{Postdoctoral Fellow}, Università Cattolica del Sacro Cuore, Brescia\hfill 10/2022 -- 01/2024\par
+Research on symplectic and multisymplectic geometry.\par\smallskip
+\textbf{Postdoctoral Fellow}, Max Planck Institute for Mathematics, Bonn\hfill 10/2021 -- 09/2022\par
+Research on higher algebraic structures in geometry.\par\smallskip
+\textbf{Journal peer review}\par
+Reviewed manuscripts for \emph{SIGMA}, \emph{Geometriae Dedicata} and
+\emph{Differential Geometry and its Applications}.\par
+
+\cvsection{Technical Experience}
+
+\textbf{Java Programming Intern}\enspace\textbar\enspace CST s.r.l., Milan\hfill 03/2016 -- 07/2016\par
+Trained in Java programming and software development tools.\par\smallskip
+
+\textbf{Student Systems Administration Assistant}\enspace\textbar\enspace University of Milan\hfill 05/2014 -- 02/2015\par
+Maintained computer clusters in a University Lab and helped students install and configure Linux.\par
+
+\cvsection{Education}
+
+\textbf{PhD in Mathematics} (double degree)\hfill 04/2021\par
+Università Cattolica del Sacro Cuore and KU Leuven.\par
+Thesis on homotopy comomentum maps in multisymplectic geometry.\par\smallskip
+\textbf{MSc in Theoretical Physics} (110/110), University of Milan\hfill 11/2015\par
+\textbf{BSc in Physics} (99/110), University of Milano-Bicocca\hfill 11/2010\par
+
+\newpage
+
+\cvsection{Technical Training}
+
+\begin{description}[style=multiline,leftmargin=4.7em,labelwidth=4.1em,
+    labelsep=0.6em,align=left,font=\normalfont\bfseries,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt]
+    \item[Haskell] \emph{Functional Programming and Domain-Specific Languages}, KU Leuven (2019).
+    \item[Python] \emph{Python for Computational Science}, CINECA-SCAI (2017).\newline
+        \emph{Scientific Computing with Python}, Università Cattolica del Sacro Cuore (2018).
+    \item[CUDA] \emph{Introduction to Scientific Programming Using GPGPU and CUDA}, CINECA-SCAI (2014).
+    \item[C++] \emph{Introduction to Scientific and Technical Computing in C++}, CINECA-SCAI (2016).
+\end{description}
+
+\cvsection{Languages}
+
+\textbf{English} used in research and teaching (TOEFL iBT 102/120, 2018)\par
+\textbf{Italian} native\enspace\textbar\enspace \textbf{French} beginner\par
+
+\begingroup
+\small
+\renewcommand{\refname}{Complete Bibliography}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{Miti2010}
+Antonio Michele Miti.
+\emph{Teoria dei gruppi di Lie e applicazione alla meccanica del corpo rigido}.
+Bachelor's thesis, University of Milano-Bicocca, 2010.
+\href{https://github.com/MasterToninus/Bachelor-Thesis/blob/master/tesi.pdf}{Thesis}.
+
+\bibitem{Miti2015}
+Antonio Michele Miti.
+\emph{Algebraic quantization of Jacobi fields and geometric approach to Peierls brackets}.
+Master's thesis, University of Milan, 2015.
+\href{https://www.researchgate.net/publication/295548746_Algebraic_quantization_of_Jacobi_fields_and_geometric_approach_to_Peierls_brackets}{Thesis}.
+
+\bibitem{Miti2020}
+Antonio Michele Miti, Leonid Ryvkin.
+\emph{Multisymplectic actions of compact Lie groups on spheres}.
+Journal of Symplectic Geometry 18(6) (2020), 1751--1785.
+\href{https://doi.org/10.4310/JSG.2020.v18.n6.a6}{DOI}.
+
+\bibitem{Miti2021b}
+Antonio Michele Miti.
+\emph{Homotopy comomentum maps in multisymplectic geometry}.
+Doctoral thesis, Università Cattolica del Sacro Cuore and KU Leuven, 2021.
+\href{https://publicatt.unicatt.it/handle/10280/94031}{Institutional repository}.
+
+\bibitem{Miti2021a}
+Antonio Michele Miti, Mauro Spera.
+\emph{Derivation of the HOMFLYPT knot polynomial via helicity and geometric quantization}.
+Bollettino dell'Unione Matematica Italiana 14(2) (2021), 269--284.
+\href{https://doi.org/10.1007/s40574-020-00254-5}{DOI}.
+
+\bibitem{Miti2021c}
+Antonio Michele Miti, Mauro Spera.
+\emph{A hydrodynamical homotopy co-momentum map and a multisymplectic interpretation of higher-order linking numbers}.
+Journal of the Australian Mathematical Society 112(3) (2022), 335--354.
+\href{https://doi.org/10.1017/S1446788720000518}{DOI}.
+
+\bibitem{Blacker2024}
+Casey Blacker, Antonio Michele Miti, Leonid Ryvkin.
+\emph{Reduction of $L_\infty$-algebras of observables on multisymplectic manifolds}.
+SIGMA 20 (2024), 061. \href{https://doi.org/10.3842/SIGMA.2024.061}{DOI}.
+
+\bibitem{Luongo2024}
+Alessandro Luongo, Antonio Michele Miti, Varun Narasimhachar, Adithya Sireesh.
+\emph{Measurement-based uncomputation of quantum circuits for modular arithmetic}.
+Preprint, 2024. \href{https://arxiv.org/abs/2407.20167v1}{arXiv:2407.20167v1}.
+
+\bibitem{Luongo2025}
+Alessandro Luongo, Antonio Michele Miti, Varun Narasimhachar, Adithya Sireesh.
+\emph{Measurement-based uncomputation of quantum circuits for modular arithmetic}.
+62nd ACM/IEEE Design Automation Conference (DAC), 2025.
+\href{https://doi.org/10.1109/DAC63849.2025.11132981}{DOI}.
+
+\bibitem{Miti2025}
+Antonio Michele Miti, Leonid Ryvkin.
+\emph{Multisymplectic observable reduction using constraint triples}.
+Differential Geometry and its Applications 100 (2025), 102272.
+\href{https://doi.org/10.1016/j.difgeo.2025.102272}{DOI}.
+
+\bibitem{Miti2024}
+Antonio Michele Miti, Marco Zambon.
+\emph{Observables on multisymplectic manifolds and higher Courant algebroids}.
+Communications in Contemporary Mathematics 27(8) (2025), 2550006.
+\href{https://doi.org/10.1142/S0219199725500063}{DOI}.
+
+\bibitem{Fiorenza2026}
+Domenico Fiorenza, Antonio Michele Miti.
+\emph{$L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r+1)$-Lie algebroids}.
+Preprint, 2026. \href{https://arxiv.org/abs/2602.14702v1}{arXiv:2602.14702v1}.
+
+\bibitem{DAgostino2026}
+Sacha Amiel, Marco Valerio D'Agostino, Alessandra Frabetti, Antonio Michele Miti.
+\emph{Poincaré groupoid symmetries and gauge connections}. Manuscript, 2026.
+
+\bibitem{Miti2026}
+Antonio Michele Miti, Fabrizio Zanello.
+\emph{Multisymplectic approach to Gauge Natural Lagrangian Field Theories and the Stress-Energy-Momentum tensor}.
+Manuscript, 2026.
+
+\bibitem{Basu2026}
+Aditya Basu, Domenico Fiorenza, Antonio Michele Miti.
+\emph{A morphism between the higher Dirac and higher Courant $L_\infty$-algebras}.
+Manuscript, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,110 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Compact academic CV layout for pdfLaTeX, A4, 11 pt.
+%| File: cv-Ai-style.sty
+%| DATE: 2026-12-23
+%| Author: Antonio Michele Miti
+%| Credits: January II / Budapest layout. Extracted by OpenAI Codex from
+%| 2026-Cv-Tony-Masaryk-Brno-82295-Draft.tex at the author's request.
+%+------------------------------------------------------------------------+
+% Minimal use in a neighbouring TeX file:
+%   \RequirePackage{fix-cm}
+%   \documentclass[a4paper,11pt]{article}
+%   \usepackage[review]{cv-Ai-style}
+%   \cvsetup{Full name}{Curriculum vitae}{Display date}{PDF subject}
+%   \begin{document}
+%   \cvtitle{\cvname}
+%   \block{Education}
+%   \cvitem{Date}{Degree}{University}
+%   \end{document}
+% The review option adds the draft label and colour key. It never changes
+% the colour of the body or decides which text has been approved.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cv-Ai-style}[2026/12/23 v1.0 Compact academic CV layout]
+
+\newif\ifcvai@review
+\DeclareOption{review}{\cvai@reviewtrue}
+\ProcessOptions\relax
+
+% Typography and page geometry
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[english]{babel}
+\RequirePackage{charter,microtype,csquotes}
+\RequirePackage[scaled=.93]{helvet}
+\RequirePackage[
+  left=21mm,right=21mm,top=23mm,bottom=22mm,
+  headheight=15pt,headsep=13pt,footskip=28pt
+]{geometry}
+\RequirePackage{xcolor,fancyhdr,lastpage}
+\RequirePackage[hyphens]{url}
+\urlstyle{same}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+
+\definecolor{ink}{HTML}{1E3545}
+\definecolor{muted}{HTML}{445D6B}
+\definecolor{linegrey}{HTML}{ABC2C6}
+\definecolor{AIred}{HTML}{AD1731}
+\definecolor{AIorange}{HTML}{9C4F00}
+
+% Running heads, review key, date, and page count
+\newcommand{\cvname}{}
+\newcommand{\cvai@title}{Curriculum vitae}
+\let\cvai@date\@empty
+\newcommand{\cvsetup}[4]{%
+  \renewcommand{\cvname}{#1}%
+  \renewcommand{\cvai@title}{#2}%
+  \def\cvai@date{#3}%
+  \hypersetup{pdftitle={#2 | #1},pdfauthor={#1},pdfsubject={#4},pdflang={en-GB}}%
+}
+\newcommand{\cvai@sep}{\enspace\textbar\enspace}
+\newcommand{\reviewline}{%
+  \small\sffamily Review draft\cvai@sep Human\cvai@sep
+  \textcolor{AIred}{Ai-Correction}\cvai@sep\textcolor{AIorange}{Ai-Speculation}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\cvname}
+\fancyhead[R]{\small\sffamily\color{muted}\cvai@title
+  \ifcvai@review\cvai@sep Review draft\fi}
+\ifcvai@review
+  \fancyfoot[L]{\reviewline}
+\fi
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}%
+  \ifx\cvai@date\@empty\else\cvai@date\quad\textbar\quad\fi
+  \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% Titles, three contact columns, and ruled section headings
+\newcommand{\cvtitle}[1]{%
+  {\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\cvcontacts}[3]{%
+  {\sffamily\small\color{muted}#1\hfill #2\hfill #3\par}}
+\newcommand{\block}[1]{%
+  \par\addvspace{13pt}{\large\bfseries\color{ink}#1}\par
+  \vspace{-6pt}{\color{linegrey}\rule{\linewidth}{0.5pt}}\par\nobreak\vspace{4pt}}
+
+% Label column and content column. Use compact rows on dense pages.
+\newlength{\cvlabelwidth}
+\setlength{\cvlabelwidth}{35mm}
+\newcommand{\rowgap}{7pt}
+\newcommand{\cvcompactrows}{\renewcommand{\rowgap}{4.7pt}}
+\newcommand{\cvregularrows}{\renewcommand{\rowgap}{7pt}}
+\newcommand{\cvai@row}[2]{%
+  \noindent\begin{minipage}[t]{\cvlabelwidth}%
+    \raggedright\small\sffamily\leavevmode\color{muted}#1%
+  \end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\cvlabelwidth\relax}%
+    \raggedright #2%
+  \end{minipage}\par}
+\newcommand{\cvitem}[3]{%
+  \cvai@row{#1}{\textbf{#2}\par #3\strut}\addvspace{\rowgap}}
+\newcommand{\talk}[3]{\cvitem{#1}{#2}{#3}}
+\newcommand{\cvnote}[2]{\cvai@row{#1}{#2}}
+\endinput
