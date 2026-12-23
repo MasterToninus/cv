@@ -32,7 +32,7 @@ The four individual artifacts download directly as PDFs; `Cv-All-PDFs` downloads
 | [`tmpl/`](tmpl/README.md) | Main Jinja/LaTeX templates and shared macros |
 | [`tests/`](tests/README.md) | Regression and behavior checks |
 | [`hand-tailored/`](hand-tailored/README.md) | Independently maintained standalone sources |
-| [`ai-tailored/`](ai-tailored/README.md) | Application-specific sources prepared with AI assistance |
+| [`ai-tailored/`](ai-tailored/README.md) | Flat archive of AI-assisted documents. Use the [standard Dossier](AGENTS.md#academic-applications) for academic CVs unless a call requirement rules it out. |
 | [`old-tailored/`](old-tailored/README.md) | Historical and reference documents |
 
 ## Documentation

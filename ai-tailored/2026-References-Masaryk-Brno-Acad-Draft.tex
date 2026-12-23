@@ -1,0 +1,81 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Referee contact details. Masaryk University, Brno 82295. Review draft.
+%|       File: 2026-References-Masaryk-Brno-Acad-Draft.tex
+%| DATE: 2026-12-23
+%| Author: Antonio Michele Miti
+%| Credits: Candidate's work and records. OpenAI Codex assisted selection,
+%| checking sources, editing and LaTeX. Earlier AI assistance retained.
+%| Source: Cv/data/cv.yaml, official directories, January II layout.
+%| English. Human (black), Ai-Correction (red), Ai-Speculation (orange).
+%| No approval, referee consent, signature or submission implied.
+%+------------------------------------------------------------------------+
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{charter,microtype,csquotes}
+\usepackage[scaled=.93]{helvet}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Academic references | Antonio Michele Miti},
+  pdfsubject={Masaryk University, Brno 82295},pdfauthor={Antonio Michele Miti},pdflang={en-GB}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\definecolor{ink}{HTML}{1E3545}
+\definecolor{muted}{HTML}{445D6B}
+\definecolor{linegrey}{HTML}{ABC2C6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Antonio Michele Miti}
+\fancyhead[R]{\small\sffamily\color{muted}Academic references\enspace\textbar\enspace Review draft}
+\fancyfoot[L]{\reviewline}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}23 December 2026\quad\textbar\quad \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\cvtitle}[1]{{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\block}[1]{%
+  \par\addvspace{13pt}{\large\bfseries\color{ink}#1}\par
+  \vspace{-6pt}{\color{linegrey}\rule{\linewidth}{0.5pt}}\par\nobreak\vspace{4pt}}
+\newcommand{\rowgap}{7pt}
+\newcommand{\cvitem}[3]{%
+  \noindent\begin{minipage}[t]{35mm}\raggedright\small\sffamily\leavevmode\color{muted}#1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright
+  \textbf{#2}\par #3\strut\end{minipage}\par\addvspace{\rowgap}}
+\newcommand{\talk}[3]{\cvitem{#1}{#2}{#3}}
+\definecolor{AIred}{HTML}{AD1731}
+\definecolor{AIorange}{HTML}{9C4F00}
+\newcommand{\reviewline}{\small\sffamily Review draft\enspace\textbar\enspace Human\enspace\textbar\enspace\textcolor{AIred}{Ai-Correction}\enspace\textbar\enspace\textcolor{AIorange}{Ai-Speculation}}
+\begin{document}
+\cvtitle{Academic references}
+{\sffamily\color{muted}Postdoctoral Researcher\enspace\textbar\enspace Masaryk University, Brno\enspace\textbar\enspace 82295\par}
+\vspace{1.4em}
+\textcolor{AIorange}{Proposed referees for review by the applicant. Availability has not been confirmed.}\par
+\vspace{0.6em}
+\block{\href{https://www.kuleuven.be/wieiswie/en/person/00096206}{Professor Marco Zambon}}
+Department of Mathematics\\
+KU Leuven\\
+Leuven, Belgium\\[5pt]
+\href{mailto:marco.zambon@kuleuven.be}{marco.zambon@kuleuven.be}\par
+\medskip\textcolor{AIred}{Doctoral supervisor and co-author on multisymplectic observables and higher Courant algebroids.}\par
+\vspace{1.2em}
+\block{\href{https://research.uniroma1.it/researcher/127cc95b4c09611e93641941dbd6d74ef318c7b45accf7992e4a914f}{Professor Domenico Fiorenza}}
+Department of Mathematics\\
+Sapienza Università di Roma\\
+Rome, Italy\\[5pt]
+\href{mailto:domenico.fiorenza@uniroma1.it}{domenico.fiorenza@uniroma1.it}\par
+\medskip\textcolor{AIred}{Mentor during my CIVIS-3i fellowship and co-author on homotopy fibres and higher Courant algebras.}\par
+\vspace{1.2em}
+\end{document}

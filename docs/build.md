@@ -132,7 +132,7 @@ The [README download links](../README.md#download-generated-pdfs) open successfu
 
 Cleaning also recognizes the previous capitalization of dossier and publication-list filenames on case-sensitive filesystems. Bibliography inputs (`*.bib`) remain visible to Git; only generated `*-blx.bib` helper files are ignored.
 
-The current academic output is `Cv-Academic.tex/pdf`. After its replacement PDF compiles successfully, the build removes products and logs using the legacy stems `cv` and `Cv-Academic-Home`. A failed compilation preserves them. Cleaning also recognizes those legacy names.
+The generator's `current` format produces `Cv-Academic.tex/pdf`. The [default for academic applications](../AGENTS.md#academic-applications) is `gen/Cv-Academic-Dossier.pdf`. After its replacement PDF compiles successfully, the build removes products and logs using the legacy stems `cv` and `Cv-Academic-Home`. A failed compilation preserves them. Cleaning also recognizes those legacy names.
 
 ## Development
 
@@ -156,7 +156,20 @@ Black and isort settings live in `pyproject.toml`. Runtime builds need only `req
 
 ## Standalone documents
 
-The shared build does not compile or overwrite sources under `hand-tailored/`, `ai-tailored/`, or `old-tailored/`. Compile a standalone source from its own directory so relative bibliography and resource paths remain valid. Keep PDFs and auxiliary files under its ignored `build/` folder, with the source's filename stem. Run Biber only when that document uses BibLaTeX, then repeat pdfLaTeX as needed to resolve references.
+The shared build leaves sources in `hand-tailored/`, `ai-tailored/` and `old-tailored/` intact. Compile each standalone source from its directory. For `hand-tailored/` and `old-tailored/` use their local ignored `build/` folders.
+
+Keep `ai-tailored/` flat. Direct all generated files to the ignored `build/ai-tailored/` at the repository root. Start in the repository root and use the same stem throughout. For a source with BibLaTeX, run the following commands.
+
+```sh
+cd ai-tailored
+python -c "from pathlib import Path; Path('../build/ai-tailored').mkdir(parents=True, exist_ok=True)"
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../build/ai-tailored 2026-Publications-SDU-Odense-Acad.tex
+biber --input-directory ../build/ai-tailored --output-directory ../build/ai-tailored 2026-Publications-SDU-Odense-Acad
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../build/ai-tailored 2026-Publications-SDU-Odense-Acad.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../build/ai-tailored 2026-Publications-SDU-Odense-Acad.tex
+```
+
+Skip Biber for sources without BibLaTeX. Keep `cv-Ai-style.sty` beside the TeX files. Bibliographies resolve as `../data/publications.bib`. Output filenames retain the source's `-Draft` suffix while review is pending. Old draft PDFs may remain in the output directory after a source is finalised.
 
 The archived ERC extraction uses pdfLaTeX alone, without Biber or project-local ERC classes. Preserve source credits and provenance when adapting an archived document.
 

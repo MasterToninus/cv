@@ -6,7 +6,7 @@ Maintain four reusable CVs. Choose the one that best matches the work in the vac
 
 | Track | What a reader should see first | Evidence to use and limits | Status |
 | --- | --- | --- | --- |
-| Quantum | Quantum algorithms, circuit design and resource estimation | Lead with the DAC paper and the candidate's contribution to circuit design and verification. Use C++ and CUDA projects to demonstrate implementation. Credit shared work accurately. | [Approved on 23 December 2026](../../ai-tailored/2026-Cv-Tony-Industry-Quantum.tex) · [Review notes](../ai-tailored/2026-Cv-Tony-Industry-Quantum-Notes.md) |
+| Quantum | Quantum algorithms, circuit design and resource estimation | Lead with the DAC paper and the candidate's contribution to circuit design and verification. Use C++ and CUDA projects to demonstrate implementation. Credit shared work accurately. | [Approved on 23 December 2026](../../ai-tailored/2026-Cv-Base-NA-Quantum.tex) · [Review notes](../ai-tailored/2026-Cv-Base-NA-Quantum-Notes.md) |
 | Scientific Computing / HPC | Numerical methods, parallel programming and performance | Lead with CPU and GPU timings for determinant computation and the Ising simulations. Explain the test conditions. Distinguish CUDA coursework from cluster support and production HPC experience. | Planned |
 | AI Engineer | Implementing and evaluating software that uses models | Start with a documented implementation, the candidate's role and how the output was evaluated. Until a suitable example is verified, foreground scientific programming and mathematical modelling. Using an AI assistant alone does not demonstrate ML engineering. | Planned |
 | General IT | Software development or data science | Keep one base. For programming, lead with code, tests, Java training and Linux support. For data roles, bring numerical experiments, Monte Carlo methods and analysis forward. Keep both emphases tied to actual projects. | Planned |
@@ -32,6 +32,6 @@ Use the [shared data](../../data/README.md), [author confirmations](../confirmed
 
 ## Files and maintenance
 
-Keep one editable source per track under [ai-tailored](../../ai-tailored/README.md). Use `YYYY-Cv-Tony-Industry-<Track>-Draft.tex` with `Quantum`, `Scientific-Computing-HPC`, `AI-Engineer` or `IT`. Remove `-Draft` only after author approval and update the links here. Keep local PDFs in `ai-tailored/build/`. Preserve previous application records as historical versions.
+Keep one editable base per track directly in [ai-tailored](../../ai-tailored/README.md). Use `YYYY-Cv-Base-NA-Sector[-Draft].tex` with `Quantum`, `HPC`, `Ai` or `IT`. Follow the [filename convention](../../AGENTS.md#ai-document-filenames-and-versions) for variants and notes. Remove `-Draft` only after author approval. Update links here and in the source index. Keep local PDFs in `build/ai-tailored/` and preserve historical records.
 
 The four tracks are standalone editorial selections. The standard build refreshes the underlying data and layouts. It does not overwrite these CVs. Revisit a base when evidence, factual details or the target work changes.

@@ -2,7 +2,7 @@
 
 **Approved by the author on 4 November 2026.** The final PDF, without review colors, was exported at the author's request.
 
-- [Recorded source](../../../../ai-tailored/2026-Cv-Tony-DeepBlue-DataAnalystModeller.tex), SHA-256 `db94bfea79bbf6b09438a00fae1d92ce03084c1719c333653b2af7a18a9e2157`.
+- [Recorded source](../../../../ai-tailored/2026-Cv-DeepBlue-Roma-IT.tex), SHA-256 `db94bfea79bbf6b09438a00fae1d92ce03084c1719c333653b2af7a18a9e2157`.
 - Historical local PDF: `ai-tailored/build/2026-cv-Tony-DeepBlue-DataAnalystModeller.pdf`, two A4 pages. This ignored build output is not a published attachment.
 - Approved version before review-markup removal: SHA-256 `94a8ec64daa85795e30ada60d0745f4b78faace7e5254553ebca1c8bc3cb46c1`.
 

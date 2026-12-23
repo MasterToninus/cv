@@ -30,15 +30,39 @@ Add a short README when introducing a versioned source or documentation director
 
 ## Tailoring a CV for a position
 
+### Academic applications
+
+Use the standard `gen/Cv-Academic-Dossier.pdf` unchanged. Check the call and
+its attachments against the current Dossier first. If it is out of date,
+refresh it with the repository generator and use the standard output.
+Do not generate, rewrite, shorten or restyle an academic CV with AI unless
+a specific requirement of the call prevents use of the Dossier.
+
+For an exception, record the source and exact requirement in the application
+notes and explain why the Dossier cannot comply. Examples include a binding
+page limit, a mandatory form, a required language or a restriction on content.
+A generic request for a CV, a preference for brevity, a separate publication
+list or an earlier tailored CV does not establish a constraint. If the
+requirement is unclear, flag it and keep the Dossier as the default.
+
+Use a compliant standard output if available. Otherwise follow the checks
+below and make only the changes needed for compliance. Keep existing
+documents and approval states intact. Handle other required attachments
+independently.
+
+### Industry applications
+
 For industry roles, select the closest [career transition CV](docs/jobs-industry/README.md)
 first. Reuse an approved, current base unchanged when it meets the requirements.
 Keep company-specific changes exceptional and preserve the base. For a new base,
 a refresh or a necessary variant, follow the checks below and retain approved
 wording wherever it still applies.
 
-Whenever the user asks to adapt a CV to a job, call, or academic position, start
-from a freshly generated CV using the current repository data. Apply this
-workflow on every request, even when a previous tailored version exists.
+### Checks for a necessary adaptation
+
+Start from freshly generated TeX based on current repository data. Apply
+these checks to each necessary adaptation, including a refresh of an
+industry base. Reusing the standard Dossier does not create a new source.
 
 1. Work from the repository root. Read `data/cv.yaml`, the local activities
    snapshot, and `data/publications.bib`. Check the YAML directly; do not rely
@@ -63,13 +87,12 @@ workflow on every request, even when a previous tailored version exists.
    the CV; do not silently fall back to an older generated file.
 5. Use the freshly generated `gen/Cv-Academic.tex` for industry transition
    CVs and preserve the [approved industry layout](docs/jobs-industry/README.md#shared-format-and-evidence).
-   For academic CVs, choose `gen/Cv-Academic.tex` or `gen/Cv-Academic-Dossier.tex`.
-   Use `gen/All-Publications.tex` when a publication list is needed.
-6. Copy that generated TeX into `ai-tailored/`, following the naming convention
-   below, for example `2026-Cv-Tony-Organization-Role-Draft.tex`. Adapt this
-   copy of the generated source. `gen/` remains reproducible build output; an
-   existing tailored CV may supply context, but is not the default source of
-   current personal facts or publication status.
+   For an academic exception, start with `gen/Cv-Academic-Dossier.tex` or the
+   closest compliant generated source. Use `gen/All-Publications.tex` for a
+   separate publication list when needed.
+6. Only for a necessary variant, work on a copy in `ai-tailored/` following
+   the [filename convention](#ai-document-filenames-and-versions). Leave
+   generated sources reproducible. Older copies provide context only.
 7. Check the result against the shared YAML, activities, bibliography, and job
    requirements. Compile the tailored TeX, using Biber if it contains BibLaTeX,
    and inspect the PDF and extracted text. Check publication author lists,
@@ -82,8 +105,9 @@ workflow on every request, even when a previous tailored version exists.
 
 ## Shared layout for AI-assisted CVs
 
-Use [cv-Ai-style.sty](ai-tailored/cv-Ai-style.sty) by default for each new
-AI-assisted CV and when revising an active draft. Follow the
+Apply the [academic Dossier rule](#academic-applications) first. Use
+[cv-Ai-style.sty](ai-tailored/cv-Ai-style.sty) by default for permitted new
+CV variants and authorised revisions of active drafts. Follow the
 [layout guide](docs/templates.md#shared-layout-for-tailored-cvs).
 Keep content in the TeX file and reusable formatting in the package.
 Extend the package when needed, using an option for a distinct layout.
@@ -127,43 +151,46 @@ not only those selected for that particular document:
 
 ## AI document filenames and versions
 
-Keep AI-assisted CVs and other application-document sources in `ai-tailored/`.
-Use this canonical filename convention:
+Keep the [source index](ai-tailored/README.md), `cv-Ai-style.sty` and all
+application TeX sources directly in `ai-tailored/`. Never create a subfolder
+there, including a build or batch directory. Use exactly five fields and
+the optional review suffix.
 
 ```text
-YYYY-<Type>-Tony-<Target>[-<Role>][-Draft].tex
+YYYY-Type-Organisation-Location-Sector[-Draft].tex
 ```
 
-- `YYYY` is the document's preparation year. A call year or identifier belongs
-  in the target/role when needed; do not invent a preparation date.
-- Use the exact types `Cv`, `Publications`, and `Scientific-Portfolio` for the
-  existing document families. Other families use an equally descriptive type,
-  such as `Cover-Letter`, `Research-Statement`, or `Teaching-Statement`.
-- Use ASCII letters, digits, and hyphens, without spaces or underscores.
-  Capitalize target/role words consistently and preserve brand spellings and
-  established acronyms, such as `DeepBlue`, `UniBo`, `ATS`, `HPC`, `HPQC`, and
-  `BIP`. Retain meaningful call identifiers such as `33545` or `R0034582`.
-- Examples: `2026-Cv-Tony-Eni-HPC-33545.tex`,
-  `2026-Publications-Tony-Academic-Draft.tex`, and
-  `2026-Scientific-Portfolio-Tony-Classiq.tex`.
-- A new document awaiting author review uses `-Draft`. Remove that suffix only
-  after explicit author approval. Preserve the documented status of existing
-  sources; a filename alone is not evidence that an application was approved
-  or submitted. Never label a source `Final` merely because it compiled.
-- Keep one canonical file per tailored variant; Git records its revisions.
-  Do not invent `v01`, `v2`, `final`, or `definitivo` suffixes. If the user needs
-  dated snapshots side by side, append the actual snapshot date as `-YYYYMMDD`,
-  for example `2026-Cv-Tony-Organization-Role-Draft-20261104.tex`.
-- Compiled PDFs, extracted text, logs, and auxiliary files use the same stem
-  as their TeX source and belong under `ai-tailored/build/`.
-- Keep `ai-tailored/README.md` as the folder guide. Store substantive review
-  notes, author answers, and evidence under `docs/ai-tailored/`, normally as
-  `<document-stem>-Notes.md`. Shared `-Review.md` and `-FollowUp.md` records may
-  serve multiple artifacts. Do not delete useful author confirmations or
-  rewrite historical assessments to make them describe newer revisions.
-- When renaming a source or moving its notes, update local links and known
-  cross-repository references. Preserve historical content hashes and unrelated
-  external export paths: a rename does not authorize a new provenance claim.
+- Use the preparation year. Keep it when a draft is finalised.
+- Choose `Cv`, `CvDossierFR`, `CvATS`, `Statement`, `Publications`,
+  `References`, `Portfolio` or an equally precise single token.
+- Use the employer or institution and the workplace, preserving brand
+  spelling and acronyms. Use the advertised location for hybrid roles,
+  `remote` for remote positions and `Base-NA` for generic documents.
+  Shared sources may use a batch name and `Multisede`. Do not invent a
+  workplace. Resolve uncertainty before naming a new variant.
+- Use `Acad` for academic work, `Quantum` for quantum industry,
+  `HPC` for high-performance or scientific computing, `Ai` for AI industry
+  and `IT` for general software or data roles. Classify by the position.
+- Use ASCII letters and digits inside fields. Join words with CamelCase.
+  Reserve hyphens for field boundaries and the exact suffix `-Draft`.
+  Omit the author's name, job number and role from the filename. Record
+  call IDs, roles, sources and decisions in the index or accompanying notes.
+- Add `-Draft` before `.tex` to every unfinished document, including a
+  shelved draft. Remove it only when the author confirms finalisation.
+  Keep review, approval and submission distinct. Do not infer approval
+  from an old filename, a successful build or an application submission.
+- Keep one editable source per variant. Use Git for revisions. Check for
+  case-insensitive collisions before writing. Never overwrite another
+  variant. If needed, disambiguate within the institution or type field
+  using a verified department or document subtype.
+- Update the index and matching `docs/ai-tailored/<stem>-Notes.md`, review
+  files, TeX comments and dependent links when renaming. Preserve historical
+  hashes, immutable links, external deliveries and previous review decisions.
+- Compile from `ai-tailored/` into `../build/ai-tailored/` with the same
+  filename stem. Keep outputs untracked. See the [build guide](docs/build.md#standalone-documents).
+
+Examples include `2026-Cv-Eni-SanDonatoMilanese-HPC.tex` and
+`2026-References-Masaryk-Brno-Acad-Draft.tex`.
 
 ## Python source style
 

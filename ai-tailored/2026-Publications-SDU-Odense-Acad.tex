@@ -1,0 +1,135 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Publication list for SDU 4426. Selection confirmed by the author on 17 December 2026.
+%| File: 2026-Publications-SDU-Odense-Acad.tex
+%| Base: gen/All-Publications.tex regenerated on 17 December 2026.
+%| Adaptation: OpenAI Codex, metadata checks, selection and layout.
+%| Scope: Four articles for assessment. Bachelor's thesis omitted at author's request.
+%| DATE: 2026-12-17
+%| Author: Antonio Michele Miti
+%| Tools: OpenAI ChatGPT/Codex
+%| Credits: User-provided all-publications LaTeX layout.
+%+------------------------------------------------------------------------+
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{charter,microtype,csquotes}
+\usepackage[scaled=.93]{helvet}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  doi=true,
+  eprint=true,
+  url=true,
+  isbn=false,
+  giveninits=false,
+  maxbibnames=99,
+  minbibnames=4,
+  maxcitenames=99,
+  mincitenames=4
+]{biblatex}
+\addbibresource{../data/publications.bib}
+
+% Keep the shared database intact. Use issue records for the two online-first
+% articles, and distinguish the conference paper from its full preprint.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{\step[typesource=preprint, typetarget=unpublished]}
+    \map{\step[typesource=draft, typetarget=unpublished]}
+  }
+}
+
+
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={List of publications | Antonio Michele Miti},
+  pdfsubject={Postdoctoral Fellow in Quantum Mathematics, SDU 4426},
+  pdfauthor={Antonio Michele Miti},pdflang={en-GB}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\definecolor{ink}{HTML}{1E3545}
+\definecolor{muted}{HTML}{445D6B}
+\definecolor{linegrey}{HTML}{ABC2C6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Antonio Michele Miti}
+\fancyhead[R]{\small\sffamily\color{muted}Centre for Quantum Mathematics\quad SDU 4426}
+\fancyfoot[R]{\small\sffamily\color{muted}17 December 2026\quad\textbar\quad
+  \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\grouphead}[1]{%
+  \par\addvspace{18pt}{\Large\bfseries\color{ink}#1}\par
+  \vspace{-4pt}{\color{linegrey}\rule{\linewidth}{0.6pt}}\par\nobreak\vspace{8pt}}
+\newcounter{work}
+\DeclareNameAlias{author}{given-family}
+\DeclareDelimFormat{finalnamedelim}{\addcomma\space}
+\DeclareFieldFormat{pubtitle}{#1}
+\DeclareFieldFormat{doilink}{\href{https://doi.org/#1}{DOI\enspace\nolinkurl{#1}}}
+\DeclareFieldFormat{arxivlink}{\href{https://arxiv.org/abs/#1}{arXiv\enspace\nolinkurl{#1}}}
+% The two corrected titles follow the public title page and the arXiv record.
+\newbibmacro{sdutitle}{%
+  \iffieldequalstr{entrykey}{Fiorenza2026}
+   {$L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r{+}1)$-Lie algebroids}
+   {\iffieldequalstr{entrykey}{Miti2015}
+     {Algebraic quantization of Jacobi fields and geometric approach to Peierls brackets}
+     {\iffieldequalstr{entrykey}{Miti2021c}
+       {A hydrodynamical homotopy co-momentum map and a multisymplectic interpretation of higher-order linking numbers}
+       {\printfield[pubtitle]{title}}}}}
+\DeclareCiteCommand{\worktitle}{}{\usebibmacro{sdutitle}}{}{}
+\DeclareCiteCommand{\workauthors}{}{\printnames{author}}{}{}
+\DeclareCiteCommand{\worklinks}{}{%
+  \iffieldundef{doi}{}{\printfield[doilink]{doi}}%
+  \iffieldequalstr{entrykey}{Luongo2025}{}{%
+    \iffieldundef{eprint}{}{\iffieldundef{doi}{}{\printtext{\quad\textbar\quad}}%
+      \printfield[arxivlink]{eprint}}}}{}{}
+\newcommand{\work}[3][\worklinks]{%
+  \refstepcounter{work}\label{pub:#2}%
+  \noindent\makebox[8mm][l]{\sffamily\fontseries{b}\selectfont\color{muted}\thework}%
+  \begin{minipage}[t]{\dimexpr\linewidth-8mm\relax}\raggedright
+  {\fontsize{12.7}{15.3}\selectfont\bfseries\worktitle{#2}\par}%
+  \vspace{3pt}{\workauthors{#2}\par}%
+  {#3\par}%
+  \vspace{3pt}{\small\color{muted}#1{#2}\par}%
+  \end{minipage}\par\vspace{19pt}}
+\newcommand{\thesisphd}[1]{\href{https://arxiv.org/abs/2105.05645}{arXiv\enspace 2105.05645}}
+\newcommand{\thesismsc}[1]{\href{https://www.researchgate.net/publication/295548746_Algebraic_quantization_of_Jacobi_fields_and_geometric_approach_to_Peierls_brackets}{Author’s copy\quad\textbar\quad DOI\enspace 10.13140/RG.2.1.4219.8805}}
+\begin{document}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}List of publications\par}
+\vspace{5pt}
+{\sffamily\small\color{muted}%
+  \href{https://orcid.org/0000-0002-8829-1943}{ORCID\enspace 0000-0002-8829-1943}\hfill
+  \href{https://www.antoniomiti.it/research/}{www.antoniomiti.it/research/}\par}
+\grouphead{Journal articles selected for assessment}
+\work{Miti2025}{\emph{Differential Geometry and its Applications} \textbf{100} (2025), 102272.}
+\work{Blacker2024}{\emph{SIGMA} \textbf{20} (2024), 061, 47 pp.}
+\work{Miti2024}{\emph{Communications in Contemporary Mathematics} \textbf{27} (2025), no.~8, 2550006.}
+\work{Miti2021c}{\emph{Journal of the Australian Mathematical Society} \textbf{112} (2022), no.~3, 335--354.}
+\grouphead{Other journal articles}
+\work{Miti2021a}{\emph{Bollettino dell'Unione Matematica Italiana} \textbf{14} (2021), no.~2, 269--284.}
+\work{Miti2020}{\emph{Journal of Symplectic Geometry} \textbf{18} (2020), no.~6, 1751--1785.}
+
+\newpage
+\grouphead{Conference proceedings}
+\work{Luongo2025}{\emph{62nd ACM/IEEE Design Automation Conference (DAC)}, San Francisco, 2025, pp.~1--7.}
+\grouphead{Preprints}
+\work{Fiorenza2026}{Preprint, 2026.}
+\work{Luongo2024}{Preprint, 2024. Full version of the conference paper listed as item~\ref{pub:Luongo2025}.}
+\grouphead{Theses}
+\work[\thesisphd]{Miti2021b}{Doctoral thesis, Universit\`a Cattolica del Sacro Cuore and KU Leuven, 2021.}
+\work[\thesismsc]{Miti2015}{Master's thesis, Universit\`a degli Studi di Milano, 2015.}
+\end{document}

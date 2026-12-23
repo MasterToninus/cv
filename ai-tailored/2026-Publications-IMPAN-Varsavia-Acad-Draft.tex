@@ -1,0 +1,147 @@
+%+------------------------------------------------------------------------+
+%| NOTE: Publications and AI use. Local review draft, no approval or submission implied.
+%|       File: 2026-Publications-IMPAN-Varsavia-Acad-Draft.tex
+%| DATE: 2026-12-21
+%| Author: Antonio Michele Miti
+%| Credits: Author's programme and records. OpenAI Codex assisted drafting,
+%| literature review, selection, editing and LaTeX. Prior provenance retained.
+%| Source: gen/All-Publications.tex rebuilt 2026-12-21. Approved Budapest format and selected wording.
+%| Human (black) = retained material, Ai-Correction (red) = proposed wording,
+%| Ai-Speculation (orange) = exploratory ideas and unconfirmed choices.
+%+------------------------------------------------------------------------+
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{charter,microtype,csquotes}
+\usepackage[scaled=.93]{helvet}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  doi=true,
+  eprint=true,
+  url=true,
+  isbn=false,
+  giveninits=false,
+  maxbibnames=99,
+  minbibnames=4,
+  maxcitenames=99,
+  mincitenames=4
+]{biblatex}
+\addbibresource{../data/publications.bib}
+
+% Keep the shared database intact. Use issue records for the two online-first
+% articles, and distinguish the conference paper from its full preprint.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{\step[typesource=preprint, typetarget=unpublished]}
+    \map{\step[typesource=draft, typetarget=unpublished]}
+  }
+}
+
+
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Publications and AI use | Antonio Michele Miti},
+  pdfsubject={January 2027 applications},pdfauthor={Antonio Michele Miti},pdflang={en-GB}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\definecolor{ink}{HTML}{1E3545}
+\definecolor{muted}{HTML}{445D6B}
+\definecolor{linegrey}{HTML}{ABC2C6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Antonio Michele Miti}
+\fancyhead[R]{\small\sffamily\color{muted}Publications and AI use\enspace\textbar\enspace Review draft}
+\fancyfoot[L]{\reviewline}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}21 December 2026\quad\textbar\quad \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\cvtitle}[1]{{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\block}[1]{%
+  \par\addvspace{13pt}{\large\bfseries\color{ink}#1}\par
+  \vspace{-6pt}{\color{linegrey}\rule{\linewidth}{0.5pt}}\par\nobreak\vspace{4pt}}
+\newcommand{\rowgap}{7pt}
+\newcommand{\cvitem}[3]{%
+  \noindent\begin{minipage}[t]{35mm}\raggedright\small\sffamily\leavevmode\color{muted}#1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-35mm\relax}\raggedright
+  \textbf{#2}\par #3\strut\end{minipage}\par\addvspace{\rowgap}}
+\newcommand{\talk}[3]{\cvitem{#1}{#2}{#3}}
+\newcounter{work}
+\DeclareNameAlias{author}{given-family}
+\DeclareDelimFormat{finalnamedelim}{\addcomma\space}
+\DeclareFieldFormat{pubtitle}{#1}
+\DeclareFieldFormat{doilink}{\href{https://doi.org/#1}{DOI\enspace\nolinkurl{#1}}}
+\DeclareFieldFormat{arxivlink}{\href{https://arxiv.org/abs/#1}{arXiv\enspace\nolinkurl{#1}}}
+% The two corrected titles follow the public title page and the arXiv record.
+\newbibmacro{pubworktitle}{%
+  \iffieldequalstr{entrykey}{Fiorenza2026}
+   {$L_\infty$-morphisms between twisted Courant $r$-Lie algebras and untwisted Courant $(r{+}1)$-Lie algebroids}
+   {\iffieldequalstr{entrykey}{Miti2015}
+     {Algebraic quantization of Jacobi fields and geometric approach to Peierls brackets}
+     {\iffieldequalstr{entrykey}{Miti2021c}
+       {A hydrodynamical homotopy co-momentum map and a multisymplectic interpretation of higher-order linking numbers}
+       {\printfield[pubtitle]{title}}}}}
+\DeclareCiteCommand{\worktitle}{}{\usebibmacro{pubworktitle}}{}{}
+\DeclareCiteCommand{\workauthors}{}{\printnames{author}}{}{}
+\DeclareCiteCommand{\worklinks}{}{%
+  \iffieldundef{doi}{}{\printfield[doilink]{doi}}%
+  \iffieldequalstr{entrykey}{Luongo2025}{}{%
+    \iffieldundef{eprint}{}{\iffieldundef{doi}{}{\printtext{\quad\textbar\quad}}%
+      \printfield[arxivlink]{eprint}}}}{}{}
+\newcommand{\work}[2]{%
+  \refstepcounter{work}\label{pub:#1}%
+  \noindent\makebox[8mm][l]{\sffamily\bfseries\color{muted}\thework}%
+  \begin{minipage}[t]{\dimexpr\linewidth-8mm\relax}\raggedright
+    {\bfseries\worktitle{#1}\par}%
+    {\small\workauthors{#1}\par}%
+    {\small #2\par}%
+    {\footnotesize\sffamily\color{muted}\worklinks{#1}\par}%
+  \end{minipage}\par
+  \noindent\hspace*{8mm}\begin{minipage}{\dimexpr\linewidth-8mm\relax}
+  \small\color{AIred}\textbf{AI use.} I used no AI tools to obtain the results or to prepare this manuscript.
+  \end{minipage}\par\addvspace{14pt}}
+
+\definecolor{AIred}{HTML}{AD1731}
+\definecolor{AIorange}{HTML}{9C4F00}
+\newcommand{\reviewline}{\small\sffamily Review draft\enspace|\enspace Human\enspace|\enspace\textcolor{AIred}{Ai-Correction}\enspace|\enspace\textcolor{AIorange}{Ai-Speculation}}
+\begin{document}
+\pdfbookmark[1]{Publications}{cvpublications}
+\cvtitle{Publications and AI use}
+\textcolor{AIred}{The statements below describe my own use of AI for each paper.}\par
+\block{Journal articles}
+\work{Miti2024}{\emph{Communications in Contemporary Mathematics} \textbf{27} (2025), no.~8, 2550006.}
+\work{Miti2025}{\emph{Differential Geometry and its Applications} \textbf{100} (2025), 102272.}
+\work{Blacker2024}{\emph{SIGMA} \textbf{20} (2024), 061, 47 pp.}
+\work{Miti2021c}{\emph{Journal of the Australian Mathematical Society} \textbf{112} (2022), no.~3, 335--354.}
+\work{Miti2021a}{\emph{Bollettino dell'Unione Matematica Italiana} \textbf{14} (2021), no.~2, 269--284.}
+\clearpage
+\cvtitle{Publications and AI use}
+\block{Journal articles continued}
+\work{Miti2020}{\emph{Journal of Symplectic Geometry} \textbf{18} (2020), no.~6, 1751--1785.}
+
+\block{Conference proceedings}
+\work{Luongo2025}{\emph{62nd ACM/IEEE Design Automation Conference (DAC)}, San Francisco, 2025, pp.~1--7.}
+
+\block{Preprints}
+\work{Fiorenza2026}{Preprint, 2026.}
+\work{Luongo2024}{Preprint, 2024. Full version of the conference paper listed as item~\ref{pub:Luongo2025}.}
+
+
+\block{Preparation of the application}
+{\color{AIred}I used ChatGPT and Codex to help organise the application materials, check references, edit the English and prepare the \LaTeX{} files. Codex also helped me identify possible points of contact with the department and draft the corresponding passages.}\par
+\end{document}

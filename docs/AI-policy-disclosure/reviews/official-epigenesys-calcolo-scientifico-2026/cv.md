@@ -2,7 +2,7 @@
 
 **Approved by the author on 4 November 2026.** The final PDF, without review colors, was exported at the author's request.
 
-- [Recorded source](../../../../ai-tailored/2026-Cv-Tony-Epigenesys-CalcoloScientifico.tex), SHA-256 `27f242657fd304efd846ec758fb5eb1d1657c455767f261222afee23f037cf13`.
+- [Recorded source](../../../../ai-tailored/2026-Cv-Epigenesys-Roma-HPC.tex), SHA-256 `27f242657fd304efd846ec758fb5eb1d1657c455767f261222afee23f037cf13`.
 - Historical local PDF: `ai-tailored/build/2026-Cv-Tony-Epigenesys-CalcoloScientifico.pdf`, two A4 pages. This ignored build output is not a published attachment.
 - Approved version before review-markup removal: SHA-256 `d887cc768afb200717696217c6dc528cb2a42db45f6f9ab3dd9df2b29b54d6db`.
 

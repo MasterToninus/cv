@@ -4,7 +4,7 @@ Author's instruction, **03/11/2026**, in English translation ([original Italian 
 
 > CV approved. Remove the review colors from the CV and cover letter, and generate the final PDFs.
 
-- [Recorded source](../../../../ai-tailored/2026-Cv-Tony-Eni-HPC-33545.tex), SHA-256 `6b006d428dcc7f76c4ea8d7f044b4790b41788330723fd483ad6616196b17384`.
+- [Recorded source](../../../../ai-tailored/2026-Cv-Eni-SanDonatoMilanese-HPC.tex), SHA-256 `6b006d428dcc7f76c4ea8d7f044b4790b41788330723fd483ad6616196b17384`.
 - Historical local final PDF: `ai-tailored/build/2026-cv-Tony-Eni-HPC-33545.pdf`, two A4 pages. This ignored build output is not a published attachment.
 
 Decisions, sources, limits, and AI contribution were consolidated in the canonical local record at `../../../../../Cover-Letter/docs/AI-policy-disclosure/reviews/official-eni-33545/agent-context.md`. That separate-repository reference is not bundled or published here.

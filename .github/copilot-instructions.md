@@ -24,12 +24,15 @@ Keep public documentation in English, with concise folder READMEs and working li
 
 ## CV tailoring workflow
 
-For every request to tailor a CV to a position, read and follow the mandatory
-workflow in [AGENTS.md](../AGENTS.md#tailoring-a-cv-for-a-position). Validate
-`getactivities` and YAML loading, regenerate the CV, then adapt a copy of the
-newly generated TeX in `ai-tailored/`.
+For academic calls, use `gen/Cv-Academic-Dossier.pdf` unchanged. Only prepare
+an AI-tailored academic CV if a specific call requirement rules out that
+Dossier. Document the requirement, source and incompatibility first.
+Follow the [CV workflow](../AGENTS.md#tailoring-a-cv-for-a-position) for
+exceptions and industry applications, including fresh data checks.
 
-Use the [AI filename and version convention](../AGENTS.md#ai-document-filenames-and-versions)
-for those sources, and preserve useful review notes under `docs/ai-tailored/`.
+Keep `ai-tailored/` flat. Apply the [filename convention](../AGENTS.md#ai-document-filenames-and-versions),
+including `HPC` for scientific computing and `-Draft` for unfinished documents.
+Update the index and linked records. Keep notes under `docs/ai-tailored/`
+and generated files under `build/ai-tailored/` at the repository root.
 
 Before generating a CV for tailoring, verify the entire shared BibTeX file using the [primary-source metadata checklist](../AGENTS.md#bibliography-metadata-checks), including authors, identifiers, publication details, and current manuscript status. Record sources, verification date, and unresolved conflicts.

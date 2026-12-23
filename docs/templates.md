@@ -135,7 +135,7 @@ The output is `gen/All-Publications.tex/pdf`. It uses BibLaTeX and Biber, follow
 
 ## Shared layout for tailored CVs
 
-After [generating the current CV](../AGENTS.md#tailoring-a-cv-for-a-position), use [cv-Ai-style.sty](../ai-tailored/cv-Ai-style.sty) in the tailored copy. Replace the generated layout definitions with the package. Keep the candidate's details, content and section order in the TeX source. An explicit format request, a mandatory template or an approved track layout takes precedence.
+For academic calls use `gen/Cv-Academic-Dossier.pdf` unless a documented call requirement prevents its use. Follow the [CV workflow](../AGENTS.md#tailoring-a-cv-for-a-position) before creating a variant. For an eligible new CV, use [cv-Ai-style.sty](../ai-tailored/cv-Ai-style.sty) in the tailored copy. Replace the generated layout definitions with the package. Keep the candidate's details, content and section order in the TeX source. An explicit format request, a mandatory template or an approved track layout takes precedence.
 
 ```tex
 \RequirePackage{fix-cm}
@@ -152,6 +152,6 @@ After [generating the current CV](../AGENTS.md#tailoring-a-cv-for-a-position), u
 
 Use `\talk` for a talk with the same three fields as `\cvitem` and `\cvnote{Label}{Text}` for a row without a heading. Switch to `\cvcompactrows` for a dense list and restore spacing with `\cvregularrows`. The `review` option adds a draft label and colour key. Omitting it leaves any explicit colours in the text intact.
 
-Compile from `ai-tailored/` with pdfLaTeX, keeping the style alongside the source. When a layout needs a new feature, extend the shared package and check the other drafts that load it.
+[Compile](build.md#standalone-documents) from `ai-tailored/` with pdfLaTeX, keeping the style alongside the source and outputs under `build/ai-tailored/`. When a layout needs a new feature, extend the shared package and check the other drafts that load it.
 
 [Template sources](../tmpl/README.md) · [Documentation index](README.md)
